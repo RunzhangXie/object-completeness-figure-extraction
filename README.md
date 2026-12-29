@@ -4,6 +4,8 @@ A Python library for iterative pixel ownership and object-completeness revision 
 
 The central object is not an isolated detected curve. It is a set of scientific objects with explicit pixel ownership, structural constraints, revision records, and provenance.
 
+![LLM–VLM–CV iterative loop](docs/images/cv-llm-vlm-loop.png)
+
 ## What the library provides
 
 - **Object and state model:** curves, masks, references, layer order, and structural constraints.
@@ -117,6 +119,7 @@ The tests exercise additions, removals, transfers, shared references, revision l
 src/object_completeness/   Algorithm, state, rules, and model backends
 tests/                     Unit and interface tests
 examples/                  Minimal revision example and model configuration
+docs/images/               Project overview image
 pyproject.toml             Package metadata and dependencies
 ```
 
@@ -134,4 +137,4 @@ If you use this work, please cite the preprint and acknowledge Runzhang Xie as t
 
 ## License
 
-Code is released under the MIT License. The synth3 synthetic dataset is released under CC BY 4.0; see `LICENSE-DATA`. The accompanying manuscript and original figure artwork are distributed separately through Zenodo under CC BY 4.0.
+Code is released under the MIT License. The synth3 synthetic dataset is released under CC BY 4.0; see `LICENSE-DATA`. The accompanying manuscript and original figure artwork are distributed separately through Zenodo under CC BY 4.0. Third-party figure citations, copyright limits, and the Doubao image credit are recorded in `NOTICE.md`.
