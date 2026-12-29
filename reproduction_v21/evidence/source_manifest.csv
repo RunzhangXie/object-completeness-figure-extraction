@@ -1,0 +1,11 @@
+path,bytes,sha256
+<PROJECT_ROOT>\论文与图件_初版\work\v8_redesign\evidence\fig3_mle_cases.csv,16329,dbfb72be9ddca61421605e1667a5022631de42f9042c98ec1d2e14499ffef594
+<PROJECT_ROOT>\论文与图件_初版\work\v8_redesign\evidence\fig3_coverage_cases.csv,16964,77199c88ed23e3b4fed841916a2caf269b2a8d2958db2c19560ce69003112010
+<PROJECT_ROOT>\论文与图件_初版\work\v8_redesign\evidence\fig3_discrete_cases.csv,9260,d2a3ddacdf2000b10a7d89f2a5c689c5335249dd51992d36fa7c50b856dfd660
+<PROJECT_ROOT>\论文与图件_初版\work\v8_redesign\evidence\fig3_caption_ablation.csv,1376,5e0e25ef1dfbbdd0c4502245bcea4fcbf0f5e4959f880f7a43689272bb5413ad
+<PROJECT_ROOT>\offline-text-完整交接-20261218\2026-12-09-offline-text\data\figs\synth2\math_optim\coverage\_work\preds_combined_main.json,12033695,5a7806b7091f6e480a46f00e499f7bf466da5d8b4149c9bd1a075da9ea53c220
+<PROJECT_ROOT>\offline-text-完整交接-20261218\2026-12-09-offline-text\data\figs\synth2\math_optim\coverage\_work\preds_ms32_res_main.json,11816508,72fed118484d082c5cc9ea89c4357634d02ce1b3f386b09863d9c9ea6d256b6e
+<PROJECT_ROOT>\offline-text-完整交接-20261218\2026-12-09-offline-text\data\figs\fig_1_embed.png,190956,eebf86f2cad9f73fddf6f727fc45f95be867c1abe8e7d82eb9c8464f45089f1e
+<PROJECT_ROOT>\offline-text-完整交接-20261218\2026-12-09-offline-text\data\figs\fig1_tree\fig1_multitree\tree_multi_fig1.json,9899,d39103a6ec99ecfce6432fb2f75317a74b62d8154172a518525f322851750348
+<PROJECT_ROOT>\offline-text-完整交接-20261218\2026-12-09-offline-text\data\figs\benchmark\09_Cao_2018\target_fig.png,343266,9b1f91f586e70d2c6cfdb611c2a64ef0e2e68cf0572b395e7910ff3a10f1850a
+<PROJECT_ROOT>\offline-text-完整交接-20261218\2026-12-09-offline-text\data\figs\stress\common\metrics.py,27397,7d7dc9118bf360a43990a36613c1cd274a09d52885cd7e8a2bb9f912c4d8574c

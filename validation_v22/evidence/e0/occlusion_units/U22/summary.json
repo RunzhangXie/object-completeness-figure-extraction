@@ -1,0 +1,2302 @@
+{
+  "unit_id": "U22",
+  "title": "occluded gap pixels are not fillable; revision keeps only the visible gap",
+  "case_id": "U22",
+  "expectation": "iteration 1: reject OCCLUDED_BY_HIGHER_Z (2 occluded px) -> revise to the 2 visible px; iteration 2: visible add accepted; occluded_gap_px stays 2",
+  "notes": [],
+  "config": {
+    "max_iterations": 8,
+    "max_ops_per_iteration": 1,
+    "vlm_mode": "off",
+    "vlm_max_retries": 0,
+    "vlm_min_confidence": 0.0,
+    "channel_order": "rgb",
+    "color_semantics": "ignore",
+    "color_tolerance": 40.0,
+    "min_coverage_gain": 1e-09,
+    "min_candidate_attachment_ratio": 0.5,
+    "min_observed_ink_fraction": 0.5,
+    "gap_max_px": 6.0,
+    "min_gap_px": 1,
+    "allow_revision_suggestions": true,
+    "allow_ties": true,
+    "tie_round_decimals": 6,
+    "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145"
+  },
+  "config_hash": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb",
+  "proposals": [
+    {
+      "operation_id": "u22-add-whole-gap",
+      "operation_type": "add",
+      "target_object_id": "curve_low",
+      "source_object_id": null,
+      "pixel_indices": [
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "bounding_box": [
+        12,
+        10,
+        12,
+        13
+      ],
+      "granularity": "gap_fragment",
+      "proposal_source": "residual",
+      "proposal_evidence": [
+        "synthetic: residual gap includes 2 hidden px and 2 visible px"
+      ],
+      "priority": 0,
+      "revision_of": null
+    }
+  ],
+  "vlm_client": null,
+  "vlm_calls": 0,
+  "initial_z_order": {
+    "bar_high": 2,
+    "curve_low": 1
+  },
+  "occlusion_edges": [
+    [
+      "bar_high",
+      "curve_low"
+    ]
+  ],
+  "occlusion_decisions": [
+    {
+      "operation_id": "u22-add-whole-gap",
+      "operation_type": "add",
+      "target_object_id": "curve_low",
+      "source_object_id": null,
+      "status": "revise",
+      "selected": false,
+      "reason_codes": [
+        "VISIBLE_OWNER_CONFLICT",
+        "STATE_INVALID_AFTER",
+        "COLLATERAL_UNACCEPTABLE",
+        "OCCLUDED_BY_HIGHER_Z",
+        "CONTAMINATION_INCREASED",
+        "REVISION_SUGGESTED"
+      ],
+      "occlusion_status": "occluded_by_higher_z",
+      "target_z_order": 1,
+      "source_z_order": null,
+      "candidate_occluded_by_higher_z_px": 2,
+      "candidate_occluded_by": {
+        "bar_high": 2
+      },
+      "gap_before": {
+        "occluded_gap_px": 2,
+        "visible_gap_px": 2,
+        "occluded_gap_count": 1,
+        "visible_gap_count": 2
+      },
+      "gap_after": {
+        "occluded_gap_px": 0,
+        "visible_gap_px": 0,
+        "occluded_gap_count": 0,
+        "visible_gap_count": 0
+      },
+      "transfer_direction": null,
+      "transfer_priority_violation": false,
+      "exposes_lower_object": false,
+      "exposed_lower_objects": [],
+      "competition_lost_to": null,
+      "decision_hash": "8f935eecef365e7f7e2e889a82a570e1f9a758f9602f08cf9be97b22843f2e5f"
+    },
+    {
+      "operation_id": "u22-add-whole-gap-rev1",
+      "operation_type": "add",
+      "target_object_id": "curve_low",
+      "source_object_id": null,
+      "status": "accept",
+      "selected": true,
+      "reason_codes": [
+        "ADD_ACCEPTED",
+        "GAP_LENGTH_REDUCED",
+        "INK_COVERAGE_IMPROVED",
+        "RESIDUAL_REDUCED",
+        "TOPOLOGY_IMPROVED",
+        "MORPHOLOGY_SUPPORTED",
+        "CONTAMINATION_NOT_INCREASED",
+        "OCCLUSION_PRIORITY_RESPECTED"
+      ],
+      "occlusion_status": "clear",
+      "target_z_order": 1,
+      "source_z_order": null,
+      "candidate_occluded_by_higher_z_px": 0,
+      "candidate_occluded_by": {},
+      "gap_before": {
+        "occluded_gap_px": 2,
+        "visible_gap_px": 2,
+        "occluded_gap_count": 1,
+        "visible_gap_count": 2
+      },
+      "gap_after": {
+        "occluded_gap_px": 2,
+        "visible_gap_px": 0,
+        "occluded_gap_count": 1,
+        "visible_gap_count": 0
+      },
+      "transfer_direction": null,
+      "transfer_priority_violation": false,
+      "exposes_lower_object": false,
+      "exposed_lower_objects": [],
+      "competition_lost_to": null,
+      "decision_hash": "655ab1d8685602525fbe837ead864975a8a37d6b2ef12d72fcdd32d41e1f6263"
+    }
+  ],
+  "result": {
+    "case_id": "U22",
+    "status": "accepted",
+    "iterations_run": 2,
+    "max_iterations": 8,
+    "stopped_reason": "no_more_proposals",
+    "before_state_hash": "c4bb917f4f8a0e10b026ca490cbfbdd4aa131b5b53dab62d77065f012c9fba51",
+    "after_state_hash": "e25cc5d820693738ac1613b074b79ee5a37827d3b6dda1cf610b555f23e825e9",
+    "config_hash": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb",
+    "applied_operation_ids": [
+      "u22-add-whole-gap-rev1"
+    ],
+    "alternatives": [],
+    "unresolved_operation_ids": [],
+    "ledger": {
+      "n_pixels_initial": 30,
+      "n_pixels_final": 32,
+      "added_px": 2,
+      "removed_px": 0,
+      "transferred_px": 0,
+      "expected_final_px": 32,
+      "conserved": true,
+      "owner_unique_final": true,
+      "state_valid_final": true,
+      "applied_operation_ids": [
+        "u22-add-whole-gap-rev1"
+      ],
+      "n_applied_ops": 1
+    },
+    "rounds": [
+      {
+        "iteration": 0,
+        "proposed_operation_ids": [
+          "u22-add-whole-gap"
+        ],
+        "decision_ids": [
+          "dec-a0463f04fe0a0f4d"
+        ],
+        "selected_operation_ids": [],
+        "deferred_operation_ids": [],
+        "alternatives": []
+      },
+      {
+        "iteration": 1,
+        "proposed_operation_ids": [
+          "u22-add-whole-gap-rev1"
+        ],
+        "decision_ids": [
+          "dec-ea2ff6e649bc88b0"
+        ],
+        "selected_operation_ids": [
+          "u22-add-whole-gap-rev1"
+        ],
+        "deferred_operation_ids": [],
+        "alternatives": [],
+        "batch_ledger": {
+          "n_ops": 1,
+          "n_pixels_before": 30,
+          "n_pixels_after": 32,
+          "added_px": 2,
+          "removed_px": 0,
+          "transferred_px": 0,
+          "expected_after_px": 32,
+          "conserved": true,
+          "owner_unique": true,
+          "transfer_conserved": true,
+          "pixel_sets_disjoint": true,
+          "state_valid": true,
+          "state_violations": []
+        },
+        "selected_decision_ids": [
+          "dec-ea2ff6e649bc88b0"
+        ]
+      }
+    ],
+    "initial_summary": {
+      "case_id": "U22",
+      "shape": [
+        26,
+        40
+      ],
+      "n_pixels_total": 30,
+      "owner_unique": true,
+      "objects": {
+        "bar_high": {
+          "primitive_id": "bar_high",
+          "kind": "overlay_bar",
+          "n_pixels": 16,
+          "bbox": [
+            5,
+            11,
+            20,
+            11
+          ],
+          "mask_sha256": "968ae1884a288fab6a905c483fe290c9c262f9bb77d58d1202a7a9cf43a67298",
+          "references": [
+            "ann:bar"
+          ],
+          "z_order": 2,
+          "occluded_by": [],
+          "occludes": []
+        },
+        "curve_low": {
+          "primitive_id": "curve_low",
+          "kind": "data_curve",
+          "n_pixels": 14,
+          "bbox": [
+            12,
+            3,
+            12,
+            20
+          ],
+          "mask_sha256": "bde4e21e2e2a967a689b6d8b48f65dccec8798d00f9fcc55cfa138ed042377b0",
+          "references": [
+            "traj:L"
+          ],
+          "z_order": 1,
+          "occluded_by": [],
+          "occludes": []
+        }
+      },
+      "occlusion_edges": [
+        [
+          "bar_high",
+          "curve_low"
+        ]
+      ],
+      "state_hash": "c4bb917f4f8a0e10b026ca490cbfbdd4aa131b5b53dab62d77065f012c9fba51"
+    },
+    "final_summary": {
+      "case_id": "U22",
+      "shape": [
+        26,
+        40
+      ],
+      "n_pixels_total": 32,
+      "owner_unique": true,
+      "objects": {
+        "bar_high": {
+          "primitive_id": "bar_high",
+          "kind": "overlay_bar",
+          "n_pixels": 16,
+          "bbox": [
+            5,
+            11,
+            20,
+            11
+          ],
+          "mask_sha256": "968ae1884a288fab6a905c483fe290c9c262f9bb77d58d1202a7a9cf43a67298",
+          "references": [
+            "ann:bar"
+          ],
+          "z_order": 2,
+          "occluded_by": [],
+          "occludes": []
+        },
+        "curve_low": {
+          "primitive_id": "curve_low",
+          "kind": "data_curve",
+          "n_pixels": 16,
+          "bbox": [
+            12,
+            3,
+            12,
+            20
+          ],
+          "mask_sha256": "83b4d01e74e814b72c34b427b90ea7ebae9565cf2aff6ed12d82801205c9a521",
+          "references": [
+            "traj:L"
+          ],
+          "z_order": 1,
+          "occluded_by": [],
+          "occludes": []
+        }
+      },
+      "occlusion_edges": [
+        [
+          "bar_high",
+          "curve_low"
+        ]
+      ],
+      "state_hash": "e25cc5d820693738ac1613b074b79ee5a37827d3b6dda1cf610b555f23e825e9"
+    },
+    "log_path": "decisions.jsonl",
+    "decisions": [
+      {
+        "decision_id": "dec-a0463f04fe0a0f4d",
+        "case_id": "U22",
+        "operation_id": "u22-add-whole-gap",
+        "operation_type": "add",
+        "target_object_id": "curve_low",
+        "source_object_id": null,
+        "proposal_source": "residual",
+        "status": "revise",
+        "reason_codes": [
+          "VISIBLE_OWNER_CONFLICT",
+          "STATE_INVALID_AFTER",
+          "COLLATERAL_UNACCEPTABLE",
+          "OCCLUDED_BY_HIGHER_Z",
+          "CONTAMINATION_INCREASED",
+          "REVISION_SUGGESTED"
+        ],
+        "improvements": [
+          "extent",
+          "topology",
+          "morphology"
+        ],
+        "regressions": [
+          "IDENTITY_CONFLICT"
+        ],
+        "before_state_hash": "c4bb917f4f8a0e10b026ca490cbfbdd4aa131b5b53dab62d77065f012c9fba51",
+        "after_state_hash": "b5dc918f8e7a18085d709fda736cfbb6cbe90cf0fc710621d087900d27c92e62",
+        "before_mask_hash": "bde4e21e2e2a967a689b6d8b48f65dccec8798d00f9fcc55cfa138ed042377b0",
+        "after_mask_hash": "192d5ebf49e13c77fce4f6b96492d9da385360b9174ee269e13fe4b5a365b4f5",
+        "operation_hash": "25aa206147e446943e8bbfb04b714366019a33e0b2f9a3b0c14944b23ec45544",
+        "config_hash": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb",
+        "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145",
+        "model_response_id": null,
+        "iteration": 0,
+        "selected": false,
+        "vlm_called": false,
+        "alternative_operation_ids": [],
+        "revised_operation": {
+          "operation_id": "u22-add-whole-gap-rev1",
+          "operation_type": "add",
+          "target_object_id": "curve_low",
+          "source_object_id": null,
+          "pixel_indices": [
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "bounding_box": [
+            12,
+            10,
+            12,
+            13
+          ],
+          "granularity": "gap_fragment",
+          "proposal_source": "revision",
+          "proposal_evidence": [
+            "synthetic: residual gap includes 2 hidden px and 2 visible px",
+            "revision_of:u22-add-whole-gap"
+          ],
+          "priority": 0,
+          "revision_of": "u22-add-whole-gap"
+        },
+        "operation": {
+          "operation_id": "u22-add-whole-gap",
+          "operation_type": "add",
+          "target_object_id": "curve_low",
+          "source_object_id": null,
+          "pixel_indices": [
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "bounding_box": [
+            12,
+            10,
+            12,
+            13
+          ],
+          "granularity": "gap_fragment",
+          "proposal_source": "residual",
+          "proposal_evidence": [
+            "synthetic: residual gap includes 2 hidden px and 2 visible px"
+          ],
+          "priority": 0,
+          "revision_of": null
+        },
+        "unresolved_reasons": [],
+        "evidence": {
+          "extent": {
+            "status": "improved",
+            "before": {
+              "n_pixels": 14,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "support_px": 18,
+              "covered_support_px": 14,
+              "coverage_of_support": 0.777778,
+              "unexplained_residual_px": 4,
+              "gap_count": 1,
+              "gap_lengths": [
+                4
+              ],
+              "gap_total_length": 4,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "endpoints": 4,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 1,
+              "higher_z_footprint_px": 17,
+              "occluded_support_px": 2,
+              "visible_support_px": 16,
+              "covered_visible_support_px": 14,
+              "coverage_of_visible_support": 0.875,
+              "occluded_gap_px": 2,
+              "visible_gap_px": 2,
+              "occluded_gap_count": 1,
+              "occluded_gap_lengths": [
+                2
+              ],
+              "visible_gap_count": 2,
+              "visible_gap_lengths": [
+                1,
+                1
+              ]
+            },
+            "after": {
+              "n_pixels": 18,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "support_px": 18,
+              "covered_support_px": 18,
+              "coverage_of_support": 1.0,
+              "unexplained_residual_px": 0,
+              "gap_count": 0,
+              "gap_lengths": [],
+              "gap_total_length": 0,
+              "gap_source": "support",
+              "residual_component_count": 0,
+              "endpoints": 2,
+              "gap_endpoint_count": 0,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 0,
+              "higher_z_footprint_px": 17,
+              "occluded_support_px": 2,
+              "visible_support_px": 16,
+              "covered_visible_support_px": 16,
+              "coverage_of_visible_support": 1.0,
+              "occluded_gap_px": 0,
+              "visible_gap_px": 0,
+              "occluded_gap_count": 0,
+              "occluded_gap_lengths": [],
+              "visible_gap_count": 0,
+              "visible_gap_lengths": []
+            },
+            "delta": {
+              "n_pixels": 4,
+              "covered_support_px": 4,
+              "unexplained_residual_px": -4,
+              "coverage_of_support": 0.222222,
+              "gap_count": -1,
+              "gap_total_length": -4,
+              "endpoints": -2,
+              "gap_endpoint_count": -2,
+              "unconnected_endpoints": 0,
+              "occluded_gap_px": -2,
+              "visible_gap_px": -2,
+              "coverage_of_visible_support": 0.125
+            },
+            "flags": {
+              "support_available": true,
+              "coverage_improved": true,
+              "coverage_decreased": false,
+              "residual_decreased": true,
+              "residual_increased": false,
+              "gap_count_decreased": true,
+              "gap_count_increased": false,
+              "gap_total_decreased": true,
+              "gap_total_increased": false,
+              "gap_endpoint_count_decreased": true,
+              "gap_endpoint_count_increased": false,
+              "x_range_changed": false,
+              "y_range_changed": false,
+              "extent_range_extended": false,
+              "extent_improved": true,
+              "extent_worsened": false,
+              "gap_occluded_before": true,
+              "gap_fully_occluded_before": false,
+              "visible_gap_present_before": true,
+              "gap_occluded_after": false,
+              "gap_fully_occluded_after": false,
+              "visible_gap_present_after": false
+            }
+          },
+          "identity": {
+            "status": "conflict",
+            "operation_type": "add",
+            "target_object_id": "curve_low",
+            "source_object_id": null,
+            "before": {
+              "primitive_id": "curve_low",
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "references_valid": true,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "n_pixels": 14
+            },
+            "after": {
+              "primitive_id": "curve_low",
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "references_valid": true,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "n_pixels": 18
+            },
+            "candidate": {
+              "foreign_by_class": {},
+              "foreign_px_total": 0,
+              "other_object_overlap_px": 1,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              }
+            },
+            "delta": {
+              "color_mean_distance": null,
+              "reference_count": 0,
+              "n_pixels": 4
+            },
+            "flags": {
+              "identity_foreign_conflict": false,
+              "color_checked": false,
+              "color_mismatch": false,
+              "color_improved": false,
+              "references_preserved": true,
+              "references_broken": false,
+              "references_valid_before": true,
+              "references_valid_after": true,
+              "owner_conflict": true,
+              "candidate_foreign_px": 0,
+              "candidate_other_object_overlap_px": 1,
+              "identity_improved": false,
+              "identity_conflict": true,
+              "primitive_id_before": "curve_low",
+              "primitive_id_after": "curve_low",
+              "reference_count_before": 1,
+              "reference_count_after": 1
+            }
+          },
+          "topology": {
+            "status": "improved",
+            "before": {
+              "components": 2,
+              "endpoints": 4,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 1,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "loops": 0,
+              "skeleton_px": 14,
+              "skeleton_components": 2,
+              "isolated_pixels": 0
+            },
+            "after": {
+              "components": 1,
+              "endpoints": 2,
+              "gap_endpoint_count": 0,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "loops": 0,
+              "skeleton_px": 18,
+              "skeleton_components": 1,
+              "isolated_pixels": 0
+            },
+            "delta": {
+              "components": -1,
+              "endpoints": -2,
+              "junction_count": 0,
+              "crossing_count": 0,
+              "loops": 0,
+              "gap_count": -1,
+              "gap_total_length": -4,
+              "skeleton_px": 4
+            },
+            "declared": {
+              "required_components": 1,
+              "required_closed_loops": 0,
+              "required_endpoints": 2,
+              "max_branch_points": 0,
+              "min_extent_px": 8
+            },
+            "satisfied_before": {
+              "required_components": {
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq",
+                "satisfied": false
+              },
+              "required_closed_loops": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "eq",
+                "satisfied": true
+              },
+              "required_endpoints": {
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq",
+                "satisfied": false
+              },
+              "max_branch_points": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "max",
+                "satisfied": true
+              }
+            },
+            "satisfied_after": {
+              "required_components": {
+                "expected": 1,
+                "actual": 1,
+                "rule": "eq",
+                "satisfied": true
+              },
+              "required_closed_loops": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "eq",
+                "satisfied": true
+              },
+              "required_endpoints": {
+                "expected": 2,
+                "actual": 2,
+                "rule": "eq",
+                "satisfied": true
+              },
+              "max_branch_points": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "max",
+                "satisfied": true
+              }
+            },
+            "violations_before": [
+              {
+                "constraint": "required_components",
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq"
+              },
+              {
+                "constraint": "required_endpoints",
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq"
+              }
+            ],
+            "violations_after": [],
+            "introduced_violations": [],
+            "fixed_violations": [
+              {
+                "constraint": "required_components",
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq"
+              },
+              {
+                "constraint": "required_endpoints",
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq"
+              }
+            ],
+            "improved_violations": [],
+            "worsened_violations": [],
+            "flags": {
+              "declared_any": true,
+              "necessary_topology_broken": false,
+              "topology_improved": true,
+              "topology_worsened": false,
+              "visible_ink_conserved": null,
+              "owner_unique_after": false,
+              "introduced_violation_count": 0,
+              "fixed_violation_count": 2,
+              "improved_violation_count": 0,
+              "worsened_violation_count": 0
+            }
+          },
+          "morphology": {
+            "status": "improved",
+            "before": {
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": 2,
+              "skeleton_px": 14
+            },
+            "after": {
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": 1,
+              "skeleton_px": 18
+            },
+            "delta": {
+              "width_mean_px": 0.0,
+              "width_p90_px": 0.0,
+              "turn_abs_mean_deg": 0.0,
+              "bend_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": -1
+            },
+            "candidate": {
+              "n_pixels": 4,
+              "attachment_ratio": 0.5,
+              "attached_px": 2,
+              "observed_ink_fraction": 1.0
+            },
+            "width_range": {
+              "min_line_width_px": null,
+              "max_line_width_px": null,
+              "within_before": null,
+              "within_after": null
+            },
+            "flags": {
+              "width_range_declared": false,
+              "width_within_range_before": null,
+              "width_within_range_after": null,
+              "width_range_fixed": false,
+              "width_range_broken": false,
+              "isolated_pixels_increased": false,
+              "isolated_pixels_decreased": false,
+              "candidate_observed_ink_supported": true,
+              "candidate_attachment_supported": true,
+              "candidate_supported": true,
+              "morphology_improved": true,
+              "morphology_worsened": false
+            }
+          },
+          "contamination": {
+            "status": "increased",
+            "before": {
+              "by_class": {
+                "other_object": 0
+              },
+              "total_px": 0,
+              "ratio": 0.0
+            },
+            "after": {
+              "by_class": {
+                "other_object": 1
+              },
+              "total_px": 1,
+              "ratio": 0.055556
+            },
+            "delta": {
+              "total_px": 1,
+              "ratio": 0.055556,
+              "by_class": {
+                "other_object": 1
+              }
+            },
+            "candidate": {
+              "foreign_by_class": {},
+              "foreign_px_total": 0
+            },
+            "forbidden_foreign_classes": [
+              "legend",
+              "text",
+              "axis",
+              "marker",
+              "other_object"
+            ],
+            "max_contamination_px": 0,
+            "flags": {
+              "increased": true,
+              "decreased": false,
+              "not_increased": false,
+              "within_declared_max_after": false,
+              "candidate_foreign_px": 0
+            }
+          },
+          "collateral": {
+            "status": "unacceptable",
+            "applicable": true,
+            "other_objects": {
+              "bar_high": {
+                "object_id": "bar_high",
+                "role": "overlapping_other",
+                "extent_loss_px": 1,
+                "extent_loss_ratio": 0.0625,
+                "coverage_before": 0.941176,
+                "coverage_after": 0.882353,
+                "coverage_delta": -0.058823,
+                "residual_delta": 1,
+                "gap_count_delta": 0,
+                "gap_total_length_delta": 1,
+                "components_delta": 1,
+                "endpoints_delta": 2,
+                "loops_delta": 0,
+                "junction_count_delta": 0,
+                "violations_before": [],
+                "violations_after": [],
+                "introduced_violations": [],
+                "fixed_violations": [],
+                "n_pixels_after": 15,
+                "min_extent_px": 4,
+                "below_min_extent": false,
+                "protected_pixels_removed": 0,
+                "references_after": [
+                  "ann:bar"
+                ],
+                "references_preserved": true,
+                "topology_broken": false,
+                "acceptable": false,
+                "reasons": [
+                  "SUPPORT_COVERAGE_DECREASED",
+                  "RESIDUAL_INCREASED",
+                  "GAP_INTRODUCED",
+                  "COMPONENTS_INCREASED",
+                  "ENDPOINTS_INCREASED"
+                ],
+                "owner_conflict_px": 1
+              }
+            },
+            "total_extent_loss_px": 1,
+            "reasons": [
+              "bar_high:SUPPORT_COVERAGE_DECREASED",
+              "bar_high:RESIDUAL_INCREASED",
+              "bar_high:GAP_INTRODUCED",
+              "bar_high:COMPONENTS_INCREASED",
+              "bar_high:ENDPOINTS_INCREASED"
+            ],
+            "flags": {
+              "any_other_object_affected": true,
+              "any_unacceptable": true
+            }
+          },
+          "occlusion": {
+            "status": "occluded_by_higher_z",
+            "hierarchy_declared": true,
+            "target_object_id": "curve_low",
+            "target_z_order": 1,
+            "source_object_id": null,
+            "source_z_order": null,
+            "occlusion_edges": [
+              [
+                "bar_high",
+                "curve_low"
+              ]
+            ],
+            "target_occluders": [
+              "bar_high"
+            ],
+            "target_occluder_details": [
+              {
+                "object_id": "bar_high",
+                "z_order": 2,
+                "via": [
+                  "z_order"
+                ],
+                "owner_mask_px": 16,
+                "support_px": 17,
+                "footprint_px": 17,
+                "candidate_overlap_px": 2
+              }
+            ],
+            "candidate": {
+              "n_pixels": 4,
+              "occluded_by_higher_z_px": 2,
+              "occluded_by": {
+                "bar_high": 2
+              },
+              "visible_px": 2,
+              "source_priority_excluded_px": 0
+            },
+            "gap": {
+              "before": {
+                "occluded_gap_px": 2,
+                "visible_gap_px": 2,
+                "occluded_gap_count": 1,
+                "visible_gap_count": 2,
+                "occluded_gap_lengths": [
+                  2
+                ],
+                "visible_gap_lengths": [
+                  1,
+                  1
+                ],
+                "visible_support_px": 16,
+                "occluded_support_px": 2,
+                "covered_visible_support_px": 14,
+                "coverage_of_support": 0.777778,
+                "coverage_of_visible_support": 0.875,
+                "unexplained_residual_px": 4,
+                "gap_count": 1,
+                "gap_lengths": [
+                  4
+                ],
+                "gap_total_length": 4
+              },
+              "after": {
+                "occluded_gap_px": 0,
+                "visible_gap_px": 0,
+                "occluded_gap_count": 0,
+                "visible_gap_count": 0,
+                "occluded_gap_lengths": [],
+                "visible_gap_lengths": [],
+                "visible_support_px": 16,
+                "occluded_support_px": 2,
+                "covered_visible_support_px": 16,
+                "coverage_of_support": 1.0,
+                "coverage_of_visible_support": 1.0,
+                "unexplained_residual_px": 0,
+                "gap_count": 0,
+                "gap_lengths": [],
+                "gap_total_length": 0
+              }
+            },
+            "transfer": null,
+            "exposes_lower_object": false,
+            "exposed_lower_objects": {},
+            "exposed_px": 0,
+            "exposed_observed_ink_px": null,
+            "flags": {
+              "hierarchy_declared": true,
+              "target_has_occluders": true,
+              "candidate_occluded_by_higher_z": true,
+              "add_occluded_by_higher_z": true,
+              "acquisition_occluded_by_higher_z": true,
+              "add_respects_higher_z": false,
+              "transfer_source_is_occluder": false,
+              "transfer_priority_violation": false,
+              "transfer_occluded_to_occluder": false,
+              "exposes_lower_object": false,
+              "gap_occluded_before": true,
+              "gap_fully_occluded_before": false,
+              "gap_occluded_after": false,
+              "gap_fully_occluded_after": false,
+              "competition_lost": false
+            },
+            "reasons": [
+              "OCCLUDED_BY_HIGHER_Z"
+            ]
+          },
+          "cv_measurements": {
+            "target_before": {
+              "object_id": "curve_low",
+              "mask_sha256": "bde4e21e2e2a967a689b6d8b48f65dccec8798d00f9fcc55cfa138ed042377b0",
+              "n_pixels": 14,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "components": 2,
+              "loops": 0,
+              "skeleton_px": 14,
+              "skeleton_components": 2,
+              "endpoints": 4,
+              "endpoint_points": [
+                [
+                  12,
+                  3
+                ],
+                [
+                  12,
+                  9
+                ],
+                [
+                  12,
+                  14
+                ],
+                [
+                  12,
+                  20
+                ]
+              ],
+              "isolated_pixels": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "support_px": 18,
+              "covered_support_px": 14,
+              "coverage_of_support": 0.777778,
+              "unexplained_residual_px": 4,
+              "gap_count": 1,
+              "gap_lengths": [
+                4
+              ],
+              "gap_total_length": 4,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "nearby_endpoint_pairs": 1,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "endpoint_pairs": [
+                {
+                  "endpoint_a": [
+                    12,
+                    9
+                  ],
+                  "endpoint_b": [
+                    12,
+                    14
+                  ],
+                  "length_px": 5.0
+                }
+              ],
+              "higher_z_footprint_px": 17,
+              "occluded_gap_px": 2,
+              "visible_gap_px": 2,
+              "occluded_gap_count": 1,
+              "visible_gap_count": 2,
+              "occluded_gap_lengths": [
+                2
+              ],
+              "visible_gap_lengths": [
+                1,
+                1
+              ],
+              "visible_support_px": 16,
+              "occluded_support_px": 2,
+              "covered_visible_support_px": 14,
+              "coverage_of_visible_support": 0.875,
+              "contamination_by_class": {
+                "other_object": 0
+              },
+              "contamination_px": 0,
+              "contamination_ratio": 0.0,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "primitive_id": "curve_low",
+              "references_valid": true
+            },
+            "target_after": {
+              "object_id": "curve_low",
+              "mask_sha256": "192d5ebf49e13c77fce4f6b96492d9da385360b9174ee269e13fe4b5a365b4f5",
+              "n_pixels": 18,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "components": 1,
+              "loops": 0,
+              "skeleton_px": 18,
+              "skeleton_components": 1,
+              "endpoints": 2,
+              "endpoint_points": [
+                [
+                  12,
+                  3
+                ],
+                [
+                  12,
+                  20
+                ]
+              ],
+              "isolated_pixels": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "support_px": 18,
+              "covered_support_px": 18,
+              "coverage_of_support": 1.0,
+              "unexplained_residual_px": 0,
+              "gap_count": 0,
+              "gap_lengths": [],
+              "gap_total_length": 0,
+              "gap_source": "support",
+              "residual_component_count": 0,
+              "nearby_endpoint_pairs": 0,
+              "gap_endpoint_count": 0,
+              "unconnected_endpoints": 2,
+              "endpoint_pairs": [],
+              "higher_z_footprint_px": 17,
+              "occluded_gap_px": 0,
+              "visible_gap_px": 0,
+              "occluded_gap_count": 0,
+              "visible_gap_count": 0,
+              "occluded_gap_lengths": [],
+              "visible_gap_lengths": [],
+              "visible_support_px": 16,
+              "occluded_support_px": 2,
+              "covered_visible_support_px": 16,
+              "coverage_of_visible_support": 1.0,
+              "contamination_by_class": {
+                "other_object": 1
+              },
+              "contamination_px": 1,
+              "contamination_ratio": 0.055556,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "primitive_id": "curve_low",
+              "references_valid": true
+            },
+            "candidate": {
+              "n_pixels": 4,
+              "bbox": [
+                12,
+                10,
+                12,
+                13
+              ],
+              "attached_px": 2,
+              "attachment_ratio": 0.5,
+              "observed_ink_px": 4,
+              "observed_ink_fraction": 1.0,
+              "foreign_by_class": {},
+              "foreign_px_total": 0,
+              "other_object_overlap_px": 1,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              }
+            },
+            "source_before": null,
+            "source_after": null,
+            "anchors": {
+              "support_mask": true,
+              "observed_ink": true,
+              "topology_constraints": true,
+              "foreign_masks": false,
+              "color_semantics": false
+            },
+            "owner_conflict_px": 1,
+            "after_state_violations": [
+              {
+                "code": "VISIBLE_OWNER_DUPLICATE",
+                "n_pixels": 1,
+                "pixels": [
+                  [
+                    12,
+                    11
+                  ]
+                ]
+              }
+            ],
+            "hashes": {
+              "before_state": "c4bb917f4f8a0e10b026ca490cbfbdd4aa131b5b53dab62d77065f012c9fba51",
+              "after_state": "b5dc918f8e7a18085d709fda736cfbb6cbe90cf0fc710621d087900d27c92e62",
+              "target_mask_before": "bde4e21e2e2a967a689b6d8b48f65dccec8798d00f9fcc55cfa138ed042377b0",
+              "target_mask_after": "192d5ebf49e13c77fce4f6b96492d9da385360b9174ee269e13fe4b5a365b4f5",
+              "operation": "25aa206147e446943e8bbfb04b714366019a33e0b2f9a3b0c14944b23ec45544",
+              "config": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb"
+            },
+            "config_view": {
+              "channel_order": "rgb",
+              "color_semantics": "ignore",
+              "color_tolerance": 40.0,
+              "gap_max_px": 6.0,
+              "min_gap_px": 1,
+              "min_candidate_attachment_ratio": 0.5,
+              "min_observed_ink_fraction": 0.5
+            }
+          },
+          "vlm_judgment": {
+            "status": "not_called",
+            "judgment": null,
+            "raw_text": null,
+            "parse_error": null,
+            "errors": [],
+            "response_id": null,
+            "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145",
+            "model": null,
+            "request_id": null,
+            "attempts": 0
+          },
+          "unresolved_reasons": [],
+          "tie_signature": "9ac9e2cc5f94c7d5f880757434744dfbfe2aea69478c6ee4929424459d996185",
+          "geometry_sha256": "e7b78c62b5de290f123a22b1922ef719ba2432209a6b4926c19a168e832c8256"
+        },
+        "decision_hash": "8f935eecef365e7f7e2e889a82a570e1f9a758f9602f08cf9be97b22843f2e5f"
+      },
+      {
+        "decision_id": "dec-ea2ff6e649bc88b0",
+        "case_id": "U22",
+        "operation_id": "u22-add-whole-gap-rev1",
+        "operation_type": "add",
+        "target_object_id": "curve_low",
+        "source_object_id": null,
+        "proposal_source": "revision",
+        "status": "accept",
+        "reason_codes": [
+          "ADD_ACCEPTED",
+          "GAP_LENGTH_REDUCED",
+          "INK_COVERAGE_IMPROVED",
+          "RESIDUAL_REDUCED",
+          "TOPOLOGY_IMPROVED",
+          "MORPHOLOGY_SUPPORTED",
+          "CONTAMINATION_NOT_INCREASED",
+          "OCCLUSION_PRIORITY_RESPECTED"
+        ],
+        "improvements": [
+          "extent",
+          "topology",
+          "morphology"
+        ],
+        "regressions": [],
+        "before_state_hash": "c4bb917f4f8a0e10b026ca490cbfbdd4aa131b5b53dab62d77065f012c9fba51",
+        "after_state_hash": "e25cc5d820693738ac1613b074b79ee5a37827d3b6dda1cf610b555f23e825e9",
+        "before_mask_hash": "bde4e21e2e2a967a689b6d8b48f65dccec8798d00f9fcc55cfa138ed042377b0",
+        "after_mask_hash": "83b4d01e74e814b72c34b427b90ea7ebae9565cf2aff6ed12d82801205c9a521",
+        "operation_hash": "3a6c0a2b8ca81e40841934a8bedd352bd2348643e164bd190f534635058fb876",
+        "config_hash": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb",
+        "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145",
+        "model_response_id": null,
+        "iteration": 1,
+        "selected": true,
+        "vlm_called": false,
+        "alternative_operation_ids": [],
+        "revised_operation": null,
+        "operation": {
+          "operation_id": "u22-add-whole-gap-rev1",
+          "operation_type": "add",
+          "target_object_id": "curve_low",
+          "source_object_id": null,
+          "pixel_indices": [
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "bounding_box": [
+            12,
+            10,
+            12,
+            13
+          ],
+          "granularity": "gap_fragment",
+          "proposal_source": "revision",
+          "proposal_evidence": [
+            "synthetic: residual gap includes 2 hidden px and 2 visible px",
+            "revision_of:u22-add-whole-gap"
+          ],
+          "priority": 0,
+          "revision_of": "u22-add-whole-gap"
+        },
+        "unresolved_reasons": [],
+        "evidence": {
+          "extent": {
+            "status": "improved",
+            "before": {
+              "n_pixels": 14,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "support_px": 18,
+              "covered_support_px": 14,
+              "coverage_of_support": 0.777778,
+              "unexplained_residual_px": 4,
+              "gap_count": 1,
+              "gap_lengths": [
+                4
+              ],
+              "gap_total_length": 4,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "endpoints": 4,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 1,
+              "higher_z_footprint_px": 17,
+              "occluded_support_px": 2,
+              "visible_support_px": 16,
+              "covered_visible_support_px": 14,
+              "coverage_of_visible_support": 0.875,
+              "occluded_gap_px": 2,
+              "visible_gap_px": 2,
+              "occluded_gap_count": 1,
+              "occluded_gap_lengths": [
+                2
+              ],
+              "visible_gap_count": 2,
+              "visible_gap_lengths": [
+                1,
+                1
+              ]
+            },
+            "after": {
+              "n_pixels": 16,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "support_px": 18,
+              "covered_support_px": 16,
+              "coverage_of_support": 0.888889,
+              "unexplained_residual_px": 2,
+              "gap_count": 1,
+              "gap_lengths": [
+                2
+              ],
+              "gap_total_length": 2,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "endpoints": 4,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 1,
+              "higher_z_footprint_px": 17,
+              "occluded_support_px": 2,
+              "visible_support_px": 16,
+              "covered_visible_support_px": 16,
+              "coverage_of_visible_support": 1.0,
+              "occluded_gap_px": 2,
+              "visible_gap_px": 0,
+              "occluded_gap_count": 1,
+              "occluded_gap_lengths": [
+                2
+              ],
+              "visible_gap_count": 0,
+              "visible_gap_lengths": []
+            },
+            "delta": {
+              "n_pixels": 2,
+              "covered_support_px": 2,
+              "unexplained_residual_px": -2,
+              "coverage_of_support": 0.111111,
+              "gap_count": 0,
+              "gap_total_length": -2,
+              "endpoints": 0,
+              "gap_endpoint_count": 0,
+              "unconnected_endpoints": 0,
+              "occluded_gap_px": 0,
+              "visible_gap_px": -2,
+              "coverage_of_visible_support": 0.125
+            },
+            "flags": {
+              "support_available": true,
+              "coverage_improved": true,
+              "coverage_decreased": false,
+              "residual_decreased": true,
+              "residual_increased": false,
+              "gap_count_decreased": false,
+              "gap_count_increased": false,
+              "gap_total_decreased": true,
+              "gap_total_increased": false,
+              "gap_endpoint_count_decreased": false,
+              "gap_endpoint_count_increased": false,
+              "x_range_changed": false,
+              "y_range_changed": false,
+              "extent_range_extended": false,
+              "extent_improved": true,
+              "extent_worsened": false,
+              "gap_occluded_before": true,
+              "gap_fully_occluded_before": false,
+              "visible_gap_present_before": true,
+              "gap_occluded_after": true,
+              "gap_fully_occluded_after": true,
+              "visible_gap_present_after": false
+            }
+          },
+          "identity": {
+            "status": "unverified",
+            "operation_type": "add",
+            "target_object_id": "curve_low",
+            "source_object_id": null,
+            "before": {
+              "primitive_id": "curve_low",
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "references_valid": true,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "n_pixels": 14
+            },
+            "after": {
+              "primitive_id": "curve_low",
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "references_valid": true,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "n_pixels": 16
+            },
+            "candidate": {
+              "foreign_by_class": {},
+              "foreign_px_total": 0,
+              "other_object_overlap_px": 0,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              }
+            },
+            "delta": {
+              "color_mean_distance": null,
+              "reference_count": 0,
+              "n_pixels": 2
+            },
+            "flags": {
+              "identity_foreign_conflict": false,
+              "color_checked": false,
+              "color_mismatch": false,
+              "color_improved": false,
+              "references_preserved": true,
+              "references_broken": false,
+              "references_valid_before": true,
+              "references_valid_after": true,
+              "owner_conflict": false,
+              "candidate_foreign_px": 0,
+              "candidate_other_object_overlap_px": 0,
+              "identity_improved": false,
+              "identity_conflict": false,
+              "primitive_id_before": "curve_low",
+              "primitive_id_after": "curve_low",
+              "reference_count_before": 1,
+              "reference_count_after": 1
+            }
+          },
+          "topology": {
+            "status": "improved",
+            "before": {
+              "components": 2,
+              "endpoints": 4,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 1,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "loops": 0,
+              "skeleton_px": 14,
+              "skeleton_components": 2,
+              "isolated_pixels": 0
+            },
+            "after": {
+              "components": 2,
+              "endpoints": 4,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 1,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "loops": 0,
+              "skeleton_px": 16,
+              "skeleton_components": 2,
+              "isolated_pixels": 0
+            },
+            "delta": {
+              "components": 0,
+              "endpoints": 0,
+              "junction_count": 0,
+              "crossing_count": 0,
+              "loops": 0,
+              "gap_count": 0,
+              "gap_total_length": -2,
+              "skeleton_px": 2
+            },
+            "declared": {
+              "required_components": 1,
+              "required_closed_loops": 0,
+              "required_endpoints": 2,
+              "max_branch_points": 0,
+              "min_extent_px": 8
+            },
+            "satisfied_before": {
+              "required_components": {
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq",
+                "satisfied": false
+              },
+              "required_closed_loops": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "eq",
+                "satisfied": true
+              },
+              "required_endpoints": {
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq",
+                "satisfied": false
+              },
+              "max_branch_points": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "max",
+                "satisfied": true
+              }
+            },
+            "satisfied_after": {
+              "required_components": {
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq",
+                "satisfied": false
+              },
+              "required_closed_loops": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "eq",
+                "satisfied": true
+              },
+              "required_endpoints": {
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq",
+                "satisfied": false
+              },
+              "max_branch_points": {
+                "expected": 0,
+                "actual": 0,
+                "rule": "max",
+                "satisfied": true
+              }
+            },
+            "violations_before": [
+              {
+                "constraint": "required_components",
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq"
+              },
+              {
+                "constraint": "required_endpoints",
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq"
+              }
+            ],
+            "violations_after": [
+              {
+                "constraint": "required_components",
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq"
+              },
+              {
+                "constraint": "required_endpoints",
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq"
+              }
+            ],
+            "introduced_violations": [],
+            "fixed_violations": [],
+            "improved_violations": [],
+            "worsened_violations": [],
+            "flags": {
+              "declared_any": true,
+              "necessary_topology_broken": false,
+              "topology_improved": true,
+              "topology_worsened": false,
+              "visible_ink_conserved": null,
+              "owner_unique_after": true,
+              "introduced_violation_count": 0,
+              "fixed_violation_count": 0,
+              "improved_violation_count": 0,
+              "worsened_violation_count": 0
+            }
+          },
+          "morphology": {
+            "status": "improved",
+            "before": {
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": 2,
+              "skeleton_px": 14
+            },
+            "after": {
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": 2,
+              "skeleton_px": 16
+            },
+            "delta": {
+              "width_mean_px": 0.0,
+              "width_p90_px": 0.0,
+              "turn_abs_mean_deg": 0.0,
+              "bend_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": 0
+            },
+            "candidate": {
+              "n_pixels": 2,
+              "attachment_ratio": 1.0,
+              "attached_px": 2,
+              "observed_ink_fraction": 1.0
+            },
+            "width_range": {
+              "min_line_width_px": null,
+              "max_line_width_px": null,
+              "within_before": null,
+              "within_after": null
+            },
+            "flags": {
+              "width_range_declared": false,
+              "width_within_range_before": null,
+              "width_within_range_after": null,
+              "width_range_fixed": false,
+              "width_range_broken": false,
+              "isolated_pixels_increased": false,
+              "isolated_pixels_decreased": false,
+              "candidate_observed_ink_supported": true,
+              "candidate_attachment_supported": true,
+              "candidate_supported": true,
+              "morphology_improved": true,
+              "morphology_worsened": false
+            }
+          },
+          "contamination": {
+            "status": "unchanged",
+            "before": {
+              "by_class": {
+                "other_object": 0
+              },
+              "total_px": 0,
+              "ratio": 0.0
+            },
+            "after": {
+              "by_class": {
+                "other_object": 0
+              },
+              "total_px": 0,
+              "ratio": 0.0
+            },
+            "delta": {
+              "total_px": 0,
+              "ratio": 0.0,
+              "by_class": {
+                "other_object": 0
+              }
+            },
+            "candidate": {
+              "foreign_by_class": {},
+              "foreign_px_total": 0
+            },
+            "forbidden_foreign_classes": [
+              "legend",
+              "text",
+              "axis",
+              "marker",
+              "other_object"
+            ],
+            "max_contamination_px": 0,
+            "flags": {
+              "increased": false,
+              "decreased": false,
+              "not_increased": true,
+              "within_declared_max_after": true,
+              "candidate_foreign_px": 0
+            }
+          },
+          "collateral": {
+            "status": "none",
+            "applicable": false,
+            "other_objects": {},
+            "total_extent_loss_px": 0,
+            "reasons": [],
+            "flags": {
+              "any_other_object_affected": false,
+              "any_unacceptable": false
+            }
+          },
+          "occlusion": {
+            "status": "clear",
+            "hierarchy_declared": true,
+            "target_object_id": "curve_low",
+            "target_z_order": 1,
+            "source_object_id": null,
+            "source_z_order": null,
+            "occlusion_edges": [
+              [
+                "bar_high",
+                "curve_low"
+              ]
+            ],
+            "target_occluders": [
+              "bar_high"
+            ],
+            "target_occluder_details": [
+              {
+                "object_id": "bar_high",
+                "z_order": 2,
+                "via": [
+                  "z_order"
+                ],
+                "owner_mask_px": 16,
+                "support_px": 17,
+                "footprint_px": 17,
+                "candidate_overlap_px": 0
+              }
+            ],
+            "candidate": {
+              "n_pixels": 2,
+              "occluded_by_higher_z_px": 0,
+              "occluded_by": {},
+              "visible_px": 2,
+              "source_priority_excluded_px": 0
+            },
+            "gap": {
+              "before": {
+                "occluded_gap_px": 2,
+                "visible_gap_px": 2,
+                "occluded_gap_count": 1,
+                "visible_gap_count": 2,
+                "occluded_gap_lengths": [
+                  2
+                ],
+                "visible_gap_lengths": [
+                  1,
+                  1
+                ],
+                "visible_support_px": 16,
+                "occluded_support_px": 2,
+                "covered_visible_support_px": 14,
+                "coverage_of_support": 0.777778,
+                "coverage_of_visible_support": 0.875,
+                "unexplained_residual_px": 4,
+                "gap_count": 1,
+                "gap_lengths": [
+                  4
+                ],
+                "gap_total_length": 4
+              },
+              "after": {
+                "occluded_gap_px": 2,
+                "visible_gap_px": 0,
+                "occluded_gap_count": 1,
+                "visible_gap_count": 0,
+                "occluded_gap_lengths": [
+                  2
+                ],
+                "visible_gap_lengths": [],
+                "visible_support_px": 16,
+                "occluded_support_px": 2,
+                "covered_visible_support_px": 16,
+                "coverage_of_support": 0.888889,
+                "coverage_of_visible_support": 1.0,
+                "unexplained_residual_px": 2,
+                "gap_count": 1,
+                "gap_lengths": [
+                  2
+                ],
+                "gap_total_length": 2
+              }
+            },
+            "transfer": null,
+            "exposes_lower_object": false,
+            "exposed_lower_objects": {},
+            "exposed_px": 0,
+            "exposed_observed_ink_px": null,
+            "flags": {
+              "hierarchy_declared": true,
+              "target_has_occluders": true,
+              "candidate_occluded_by_higher_z": false,
+              "add_occluded_by_higher_z": false,
+              "acquisition_occluded_by_higher_z": false,
+              "add_respects_higher_z": true,
+              "transfer_source_is_occluder": false,
+              "transfer_priority_violation": false,
+              "transfer_occluded_to_occluder": false,
+              "exposes_lower_object": false,
+              "gap_occluded_before": true,
+              "gap_fully_occluded_before": false,
+              "gap_occluded_after": true,
+              "gap_fully_occluded_after": true,
+              "competition_lost": false
+            },
+            "reasons": []
+          },
+          "cv_measurements": {
+            "target_before": {
+              "object_id": "curve_low",
+              "mask_sha256": "bde4e21e2e2a967a689b6d8b48f65dccec8798d00f9fcc55cfa138ed042377b0",
+              "n_pixels": 14,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "components": 2,
+              "loops": 0,
+              "skeleton_px": 14,
+              "skeleton_components": 2,
+              "endpoints": 4,
+              "endpoint_points": [
+                [
+                  12,
+                  3
+                ],
+                [
+                  12,
+                  9
+                ],
+                [
+                  12,
+                  14
+                ],
+                [
+                  12,
+                  20
+                ]
+              ],
+              "isolated_pixels": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "support_px": 18,
+              "covered_support_px": 14,
+              "coverage_of_support": 0.777778,
+              "unexplained_residual_px": 4,
+              "gap_count": 1,
+              "gap_lengths": [
+                4
+              ],
+              "gap_total_length": 4,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "nearby_endpoint_pairs": 1,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "endpoint_pairs": [
+                {
+                  "endpoint_a": [
+                    12,
+                    9
+                  ],
+                  "endpoint_b": [
+                    12,
+                    14
+                  ],
+                  "length_px": 5.0
+                }
+              ],
+              "higher_z_footprint_px": 17,
+              "occluded_gap_px": 2,
+              "visible_gap_px": 2,
+              "occluded_gap_count": 1,
+              "visible_gap_count": 2,
+              "occluded_gap_lengths": [
+                2
+              ],
+              "visible_gap_lengths": [
+                1,
+                1
+              ],
+              "visible_support_px": 16,
+              "occluded_support_px": 2,
+              "covered_visible_support_px": 14,
+              "coverage_of_visible_support": 0.875,
+              "contamination_by_class": {
+                "other_object": 0
+              },
+              "contamination_px": 0,
+              "contamination_ratio": 0.0,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "primitive_id": "curve_low",
+              "references_valid": true
+            },
+            "target_after": {
+              "object_id": "curve_low",
+              "mask_sha256": "83b4d01e74e814b72c34b427b90ea7ebae9565cf2aff6ed12d82801205c9a521",
+              "n_pixels": 16,
+              "bbox": [
+                12,
+                3,
+                12,
+                20
+              ],
+              "x_range": [
+                3,
+                20
+              ],
+              "y_range": [
+                12,
+                12
+              ],
+              "components": 2,
+              "loops": 0,
+              "skeleton_px": 16,
+              "skeleton_components": 2,
+              "endpoints": 4,
+              "endpoint_points": [
+                [
+                  12,
+                  3
+                ],
+                [
+                  12,
+                  10
+                ],
+                [
+                  12,
+                  13
+                ],
+                [
+                  12,
+                  20
+                ]
+              ],
+              "isolated_pixels": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "support_px": 18,
+              "covered_support_px": 16,
+              "coverage_of_support": 0.888889,
+              "unexplained_residual_px": 2,
+              "gap_count": 1,
+              "gap_lengths": [
+                2
+              ],
+              "gap_total_length": 2,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "nearby_endpoint_pairs": 1,
+              "gap_endpoint_count": 2,
+              "unconnected_endpoints": 2,
+              "endpoint_pairs": [
+                {
+                  "endpoint_a": [
+                    12,
+                    10
+                  ],
+                  "endpoint_b": [
+                    12,
+                    13
+                  ],
+                  "length_px": 3.0
+                }
+              ],
+              "higher_z_footprint_px": 17,
+              "occluded_gap_px": 2,
+              "visible_gap_px": 0,
+              "occluded_gap_count": 1,
+              "visible_gap_count": 0,
+              "occluded_gap_lengths": [
+                2
+              ],
+              "visible_gap_lengths": [],
+              "visible_support_px": 16,
+              "occluded_support_px": 2,
+              "covered_visible_support_px": 16,
+              "coverage_of_visible_support": 1.0,
+              "contamination_by_class": {
+                "other_object": 0
+              },
+              "contamination_px": 0,
+              "contamination_ratio": 0.0,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "references": [
+                "traj:L"
+              ],
+              "reference_count": 1,
+              "primitive_id": "curve_low",
+              "references_valid": true
+            },
+            "candidate": {
+              "n_pixels": 2,
+              "bbox": [
+                12,
+                10,
+                12,
+                13
+              ],
+              "attached_px": 2,
+              "attachment_ratio": 1.0,
+              "observed_ink_px": 2,
+              "observed_ink_fraction": 1.0,
+              "foreign_by_class": {},
+              "foreign_px_total": 0,
+              "other_object_overlap_px": 0,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              }
+            },
+            "source_before": null,
+            "source_after": null,
+            "anchors": {
+              "support_mask": true,
+              "observed_ink": true,
+              "topology_constraints": true,
+              "foreign_masks": false,
+              "color_semantics": false
+            },
+            "owner_conflict_px": 0,
+            "after_state_violations": [],
+            "hashes": {
+              "before_state": "c4bb917f4f8a0e10b026ca490cbfbdd4aa131b5b53dab62d77065f012c9fba51",
+              "after_state": "e25cc5d820693738ac1613b074b79ee5a37827d3b6dda1cf610b555f23e825e9",
+              "target_mask_before": "bde4e21e2e2a967a689b6d8b48f65dccec8798d00f9fcc55cfa138ed042377b0",
+              "target_mask_after": "83b4d01e74e814b72c34b427b90ea7ebae9565cf2aff6ed12d82801205c9a521",
+              "operation": "3a6c0a2b8ca81e40841934a8bedd352bd2348643e164bd190f534635058fb876",
+              "config": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb"
+            },
+            "config_view": {
+              "channel_order": "rgb",
+              "color_semantics": "ignore",
+              "color_tolerance": 40.0,
+              "gap_max_px": 6.0,
+              "min_gap_px": 1,
+              "min_candidate_attachment_ratio": 0.5,
+              "min_observed_ink_fraction": 0.5
+            }
+          },
+          "vlm_judgment": {
+            "status": "not_called",
+            "judgment": null,
+            "raw_text": null,
+            "parse_error": null,
+            "errors": [],
+            "response_id": null,
+            "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145",
+            "model": null,
+            "request_id": null,
+            "attempts": 0
+          },
+          "unresolved_reasons": [],
+          "tie_signature": "c78a6683e2e5d7da5dfea604b134e39900c50ae9050b471b50fd662e8700f58d",
+          "geometry_sha256": "e36c425b49a46b1a79e533490417d05a6e04b64fe8c47a199be281512462a730"
+        },
+        "decision_hash": "655ab1d8685602525fbe837ead864975a8a37d6b2ef12d72fcdd32d41e1f6263"
+      }
+    ]
+  },
+  "decision_log": "decisions.jsonl",
+  "mask_artifacts": [
+    "U22__dec-a0463f04fe0a0f4d.npz",
+    "U22__dec-ea2ff6e649bc88b0.npz"
+  ]
+}

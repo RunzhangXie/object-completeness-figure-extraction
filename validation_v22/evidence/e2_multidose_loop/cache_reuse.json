@@ -1,0 +1,73 @@
+{
+ "n_records": 630,
+ "n_unique_images": 216,
+ "n_actual_http_calls": 108,
+ "n_records_cache_hit_this_run": 630,
+ "n_unique_live_c13": 108,
+ "n_unique_c11_cache": 108,
+ "records_by_origin": {
+  "c11_cache": 414,
+  "live_c13": 216
+ },
+ "unique_images_by_origin": {
+  "c11_cache": 108,
+  "live_c13": 108
+ },
+ "first_live_http_images_by_dose": {
+  "f005": 36,
+  "f010": 36,
+  "f020": 0,
+  "f030": 0,
+  "f040": 36
+ },
+ "per_dose": {
+  "f005": {
+   "records": 36,
+   "unique_images": 36,
+   "unique_images_live_c13": 36,
+   "unique_images_c11_cache": 0,
+   "first_live_http_images": 36,
+   "records_cache_hit": 36
+  },
+  "f010": {
+   "records": 90,
+   "unique_images": 72,
+   "unique_images_live_c13": 72,
+   "unique_images_c11_cache": 0,
+   "first_live_http_images": 36,
+   "records_cache_hit": 90
+  },
+  "f020": {
+   "records": 90,
+   "unique_images": 72,
+   "unique_images_live_c13": 0,
+   "unique_images_c11_cache": 72,
+   "first_live_http_images": 0,
+   "records_cache_hit": 90
+  },
+  "f030": {
+   "records": 162,
+   "unique_images": 108,
+   "unique_images_live_c13": 0,
+   "unique_images_c11_cache": 108,
+   "first_live_http_images": 0,
+   "records_cache_hit": 162
+  },
+  "f040": {
+   "records": 252,
+   "unique_images": 144,
+   "unique_images_live_c13": 36,
+   "unique_images_c11_cache": 108,
+   "first_live_http_images": 36,
+   "records_cache_hit": 252
+  }
+ },
+ "unique_image_dose_membership": {
+  "f020+f030+f040": 72,
+  "f030+f040": 36,
+  "f005+f010": 36,
+  "f010": 36,
+  "f040": 36
+ },
+ "note": "The six scenarios have nested gap anchors: f=.20 gaps are a subset of f=.30, f=.30 of f=.40 (and f=.05 gaps are a half-width subset of f=.10).  A K=3 tile only shows the local window around one gap, so the same tile image can be pixel-identical across doses and rounds.  Cache key = image sha256 (+ fixed prompt): identical input -> reused response.  n_actual_http_calls = number of distinct live_c13 tile images (each was fetched once, in the cold run); a later cache-replay invocation shows cache_hit=True for every record.  Consequence: per-dose Q1C measurements are NOT independent; f=.20 Q1C is entirely reused from f=.30/f=.40 (and C11) images."
+}

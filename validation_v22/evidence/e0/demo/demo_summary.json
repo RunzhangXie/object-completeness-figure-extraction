@@ -1,0 +1,71 @@
+{
+  "demo": "gap fill on a synthetic solid line (CV-only, VLM not called)",
+  "case_id": "demo-gap-fill",
+  "status": "accepted",
+  "decision_status": "accept",
+  "reason_codes": [
+    "ADD_ACCEPTED",
+    "GAP_REDUCED",
+    "GAP_LENGTH_REDUCED",
+    "INK_COVERAGE_IMPROVED",
+    "RESIDUAL_REDUCED",
+    "TOPOLOGY_IMPROVED",
+    "DECLARED_TOPOLOGY_ADVANCED",
+    "MORPHOLOGY_SUPPORTED",
+    "CONTAMINATION_NOT_INCREASED"
+  ],
+  "improvements": [
+    "extent",
+    "topology",
+    "morphology"
+  ],
+  "extent_before": {
+    "n_pixels": 17,
+    "coverage_of_support": 0.85,
+    "gap_count": 1,
+    "gap_lengths": [
+      3
+    ]
+  },
+  "extent_after": {
+    "n_pixels": 20,
+    "coverage_of_support": 1.0,
+    "gap_count": 0,
+    "gap_lengths": []
+  },
+  "topology_before": {
+    "components": 2,
+    "endpoints": 4,
+    "loops": 0
+  },
+  "topology_after": {
+    "components": 1,
+    "endpoints": 2,
+    "loops": 0
+  },
+  "ledger": {
+    "n_pixels_initial": 17,
+    "n_pixels_final": 20,
+    "added_px": 3,
+    "removed_px": 0,
+    "transferred_px": 0,
+    "expected_final_px": 20,
+    "conserved": true,
+    "owner_unique_final": true,
+    "state_valid_final": true,
+    "applied_operation_ids": [
+      "demo-add-gap"
+    ],
+    "n_applied_ops": 1
+  },
+  "before_state_hash": "499ead1d2c2709dd6bb0784c8b5227e7bbbd748a34cf90412f4a430477bae3b3",
+  "after_state_hash": "14fe8a1df59f1fea2ba1c404b19df79e86266bd368c2f5ad38cd0ee81b5203cc",
+  "before_mask_sha256": "e63542b18b11fd0b31d1dc307df0b9a3dc302e3b5e5c5c5dd5a25ed57f43cc78",
+  "after_mask_sha256": "5d24711f4fcb38087070a617f85c50782f084609e3745cd530d5d484f79e759c",
+  "decision_hash": "5936324147af72e65e014fdd3baea4eed94b97b2106773c9ba09c8a925c1862a",
+  "decision_id": "dec-4043174306457db6",
+  "decisions_log": "decisions.jsonl",
+  "mask_artifacts": [
+    "demo-gap-fill__dec-4043174306457db6.npz"
+  ]
+}

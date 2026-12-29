@@ -1,0 +1,1422 @@
+{
+  "schema_version": "synth3.validation/1.0",
+  "dataset": "synth3",
+  "run_utc": "2026-12-27T10:24:40+00:00",
+  "partition": "all",
+  "repro_mode": "sample",
+  "elapsed_seconds": 232.94,
+  "overall_status": "FAIL",
+  "n_checks": 24,
+  "n_pass": 23,
+  "n_fail": 1,
+  "checks": [
+    {
+      "id": "G01_layout_files",
+      "title": "目录结构、每 case 7 个文件齐全且无多余",
+      "requirement": "cases/<split>/<exp>/<dose>/<style>/<case_id>/ 恰好含 7 个必需文件；manifest.path 与磁盘一致",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "G02_counts_dose_grid",
+      "title": "规模与剂量网格",
+      "requirement": "pilot=432, final=1296；每实验 6 档；final 每档 24 scene×3 style；pilot 每档 8 scene×3 style",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "G03_seeds_assignment",
+      "title": "seed 唯一性、范围、场景共享与赋值规则",
+      "requirement": "pilot case 900000–909999/scenario 910000–919999；final case 920000–929999/scenario 930000–939999；唯一；同场景 18 case 共用 scenario_seed；与 enumerator 完全一致",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "G04_figure_sha_png",
+      "title": "图 SHA256 / PNG 可读性 / 尺寸 DPI",
+      "requirement": "figure.png SHA256 与 manifest 一致；可解码、RGB、960×640、dpi=100、PNG Software 含 case_id/case_seed；SHA 无重复",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "G05_manifest_consistency",
+      "title": "manifest 列与 GT/render_info 标量一致",
+      "requirement": "manifest 列集合固定；sha/bytes/dims/seeds/dose/实验特有列与 gt/render_info 一致；dose 值在配置网格中",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "G06_splits_lock_config",
+      "title": "split CSV、split_lock、config 副本哈希一致",
+      "requirement": "pilot/final CSV = manifest 子集；split_lock 的计数/seed/哈希与文件一致；config 副本字节相同",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "G07_readme_build_meta",
+      "title": "README schema、build_meta 与 synth2 只读",
+      "requirement": "README 存在且含关键 schema 字段；build_meta 的 generator/config/synth2 哈希一致",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "C01_gt_schema_bounds",
+      "title": "GT 数组形状、有限性、边界与坐标映射",
+      "requirement": "npz 键集合/形状/dtype 正确；全部有限；px 在画布内；data 在轴范围；px==affine(data)；JSON 无 NaN/Inf",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "C02_gt_cross_consistency",
+      "title": "GT JSON↔NPZ、派生计数与 manifest 一致",
+      "requirement": "JSON 坐标与 npz 逐元素一致；mask/计数/gap 定义与 npz 自洽；manifest n_gt_pts/n_curves_gt/实验列正确",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "C03_gt_render_readback",
+      "title": "GT 回读：figure 中目标墨迹与 GT 一致",
+      "requirement": "GT 中心线处目标 alpha≥128（≥99.9%）；目标 alpha 像素到中心线 ≤2.8px；线宽≈3.0px；中心线亮度<130；中心线采样像素墨迹暗",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "C04_case_meta_no_leak",
+      "title": "case_meta.json 仅允许输入、无 GT 泄漏",
+      "requirement": "键白名单；caption/structure_prior 与 E3 计数一致；递归无 mask/visible/occluded/GT/centerline 等泄漏字段或引用",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "C05_image_readability",
+      "title": "图像最小尺寸、有效分辨率与可读性",
+      "requirement": "960×640 RGB、dpi=100、PNG 8KB–1.2MB；目标墨迹像素≥1000；暗像素比例 0.008–0.06；背景亮度 225–240；对比度；image_stats 与重算一致",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "C06_spec_render_info",
+      "title": "spec.json / render_info.json 完整与一致",
+      "requirement": "schema/版本/seed/剂量/线宽/画布/source+config SHA/scenario SHA 与 config、git 文件、manifest 一致；必含字段齐全",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E1A_scenario_invariance",
+      "title": "E1 同场景 GT/几何/噪声场跨剂量与 style 不变",
+      "requirement": "18 个 case 的 centerline/evaluable/column GT/target_alpha 逐元素相同；scenario.json 字节相同；Z sha 相同",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E1B_noise_dose",
+      "title": "E1 噪声剂量实现（共享 Z、精确预测、实际 sd、裁切、σ=0）",
+      "requirement": "img(σ)==rint(clip(base+σZ)) 逐像素成立；实际 bg sd 与名义偏差≤max(0.25,6%)；跨剂量/跨 style 残差高相关；σ=0 无噪声",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E1C_evaluable_columns",
+      "title": "E1 可评点/列规则与最低数量",
+      "requirement": "exclude=首尾 6 顶点+斜率>2.0；列 GT 规则与 mask 一致；n_eval≥100、n_col_eval≥300；列 y 与中心线插值一致",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E2A_scenario_invariance_gaps",
+      "title": "E2 场景固定：full/伴随/alpha/缺口计划不变；图例不变；仅目标墨迹变化",
+      "requirement": "18 case 的 target full/companion/alpha_full/列 GT 相同；缺口锚点固定且嵌套增长；f=0 无移除；legend 不随剂量变；变化像素列⊆缺口带±4px",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E2B_missing_dose",
+      "title": "E2 缺失剂量实现：实际列/顶点/墨量缺失、缺口数、单调性",
+      "requirement": "actual columns ≈ nominal (|Δ|≤0.02)；vertices |Δ|≤0.01；gap_count 0,1,2,2,3,4；M=0,8,16,32,48,64；actual ink 单调且=1−Σalpha_vis/Σalpha_full",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E2C_gap_residual_readback",
+      "title": "E2 缺口几何：中心移除、可见顶点保留、gap_mask、flank residual、伴随/图例回读",
+      "requirement": "missing 顶点中心 alpha_visible≤5 且 full≥128；visible 顶点 full=visible≥128；gap_mask=(removal≥128)&(full≥16)；flank 保留比例 0.10–0.60；伴随中心墨迹暗",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E3A_scenario_invariance_prefix",
+      "title": "E3 同场景仅 m 变：scenario 相同、分支前缀嵌套、style 间 GT 相同",
+      "requirement": "18 case scenario.json 字节相同；m 增大时前 m 支/apex/共享区间/端点逐点不变；同 (scene,dose) 三 style 的 GT/target_alpha 相同",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E3B_branch_separability",
+      "title": "E3 分支数剂量实现与端点可分辨性",
+      "requirement": "branch_count==dose m==n_branches_gt；端点两两最小距≥15px；右端连通域数==m；branch_slot=0..m−1；分支墨迹支持≥0.99",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "E3C_shared_interval_ink_caption",
+      "title": "E3 共享 apex/共享区间/可见合并区间/墨迹回读/caption 计数",
+      "requirement": "每支首点==apex_px、末点==endpoint_px；shared_interval 内所有分支 y==y_apex；merged 区间重算一致；GT 回读一致；caption_claims.branch_count==m 且与 case_meta/caption 一致",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    },
+    {
+      "id": "R01_reproducibility",
+      "title": "生成器可重复：同 case 重生成全部 7 文件哈希一致",
+      "requirement": "按 manifest 的 case_seed/scenario_seed 重渲染，figure SHA 与 7 文件字节全部一致",
+      "status": "FAIL",
+      "n_failures": 216,
+      "examples": [
+        "s3_pilot_E1_localization_sigma_0_clean_c900000: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_0_clean_c900000: files differ on rebuild: figure.png;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_0_serif_inward_c900010: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_0_serif_inward_c900010: files differ on rebuild: figure.png;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_4_clean_c900087: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_4_clean_c900087: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_4_serif_inward_c900073: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_4_serif_inward_c900073: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_0_grayscale_scan_c900020: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_0_grayscale_scan_c900020: files differ on rebuild: figure.png;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_2_clean_c900066: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_2_clean_c900066: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_4_grayscale_scan_c900083: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_4_grayscale_scan_c900083: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_2_serif_inward_c900052: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_2_serif_inward_c900052: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_1_clean_c900045: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_1_clean_c900045: files differ on rebuild: figure.png;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_1_grayscale_scan_c900041: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_1_grayscale_scan_c900041: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_6_clean_c900108: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_6_clean_c900108: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_1_serif_inward_c900031: regenerated figure sha != manifest",
+        "s3_pilot_E1_localization_sigma_1_serif_inward_c900031: files differ on rebuild: figure.png;gt.json;gt.npz;render_info.json",
+        "s3_pilot_E1_localization_sigma_2_grayscale_scan_c900062: regenerated figure sha != manifest"
+      ]
+    },
+    {
+      "id": "X01_uniqueness_misc",
+      "title": "图哈希唯一性、dataset 文件统计与其他",
+      "requirement": "1728 张图 SHA 无重复；文件大小统计合理；总大小记录",
+      "status": "PASS",
+      "n_failures": 0,
+      "examples": []
+    }
+  ],
+  "counts": {
+    "n_rows_manifest": 1728,
+    "n_rows_selected": 1728,
+    "expected_counts_by_split_experiment": {
+      "pilot/E1_localization": 144,
+      "pilot/E2_residual": 144,
+      "pilot/E3_discrete": 144,
+      "final/E1_localization": 432,
+      "final/E2_residual": 432,
+      "final/E3_discrete": 432
+    },
+    "total_cases_expected": 1728,
+    "n_scenarios_expected": 96,
+    "seed_ranges": {
+      "pilot": {
+        "case": [
+          900000,
+          900431
+        ],
+        "case_pool": [
+          900000,
+          909999
+        ],
+        "scenario": [
+          910000,
+          910023
+        ],
+        "scenario_pool": [
+          910000,
+          919999
+        ],
+        "n_case_seeds": 432,
+        "n_scenario_seeds": 24
+      },
+      "final": {
+        "case": [
+          920000,
+          921295
+        ],
+        "case_pool": [
+          920000,
+          929999
+        ],
+        "scenario": [
+          930000,
+          930071
+        ],
+        "scenario_pool": [
+          930000,
+          939999
+        ],
+        "n_case_seeds": 1296,
+        "n_scenario_seeds": 72
+      }
+    },
+    "n_case_seeds_unique": 1728,
+    "n_scenario_seeds_unique": 96,
+    "n_cases": 1728,
+    "counts_by_split_experiment": {
+      "pilot": {
+        "E1_localization": 144,
+        "E2_residual": 144,
+        "E3_discrete": 144
+      },
+      "final": {
+        "E1_localization": 432,
+        "E2_residual": 432,
+        "E3_discrete": 432
+      }
+    },
+    "counts_by_split_experiment_dose": {
+      "pilot": {
+        "E1_localization": {
+          "sigma_0": 24,
+          "sigma_1": 24,
+          "sigma_2": 24,
+          "sigma_4": 24,
+          "sigma_6": 24,
+          "sigma_9": 24
+        },
+        "E2_residual": {
+          "missing_000": 24,
+          "missing_005": 24,
+          "missing_010": 24,
+          "missing_020": 24,
+          "missing_030": 24,
+          "missing_040": 24
+        },
+        "E3_discrete": {
+          "branches_2": 24,
+          "branches_3": 24,
+          "branches_4": 24,
+          "branches_5": 24,
+          "branches_6": 24,
+          "branches_8": 24
+        }
+      },
+      "final": {
+        "E1_localization": {
+          "sigma_0": 72,
+          "sigma_1": 72,
+          "sigma_2": 72,
+          "sigma_4": 72,
+          "sigma_6": 72,
+          "sigma_9": 72
+        },
+        "E2_residual": {
+          "missing_000": 72,
+          "missing_005": 72,
+          "missing_010": 72,
+          "missing_020": 72,
+          "missing_030": 72,
+          "missing_040": 72
+        },
+        "E3_discrete": {
+          "branches_2": 72,
+          "branches_3": 72,
+          "branches_4": 72,
+          "branches_5": 72,
+          "branches_6": 72,
+          "branches_8": 72
+        }
+      }
+    },
+    "n_unique_figure_sha256": 1728,
+    "total_figure_bytes": 313580642,
+    "mean_figure_bytes": 181470.2789351852,
+    "min_figure_bytes": 15911,
+    "max_figure_bytes": 648753,
+    "n_case_dirs_on_disk": 1728,
+    "n_required_files_expected": 12096,
+    "split_lock": {
+      "manifest_sha256": "678ad2f75995c3efc9c8c0b99711eb66616544343ba22c1e4ab617c275e1f7ef",
+      "generator_sha256": "f2569d99c65c0e07c52f475e03414c94447650dc8fe01d54b618558f87b71806",
+      "config_sha256": "cbe0dc985f5ce5dc9510a0035ac90450f19924f1f7bf6c94f8aaf8f82d3f26a0"
+    },
+    "build_meta": {
+      "built_utc": "2026-12-27T03:16:55+00:00",
+      "elapsed_seconds": 48.975
+    }
+  },
+  "dose_quality": {
+    "E1_localization": {
+      "by_split_style_dose": [
+        {
+          "split": "final",
+          "style": "clean",
+          "dose_name": "sigma_0",
+          "dose_value": 0.0,
+          "n": 24,
+          "sigma_nominal": 0.0,
+          "actual_bg_mean": 0.0,
+          "actual_bg_min": 0.0,
+          "actual_bg_max": 0.0,
+          "residual_all_mean": 0.0,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "clean",
+          "dose_name": "sigma_1",
+          "dose_value": 1.0,
+          "n": 24,
+          "sigma_nominal": 1.0,
+          "actual_bg_mean": 1.040398,
+          "actual_bg_min": 1.038214,
+          "actual_bg_max": 1.042354,
+          "residual_all_mean": 1.040369,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "clean",
+          "dose_name": "sigma_2",
+          "dose_value": 2.0,
+          "n": 24,
+          "sigma_nominal": 2.0,
+          "actual_bg_mean": 2.020054,
+          "actual_bg_min": 2.016325,
+          "actual_bg_max": 2.023578,
+          "residual_all_mean": 2.019966,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "clean",
+          "dose_name": "sigma_4",
+          "dose_value": 4.0,
+          "n": 24,
+          "sigma_nominal": 4.0,
+          "actual_bg_mean": 4.008949,
+          "actual_bg_min": 4.00067,
+          "actual_bg_max": 4.015594,
+          "residual_all_mean": 4.008807,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "clean",
+          "dose_name": "sigma_6",
+          "dose_value": 6.0,
+          "n": 24,
+          "sigma_nominal": 6.0,
+          "actual_bg_mean": 6.004424,
+          "actual_bg_min": 5.992273,
+          "actual_bg_max": 6.014658,
+          "residual_all_mean": 6.004222,
+          "clip_high_max": 8.301e-05,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "clean",
+          "dose_name": "sigma_9",
+          "dose_value": 9.0,
+          "n": 24,
+          "sigma_nominal": 9.0,
+          "actual_bg_mean": 8.958244,
+          "actual_bg_min": 8.941158,
+          "actual_bg_max": 8.972084,
+          "residual_all_mean": 8.958698,
+          "clip_high_max": 0.00539062,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_0",
+          "dose_value": 0.0,
+          "n": 24,
+          "sigma_nominal": 0.0,
+          "actual_bg_mean": 0.0,
+          "actual_bg_min": 0.0,
+          "actual_bg_max": 0.0,
+          "residual_all_mean": 0.0,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "final",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_1",
+          "dose_value": 1.0,
+          "n": 24,
+          "sigma_nominal": 1.0,
+          "actual_bg_mean": 1.040396,
+          "actual_bg_min": 1.038195,
+          "actual_bg_max": 1.042341,
+          "residual_all_mean": 1.040369,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "final",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_2",
+          "dose_value": 2.0,
+          "n": 24,
+          "sigma_nominal": 2.0,
+          "actual_bg_mean": 2.020049,
+          "actual_bg_min": 2.0163,
+          "actual_bg_max": 2.023557,
+          "residual_all_mean": 2.019966,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "final",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_4",
+          "dose_value": 4.0,
+          "n": 24,
+          "sigma_nominal": 4.0,
+          "actual_bg_mean": 4.008941,
+          "actual_bg_min": 4.000632,
+          "actual_bg_max": 4.015554,
+          "residual_all_mean": 4.008807,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "final",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_6",
+          "dose_value": 6.0,
+          "n": 24,
+          "sigma_nominal": 6.0,
+          "actual_bg_mean": 6.004222,
+          "actual_bg_min": 5.991941,
+          "actual_bg_max": 6.014337,
+          "residual_all_mean": 6.004036,
+          "clip_high_max": 0.0001123,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "final",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_9",
+          "dose_value": 9.0,
+          "n": 24,
+          "sigma_nominal": 9.0,
+          "actual_bg_mean": 8.95477,
+          "actual_bg_min": 8.937476,
+          "actual_bg_max": 8.968557,
+          "residual_all_mean": 8.955325,
+          "clip_high_max": 0.0057666,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "final",
+          "style": "serif_inward",
+          "dose_name": "sigma_0",
+          "dose_value": 0.0,
+          "n": 24,
+          "sigma_nominal": 0.0,
+          "actual_bg_mean": 0.0,
+          "actual_bg_min": 0.0,
+          "actual_bg_max": 0.0,
+          "residual_all_mean": 0.0,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "serif_inward",
+          "dose_name": "sigma_1",
+          "dose_value": 1.0,
+          "n": 24,
+          "sigma_nominal": 1.0,
+          "actual_bg_mean": 1.040413,
+          "actual_bg_min": 1.038245,
+          "actual_bg_max": 1.042478,
+          "residual_all_mean": 1.040369,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "serif_inward",
+          "dose_name": "sigma_2",
+          "dose_value": 2.0,
+          "n": 24,
+          "sigma_nominal": 2.0,
+          "actual_bg_mean": 2.020089,
+          "actual_bg_min": 2.016409,
+          "actual_bg_max": 2.023783,
+          "residual_all_mean": 2.019966,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "serif_inward",
+          "dose_name": "sigma_4",
+          "dose_value": 4.0,
+          "n": 24,
+          "sigma_nominal": 4.0,
+          "actual_bg_mean": 4.009028,
+          "actual_bg_min": 4.000928,
+          "actual_bg_max": 4.016015,
+          "residual_all_mean": 4.008807,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "serif_inward",
+          "dose_name": "sigma_6",
+          "dose_value": 6.0,
+          "n": 24,
+          "sigma_nominal": 6.0,
+          "actual_bg_mean": 6.004535,
+          "actual_bg_min": 5.992635,
+          "actual_bg_max": 6.015348,
+          "residual_all_mean": 6.004224,
+          "clip_high_max": 8.301e-05,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "style": "serif_inward",
+          "dose_name": "sigma_9",
+          "dose_value": 9.0,
+          "n": 24,
+          "sigma_nominal": 9.0,
+          "actual_bg_mean": 8.958414,
+          "actual_bg_min": 8.94165,
+          "actual_bg_max": 8.973108,
+          "residual_all_mean": 8.958701,
+          "clip_high_max": 0.00539388,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "clean",
+          "dose_name": "sigma_0",
+          "dose_value": 0.0,
+          "n": 8,
+          "sigma_nominal": 0.0,
+          "actual_bg_mean": 0.0,
+          "actual_bg_min": 0.0,
+          "actual_bg_max": 0.0,
+          "residual_all_mean": 0.0,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "clean",
+          "dose_name": "sigma_1",
+          "dose_value": 1.0,
+          "n": 8,
+          "sigma_nominal": 1.0,
+          "actual_bg_mean": 1.040603,
+          "actual_bg_min": 1.038987,
+          "actual_bg_max": 1.042314,
+          "residual_all_mean": 1.040569,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "clean",
+          "dose_name": "sigma_2",
+          "dose_value": 2.0,
+          "n": 8,
+          "sigma_nominal": 2.0,
+          "actual_bg_mean": 2.020275,
+          "actual_bg_min": 2.017854,
+          "actual_bg_max": 2.022828,
+          "residual_all_mean": 2.020164,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "clean",
+          "dose_name": "sigma_4",
+          "dose_value": 4.0,
+          "n": 8,
+          "sigma_nominal": 4.0,
+          "actual_bg_mean": 4.009516,
+          "actual_bg_min": 4.004711,
+          "actual_bg_max": 4.014589,
+          "residual_all_mean": 4.009312,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "clean",
+          "dose_name": "sigma_6",
+          "dose_value": 6.0,
+          "n": 8,
+          "sigma_nominal": 6.0,
+          "actual_bg_mean": 6.005398,
+          "actual_bg_min": 5.998104,
+          "actual_bg_max": 6.012442,
+          "residual_all_mean": 6.005134,
+          "clip_high_max": 6.348e-05,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "clean",
+          "dose_name": "sigma_9",
+          "dose_value": 9.0,
+          "n": 8,
+          "sigma_nominal": 9.0,
+          "actual_bg_mean": 8.96009,
+          "actual_bg_min": 8.948236,
+          "actual_bg_max": 8.970736,
+          "residual_all_mean": 8.960456,
+          "clip_high_max": 0.00533203,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_0",
+          "dose_value": 0.0,
+          "n": 8,
+          "sigma_nominal": 0.0,
+          "actual_bg_mean": 0.0,
+          "actual_bg_min": 0.0,
+          "actual_bg_max": 0.0,
+          "residual_all_mean": 0.0,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "pilot",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_1",
+          "dose_value": 1.0,
+          "n": 8,
+          "sigma_nominal": 1.0,
+          "actual_bg_mean": 1.040606,
+          "actual_bg_min": 1.038977,
+          "actual_bg_max": 1.042319,
+          "residual_all_mean": 1.040569,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "pilot",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_2",
+          "dose_value": 2.0,
+          "n": 8,
+          "sigma_nominal": 2.0,
+          "actual_bg_mean": 2.020278,
+          "actual_bg_min": 2.017848,
+          "actual_bg_max": 2.022838,
+          "residual_all_mean": 2.020164,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "pilot",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_4",
+          "dose_value": 4.0,
+          "n": 8,
+          "sigma_nominal": 4.0,
+          "actual_bg_mean": 4.009519,
+          "actual_bg_min": 4.00468,
+          "actual_bg_max": 4.014599,
+          "residual_all_mean": 4.009312,
+          "clip_high_max": 1.63e-06,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "pilot",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_6",
+          "dose_value": 6.0,
+          "n": 8,
+          "sigma_nominal": 6.0,
+          "actual_bg_mean": 6.005221,
+          "actual_bg_min": 5.997895,
+          "actual_bg_max": 6.012318,
+          "residual_all_mean": 6.004954,
+          "clip_high_max": 9.603e-05,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "pilot",
+          "style": "grayscale_scan",
+          "dose_name": "sigma_9",
+          "dose_value": 9.0,
+          "n": 8,
+          "sigma_nominal": 9.0,
+          "actual_bg_mean": 8.956793,
+          "actual_bg_min": 8.944684,
+          "actual_bg_max": 8.968014,
+          "residual_all_mean": 8.957234,
+          "clip_high_max": 0.00566081,
+          "centerline_luma_median": 85.0
+        },
+        {
+          "split": "pilot",
+          "style": "serif_inward",
+          "dose_name": "sigma_0",
+          "dose_value": 0.0,
+          "n": 8,
+          "sigma_nominal": 0.0,
+          "actual_bg_mean": 0.0,
+          "actual_bg_min": 0.0,
+          "actual_bg_max": 0.0,
+          "residual_all_mean": 0.0,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "serif_inward",
+          "dose_name": "sigma_1",
+          "dose_value": 1.0,
+          "n": 8,
+          "sigma_nominal": 1.0,
+          "actual_bg_mean": 1.040612,
+          "actual_bg_min": 1.03898,
+          "actual_bg_max": 1.042307,
+          "residual_all_mean": 1.040569,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "serif_inward",
+          "dose_name": "sigma_2",
+          "dose_value": 2.0,
+          "n": 8,
+          "sigma_nominal": 2.0,
+          "actual_bg_mean": 2.020288,
+          "actual_bg_min": 2.017888,
+          "actual_bg_max": 2.022848,
+          "residual_all_mean": 2.020164,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "serif_inward",
+          "dose_name": "sigma_4",
+          "dose_value": 4.0,
+          "n": 8,
+          "sigma_nominal": 4.0,
+          "actual_bg_mean": 4.009527,
+          "actual_bg_min": 4.004678,
+          "actual_bg_max": 4.01453,
+          "residual_all_mean": 4.009312,
+          "clip_high_max": 0.0,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "serif_inward",
+          "dose_name": "sigma_6",
+          "dose_value": 6.0,
+          "n": 8,
+          "sigma_nominal": 6.0,
+          "actual_bg_mean": 6.005425,
+          "actual_bg_min": 5.998061,
+          "actual_bg_max": 6.012428,
+          "residual_all_mean": 6.005134,
+          "clip_high_max": 6.348e-05,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "style": "serif_inward",
+          "dose_name": "sigma_9",
+          "dose_value": 9.0,
+          "n": 8,
+          "sigma_nominal": 9.0,
+          "actual_bg_mean": 8.960156,
+          "actual_bg_min": 8.948267,
+          "actual_bg_max": 8.970562,
+          "residual_all_mean": 8.960476,
+          "clip_high_max": 0.00533529,
+          "centerline_luma_median": 84.18599999999999
+        }
+      ],
+      "e1_z_corr_dose_min": 0.984523,
+      "e1_z_corr_style_min": 1.0,
+      "e1_exact_model_mismatch_cases": 0,
+      "e1_exact_model_pixels_checked": 884736000,
+      "e1_zsha_bad_scenarios": 0,
+      "e1_sigma0_bg_std": {
+        "clean": [
+          0.0,
+          0.0
+        ],
+        "serif_inward": [
+          0.0,
+          0.0
+        ],
+        "grayscale_scan": [
+          1.37502,
+          1.416358
+        ]
+      },
+      "e1_sigma0_hf_std": {
+        "clean": [
+          0.001377,
+          0.009441
+        ],
+        "serif_inward": [
+          0.001377,
+          0.009441
+        ],
+        "grayscale_scan": [
+          0.421413,
+          0.423608
+        ]
+      },
+      "e1_sigma0_exact_bg_fraction": {
+        "clean": [
+          1.0,
+          1.0
+        ],
+        "serif_inward": [
+          1.0,
+          1.0
+        ],
+        "grayscale_scan": [
+          0.28288,
+          0.292632
+        ]
+      }
+    },
+    "E2_residual": {
+      "by_split_dose": [
+        {
+          "split": "final",
+          "dose_name": "missing_000",
+          "dose_value": 0.0,
+          "n": 72,
+          "nominal": 0.0,
+          "actual_columns_mean": 0.0,
+          "actual_columns_min": 0.0,
+          "actual_columns_max": 0.0,
+          "actual_vertices_mean": 0.0,
+          "actual_ink_mean": 0.0,
+          "residual_ink_mean": 0.0,
+          "flank_pixel_fraction_mean": 0.0,
+          "gap_count": "0",
+          "missing_vertex_count": "0"
+        },
+        {
+          "split": "final",
+          "dose_name": "missing_005",
+          "dose_value": 0.05,
+          "n": 72,
+          "nominal": 0.05,
+          "actual_columns_mean": 0.050945,
+          "actual_columns_min": 0.050667,
+          "actual_columns_max": 0.052,
+          "actual_vertices_mean": 0.049689,
+          "actual_ink_mean": 0.045321,
+          "residual_ink_mean": 0.157926,
+          "flank_pixel_fraction_mean": 0.545074,
+          "gap_count": "1",
+          "missing_vertex_count": "8"
+        },
+        {
+          "split": "final",
+          "dose_name": "missing_010",
+          "dose_value": 0.1,
+          "n": 72,
+          "nominal": 0.1,
+          "actual_columns_mean": 0.101889,
+          "actual_columns_min": 0.101333,
+          "actual_columns_max": 0.104,
+          "actual_vertices_mean": 0.099379,
+          "actual_ink_mean": 0.089905,
+          "residual_ink_mean": 0.157777,
+          "flank_pixel_fraction_mean": 0.543007,
+          "gap_count": "2",
+          "missing_vertex_count": "16"
+        },
+        {
+          "split": "final",
+          "dose_name": "missing_020",
+          "dose_value": 0.2,
+          "n": 72,
+          "nominal": 0.2,
+          "actual_columns_mean": 0.202056,
+          "actual_columns_min": 0.2,
+          "actual_columns_max": 0.202667,
+          "actual_vertices_mean": 0.198758,
+          "actual_ink_mean": 0.176664,
+          "residual_ink_mean": 0.157977,
+          "flank_pixel_fraction_mean": 0.548003,
+          "gap_count": "2",
+          "missing_vertex_count": "32"
+        },
+        {
+          "split": "final",
+          "dose_name": "missing_030",
+          "dose_value": 0.3,
+          "n": 72,
+          "nominal": 0.3,
+          "actual_columns_mean": 0.303167,
+          "actual_columns_min": 0.3,
+          "actual_columns_max": 0.304,
+          "actual_vertices_mean": 0.298137,
+          "actual_ink_mean": 0.260098,
+          "residual_ink_mean": 0.157958,
+          "flank_pixel_fraction_mean": 0.548172,
+          "gap_count": "3",
+          "missing_vertex_count": "48"
+        },
+        {
+          "split": "final",
+          "dose_name": "missing_040",
+          "dose_value": 0.4,
+          "n": 72,
+          "nominal": 0.4,
+          "actual_columns_mean": 0.404222,
+          "actual_columns_min": 0.401333,
+          "actual_columns_max": 0.405333,
+          "actual_vertices_mean": 0.397516,
+          "actual_ink_mean": 0.342975,
+          "residual_ink_mean": 0.158178,
+          "flank_pixel_fraction_mean": 0.548727,
+          "gap_count": "4",
+          "missing_vertex_count": "64"
+        },
+        {
+          "split": "pilot",
+          "dose_name": "missing_000",
+          "dose_value": 0.0,
+          "n": 24,
+          "nominal": 0.0,
+          "actual_columns_mean": 0.0,
+          "actual_columns_min": 0.0,
+          "actual_columns_max": 0.0,
+          "actual_vertices_mean": 0.0,
+          "actual_ink_mean": 0.0,
+          "residual_ink_mean": 0.0,
+          "flank_pixel_fraction_mean": 0.0,
+          "gap_count": "0",
+          "missing_vertex_count": "0"
+        },
+        {
+          "split": "pilot",
+          "dose_name": "missing_005",
+          "dose_value": 0.05,
+          "n": 24,
+          "nominal": 0.05,
+          "actual_columns_mean": 0.050834,
+          "actual_columns_min": 0.050667,
+          "actual_columns_max": 0.052,
+          "actual_vertices_mean": 0.049689,
+          "actual_ink_mean": 0.045292,
+          "residual_ink_mean": 0.157181,
+          "flank_pixel_fraction_mean": 0.544732,
+          "gap_count": "1",
+          "missing_vertex_count": "8"
+        },
+        {
+          "split": "pilot",
+          "dose_name": "missing_010",
+          "dose_value": 0.1,
+          "n": 24,
+          "nominal": 0.1,
+          "actual_columns_mean": 0.102,
+          "actual_columns_min": 0.101333,
+          "actual_columns_max": 0.102667,
+          "actual_vertices_mean": 0.099379,
+          "actual_ink_mean": 0.09247,
+          "residual_ink_mean": 0.157838,
+          "flank_pixel_fraction_mean": 0.548578,
+          "gap_count": "2",
+          "missing_vertex_count": "16"
+        },
+        {
+          "split": "pilot",
+          "dose_name": "missing_020",
+          "dose_value": 0.2,
+          "n": 24,
+          "nominal": 0.2,
+          "actual_columns_mean": 0.202,
+          "actual_columns_min": 0.201333,
+          "actual_columns_max": 0.202667,
+          "actual_vertices_mean": 0.198758,
+          "actual_ink_mean": 0.179737,
+          "residual_ink_mean": 0.158268,
+          "flank_pixel_fraction_mean": 0.551002,
+          "gap_count": "2",
+          "missing_vertex_count": "32"
+        },
+        {
+          "split": "pilot",
+          "dose_name": "missing_030",
+          "dose_value": 0.3,
+          "n": 24,
+          "nominal": 0.3,
+          "actual_columns_mean": 0.303,
+          "actual_columns_min": 0.301333,
+          "actual_columns_max": 0.304,
+          "actual_vertices_mean": 0.298137,
+          "actual_ink_mean": 0.266834,
+          "residual_ink_mean": 0.158781,
+          "flank_pixel_fraction_mean": 0.550905,
+          "gap_count": "3",
+          "missing_vertex_count": "48"
+        },
+        {
+          "split": "pilot",
+          "dose_name": "missing_040",
+          "dose_value": 0.4,
+          "n": 24,
+          "nominal": 0.4,
+          "actual_columns_mean": 0.404,
+          "actual_columns_min": 0.401333,
+          "actual_columns_max": 0.405333,
+          "actual_vertices_mean": 0.397516,
+          "actual_ink_mean": 0.35276,
+          "residual_ink_mean": 0.158753,
+          "flank_pixel_fraction_mean": 0.550385,
+          "gap_count": "4",
+          "missing_vertex_count": "64"
+        }
+      ],
+      "e2_legend_bbox_varying_scenarios": 0,
+      "e2_legend_crop_varying": 0,
+      "e2_changed_columns_outside_gap_band": 0,
+      "e2_gap_growth_nested_ok": true
+    },
+    "E3_discrete": {
+      "by_split_dose": [
+        {
+          "split": "final",
+          "dose_name": "branches_2",
+          "dose_value": 2,
+          "n": 24,
+          "branch_count": 2,
+          "endpoint_min_sep_min": 82.18,
+          "endpoint_min_sep_mean": 98.4948,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "2",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.185,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "dose_name": "branches_3",
+          "dose_value": 3,
+          "n": 24,
+          "branch_count": 3,
+          "endpoint_min_sep_min": 35.402,
+          "endpoint_min_sep_mean": 51.0889,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "3",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.185,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "dose_name": "branches_4",
+          "dose_value": 4,
+          "n": 24,
+          "branch_count": 4,
+          "endpoint_min_sep_min": 30.595,
+          "endpoint_min_sep_mean": 47.1374,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "4",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.185,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "dose_name": "branches_5",
+          "dose_value": 5,
+          "n": 24,
+          "branch_count": 5,
+          "endpoint_min_sep_min": 30.595,
+          "endpoint_min_sep_mean": 45.5705,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "5",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.185,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "dose_name": "branches_6",
+          "dose_value": 6,
+          "n": 24,
+          "branch_count": 6,
+          "endpoint_min_sep_min": 30.595,
+          "endpoint_min_sep_mean": 42.8408,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "6",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.185,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "final",
+          "dose_name": "branches_8",
+          "dose_value": 8,
+          "n": 24,
+          "branch_count": 8,
+          "endpoint_min_sep_min": 26.834,
+          "endpoint_min_sep_mean": 38.7509,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "8",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.185,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "dose_name": "branches_2",
+          "dose_value": 2,
+          "n": 8,
+          "branch_count": 2,
+          "endpoint_min_sep_min": 77.957,
+          "endpoint_min_sep_mean": 90.7714,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "2",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.0319,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "dose_name": "branches_3",
+          "dose_value": 3,
+          "n": 8,
+          "branch_count": 3,
+          "endpoint_min_sep_min": 42.382,
+          "endpoint_min_sep_mean": 55.8131,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "3",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.0319,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "dose_name": "branches_4",
+          "dose_value": 4,
+          "n": 8,
+          "branch_count": 4,
+          "endpoint_min_sep_min": 33.808,
+          "endpoint_min_sep_mean": 46.5756,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "4",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.0319,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "dose_name": "branches_5",
+          "dose_value": 5,
+          "n": 8,
+          "branch_count": 5,
+          "endpoint_min_sep_min": 33.808,
+          "endpoint_min_sep_mean": 44.8025,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "5",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.0319,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "dose_name": "branches_6",
+          "dose_value": 6,
+          "n": 8,
+          "branch_count": 6,
+          "endpoint_min_sep_min": 33.808,
+          "endpoint_min_sep_mean": 44.2657,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "6",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.0319,
+          "centerline_luma_median": 84.18599999999999
+        },
+        {
+          "split": "pilot",
+          "dose_name": "branches_8",
+          "dose_value": 8,
+          "n": 8,
+          "branch_count": 8,
+          "endpoint_min_sep_min": 32.684,
+          "endpoint_min_sep_mean": 41.2111,
+          "ink_support_min": 0.9917,
+          "components_right_strip": "8",
+          "trunk_lw_mean": 3.0,
+          "trunk_lw_min": 3.0,
+          "trunk_lw_max": 3.0,
+          "ink_dist_max": 2.0319,
+          "centerline_luma_median": 84.18599999999999
+        }
+      ],
+      "e3_prefix_mismatches": 0,
+      "e3_component_mismatches": 0,
+      "e3_component_checks": 192
+    }
+  },
+  "readability": {
+    "E1_localization": {
+      "centerline_luma_median_range": [
+        82.18599999999999,
+        86.18599999999999
+      ],
+      "ink_px_ge128_min": 2304,
+      "png_bytes_min": 17191,
+      "png_bytes_max": 648753,
+      "png_bytes_mean": 410382.1
+    },
+    "E2_residual": {
+      "centerline_luma_median_range": [
+        84.0,
+        85.0
+      ],
+      "ink_px_ge128_min": 2392,
+      "png_bytes_min": 29490,
+      "png_bytes_max": 151515,
+      "png_bytes_mean": 72269.8
+    },
+    "E3_discrete": {
+      "centerline_luma_median_range": [
+        84.18599999999999,
+        84.18599999999999
+      ],
+      "ink_px_ge128_min": 3048,
+      "png_bytes_min": 15964,
+      "png_bytes_max": 43936,
+      "png_bytes_mean": 28177.2
+    }
+  },
+  "reproducibility": {
+    "mode": "sample",
+    "n_checked": 108,
+    "n_png_match": 0,
+    "n_all_files_match": 0,
+    "all_ok": false,
+    "elapsed_seconds": 6.41,
+    "csv": "reproducibility_checks.csv"
+  },
+  "hashes": {
+    "builder_sha256": "f2569d99c65c0e07c52f475e03414c94447650dc8fe01d54b618558f87b71806",
+    "validator_sha256": "f8eaf61560bf115e2976844709c5c63c2e5f2e8909b39617e55843bc9e16c362",
+    "config_sha256": "cbe0dc985f5ce5dc9510a0035ac90450f19924f1f7bf6c94f8aaf8f82d3f26a0",
+    "manifest_sha256": "678ad2f75995c3efc9c8c0b99711eb66616544343ba22c1e4ab617c275e1f7ef",
+    "readme_sha256": "9e8063d11017d1fead6b252db1f119212efffbacb04fe132eb2023d25b7404ef"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "platform": "win32"
+  },
+  "deviations_and_notes": [
+    "E1 uint8 rounding: actual bg residual sd for sigma=1 is 1.0405 (+4.05% vs nominal; rint adds uniform quantization variance 1/12); sigma=2: 2.0201 (+1.01%); sigma=9: 8.9576 (-0.47%; 0.577% of channel values clip at 255). Background #E8E8E8 (232) was chosen so clipping is small; values recorded per case.",
+    "E1 Z sharing: exact model check rint(clip(base+sigma*Z)) == image over 884736000 pixels/cases; Z corr across doses>=2 is min 0.9845; across styles min 1.0000; sigma=1 vs sigma=4 corr ~0.956 (quantization), so sigma=1 is included in the table but not used for the >=0.98 Z-sharing criterion.",
+    "E1 evaluable columns: steep columns (|dy_px/dx_px|>2.0) and first/last 8 columns are excluded from column-wise y error; per-family minimum n_column_eval=422 (out of 426..738 columns), min n_eval_pts=129. Full GT remains available for point-wise metrics.",
+    "E2 flank residual: core (d<=0.8px) is fully removed; flank (0.8<d<2.0px) is linearly attenuated and retained, so gap bands keep ~13.2% of target ink mass (alpha-weighted) and ~46% of gap-band target-ink pixels still have alpha>=16. missing_fraction_actual_ink is therefore slightly below nominal (mean ratio 0.887); center-column and vertex fractions match nominal.",
+    "E2 actual missing by column is slightly ABOVE nominal (+0.002..+0.004) because gap column bands are rounded to whole columns and extend half a vertex step on both ends; vertex fraction is slightly below nominal (M/161; M=8,16,32,48,64). Both are stored; nominal f remains the pre-registered dose axis.",
+    "E2 pilot scenario types are 3 isolated / 3 crossing / 2 neighbor (8 scenes cannot be split evenly across 3 types); final is 8/8/8. Legend corner cycles scene_index%%4; legend bbox is identical across doses within a style (pixel-identical), and may differ by a few px across styles because of font metrics.",
+    "E3 uses a fixed 8-slot centre-outward endpoint layout; dose m uses slots 0..m-1 (nested prefix), so increasing m only ADDS branches and keeps the first m branch centerlines/apex/shared interval/endpoints identical. The trunk (shared interval) is drawn as a single 3px stroke; tails start at x_split with round caps (small node at split).",
+    "E3 visible merged interval (= where max branch spread <= 3px) extends beyond the exact shared interval x_split and depends on m; both are stored. m=8 tests behaviour outside the main 2-6 working region; min endpoint separation across all cases = 26.8 px.",
+    "case_seed is a per-case provenance key (written into PNG Software metadata and case_id); shared geometry/noise/gap sequence/scan texture are derived from scenario_seed so paired dose comparisons are exact. case_seed does not drive shared random fields.",
+    "All cases use background #E8E8E8 (232) instead of white to keep E1 clipping small. grayscale_scan applies grayscale conversion + mild blur + row/illumination/low-frequency paper texture, all fixed across doses of a scenario.",
+    "PNG sizes: E1 images with sigma>0 are large (mean ~401 KB; up to 634 KB) because per-pixel Gaussian noise is incompressible; clean/serif E2/E3 are ~28-43 KB, grayscale_scan ~130-148 KB. Total figure bytes = 313.6 MB.",
+    "Caption conditions: only E3 has an object-count caption claim (branch_count); E1/E2 captions describe only the visible curve count. case_meta.json holds only algorithm-visible inputs; gt/scenario/spec/render_info are evaluator-side.",
+    "E1 noise sigma=1 actual sd 1.0406 vs nominal 1.0 is the largest relative deviation; all other doses within 1.1%. Validation tolerance max(0.25, 6%)."
+  ],
+  "evidence_files": [
+    "validation_summary.json",
+    "dose_quality_E1_noise.csv",
+    "dose_quality_E2_missing.csv",
+    "dose_quality_E3_branches.csv",
+    "dose_quality_summary.csv",
+    "reproducibility_checks.csv",
+    "build_meta.json",
+    "contact_sheet_doses.png",
+    "contact_sheet_styles.png",
+    "contact_sheet_E2_gaps.png",
+    "contact_sheet_E3_branches.png"
+  ],
+  "algorithm_inputs": [
+    "figure.png",
+    "case_meta.json"
+  ],
+  "evaluator_only": [
+    "gt.json",
+    "gt.npz",
+    "scenario.json",
+    "spec.json",
+    "render_info.json"
+  ]
+}

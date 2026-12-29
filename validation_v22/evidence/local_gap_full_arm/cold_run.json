@@ -1,0 +1,53 @@
+{
+ "note": "Cold-run facts for C12 full arm (20 cases). summary.json reflects a later fully-cached audit rerun: calls.n_new_http=0, calls.cache_origins all c10_cache/c12_cache, run.wall_s~80 s. This file preserves the real cold run measured before that rerun (also in run.log).",
+ "tag": "full_cold_run",
+ "started": "2026-12-27T17:15:25+08:00",
+ "finished": "2026-12-27T17:28:12+08:00",
+ "wall_s": 766.91,
+ "round1_s": 274.9,
+ "round2_s": 457.3,
+ "workers": 4,
+ "n_cases": 20,
+ "n_regions": 40,
+ "q1c": {
+  "n": 210,
+  "n_new_http": 150,
+  "cache_origins": {"c10_cache": 50, "c12_cache": 10, "new": 150},
+  "n_unique_tile_images": 210,
+  "statuses": {"ok": 210},
+  "latency_mean_s": 17.33,
+  "latency_min_s": 0.7,
+  "latency_max_s": 31.89,
+  "prompt_tokens_mean": 1109.2
+ },
+ "pilot": {
+  "cases": ["OCL_09_s931626", "OCL_18_s932499"],
+  "started": "2026-12-27T17:14:36+08:00",
+  "finished": "2026-12-27T17:15:15+08:00",
+  "q1c_n": 30,
+  "n_new_http": 10,
+  "cache_origins": {"c10_cache": 20, "new": 10},
+  "latency_mean_s": 13.71,
+  "workers": 4
+ },
+ "cached_audit_rerun": {
+  "finished": "2026-12-27T17:29:59+08:00",
+  "wall_s": 79.97,
+  "n_calls": 210,
+  "n_new_http": 0,
+  "note": "all 210 answers came from cache (C10 50 + pilot 10 + full cold 150); identical results"
+ },
+ "counts": {
+  "step_rows": 40,
+  "accepted_ops": 39,
+  "override_events": 2,
+  "q1c_reject_events": 1,
+  "rollback_events": 1,
+  "parked_regions": 1,
+  "regions_resolved": 39,
+  "e0_accepted_candidate_states": 38,
+  "e0_accepted_gapfree": 37,
+  "e0_accepted_q1c_gap": 1
+ },
+ "note_timing": "round2 (457.3 s) was slower than round1 (274.9 s) because teammate e2-multidose started its own 8082 batch around 17:25; not a clean isolated benchmark."
+}

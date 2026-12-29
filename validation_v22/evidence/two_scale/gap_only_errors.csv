@@ -1,0 +1,2 @@
+item_id,family,gap_gt,pred_gap,n_q1c_flagged,q1c_by_tile,q1c_flag_pattern,complete_after_gt
+c920720__s_halo,s_halo,False,True,2,1|1|2|3|1|1,001100,False

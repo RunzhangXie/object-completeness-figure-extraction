@@ -1,0 +1,708 @@
+{
+  "schema": "v22.e0.unit_test_results.v1",
+  "generated_at": "2026-12-27T11:09:51+08:00",
+  "command": "python -m unittest validation_v22.tests.test_e0_unit -v",
+  "runner": "validation_v22/e0/run_unit_tests.py",
+  "python": "3.14.7",
+  "project_root": "<PROJECT_ROOT>",
+  "test_module": "validation_v22/tests/test_e0_unit.py",
+  "vlm_note": "No real VLM was called: all VLM paths use FakeVlmClient stubs only.",
+  "elapsed_s": 0.215,
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "protocol_units_total": 16,
+    "protocol_units_passed": 16,
+    "extra_total": 20,
+    "extra_passed": 20
+  },
+  "unit_tests": [
+    {
+      "test": "test_u01_add_missing_ink_accepted",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u01_add_missing_ink_accepted",
+      "status": "pass",
+      "duration_ms": 3.275,
+      "description": "U01: add deleted solid-line segment -> accepted, gap reduced.",
+      "id": "U01",
+      "kind": "protocol_unit",
+      "expected_id": "U01"
+    },
+    {
+      "test": "test_u02_blank_add_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u02_blank_add_rejected",
+      "status": "pass",
+      "duration_ms": 2.604,
+      "description": "U02: add pixels far from the curve in blank space -> rejected.",
+      "id": "U02",
+      "kind": "protocol_unit",
+      "expected_id": "U02"
+    },
+    {
+      "test": "test_u03_legend_add_rejected_contamination",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u03_legend_add_rejected_contamination",
+      "status": "pass",
+      "duration_ms": 2.703,
+      "description": "U03: adding a same-colour legend short line -> rejected as foreign/contamination.",
+      "id": "U03",
+      "kind": "protocol_unit",
+      "expected_id": "U03"
+    },
+    {
+      "test": "test_u04_remove_core_rejected_pixels_retained",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u04_remove_core_rejected_pixels_retained",
+      "status": "pass",
+      "duration_ms": 2.63,
+      "description": "U04: removing pixels from the correct solid-line core -> rejected, retained.",
+      "id": "U04",
+      "kind": "protocol_unit",
+      "expected_id": "U04"
+    },
+    {
+      "test": "test_u05_remove_legend_accepted",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u05_remove_legend_accepted",
+      "status": "pass",
+      "duration_ms": 3.313,
+      "description": "U05: removing an erroneously included legend region -> accepted.",
+      "id": "U05",
+      "kind": "protocol_unit",
+      "expected_id": "U05"
+    },
+    {
+      "test": "test_u06_transfer_to_correct_owner",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u06_transfer_to_correct_owner",
+      "status": "pass",
+      "duration_ms": 6.719,
+      "description": "U06: contested segment transferred to the owner whose gap it closes.",
+      "id": "U06",
+      "kind": "protocol_unit",
+      "expected_id": "U06"
+    },
+    {
+      "test": "test_u07_shared_stroke_references_preserved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u07_shared_stroke_references_preserved",
+      "status": "pass",
+      "duration_ms": 3.259,
+      "description": "U07: one shared stroke supports two trajectories; owner unique, refs kept.",
+      "id": "U07",
+      "kind": "protocol_unit",
+      "expected_id": "U07"
+    },
+    {
+      "test": "test_u08_loop_gap_closure_accepted",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u08_loop_gap_closure_accepted",
+      "status": "pass",
+      "duration_ms": 3.533,
+      "description": "U08: filling the gap of a loop outline closes the loop and is accepted.",
+      "id": "U08",
+      "kind": "protocol_unit",
+      "expected_id": "U08"
+    },
+    {
+      "test": "test_u09_wrong_loop_or_extra_branch_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u09_wrong_loop_or_extra_branch_rejected",
+      "status": "pass",
+      "duration_ms": 2.821,
+      "description": "U09: adding a chord that creates a loop and two extra junctions -> rejected.",
+      "id": "U09",
+      "kind": "protocol_unit",
+      "expected_id": "U09"
+    },
+    {
+      "test": "test_u10_exact_tie_alternatives",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u10_exact_tie_alternatives",
+      "status": "pass",
+      "duration_ms": 6.075,
+      "description": "U10: two symmetric fillings with identical evidence -> alternatives.",
+      "id": "U10",
+      "kind": "protocol_unit",
+      "expected_id": "U10"
+    },
+    {
+      "test": "test_u11_rerun_identical_hashes_and_logs",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u11_rerun_identical_hashes_and_logs",
+      "status": "pass",
+      "duration_ms": 84.088,
+      "description": "U11: same input run twice (and once with reversed proposal order) -> identical.",
+      "id": "U11",
+      "kind": "protocol_unit",
+      "expected_id": "U11"
+    },
+    {
+      "test": "test_u12_colour_channel_swap_geometry_stable",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u12_colour_channel_swap_geometry_stable",
+      "status": "pass",
+      "duration_ms": 12.053,
+      "description": "U12: swap RGB channels; geometry criteria stable, colour semantics config-controlled.",
+      "id": "U12",
+      "kind": "protocol_unit",
+      "expected_id": "U12"
+    },
+    {
+      "test": "test_u13_vlm_parse_error_recorded",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u13_vlm_parse_error_recorded",
+      "status": "pass",
+      "duration_ms": 6.088,
+      "description": "U13: VLM returns unparsable text -> parse error recorded, no fabricated judgment.",
+      "id": "U13",
+      "kind": "protocol_unit",
+      "expected_id": "U13"
+    },
+    {
+      "test": "test_u14_vlm_unclear_unresolved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u14_vlm_unclear_unresolved",
+      "status": "pass",
+      "duration_ms": 2.981,
+      "description": "U14: VLM returns unclear -> unresolved, no auto-accept, no retry.",
+      "id": "U14",
+      "kind": "protocol_unit",
+      "expected_id": "U14"
+    },
+    {
+      "test": "test_u15_collateral_computed_and_blocks",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u15_collateral_computed_and_blocks",
+      "status": "pass",
+      "duration_ms": 4.525,
+      "description": "U15: transfer would destroy curve_b -> collateral computed and enters rejection.",
+      "id": "U15",
+      "kind": "protocol_unit",
+      "expected_id": "U15"
+    },
+    {
+      "test": "test_u16_combined_operations_conserved_unique_owner",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u16_combined_operations_conserved_unique_owner",
+      "status": "pass",
+      "duration_ms": 13.328,
+      "description": "U16: combined add + remove + transfer -> pixel-conserved, unique owners.",
+      "id": "U16",
+      "kind": "protocol_unit",
+      "expected_id": "U16"
+    }
+  ],
+  "extra_tests": [
+    {
+      "test": "test_candidate_state_and_decision_json_roundtrip",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_candidate_state_and_decision_json_roundtrip",
+      "status": "pass",
+      "duration_ms": 3.905,
+      "description": "",
+      "id": "test_candidate_state_and_decision_json_roundtrip",
+      "kind": "extra"
+    },
+    {
+      "test": "test_duplicate_owner_invariant",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_duplicate_owner_invariant",
+      "status": "pass",
+      "duration_ms": 0.284,
+      "description": "",
+      "id": "test_duplicate_owner_invariant",
+      "kind": "extra"
+    },
+    {
+      "test": "test_engine_config_requires_client_for_vlm",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_engine_config_requires_client_for_vlm",
+      "status": "pass",
+      "duration_ms": 0.103,
+      "description": "",
+      "id": "test_engine_config_requires_client_for_vlm",
+      "kind": "extra"
+    },
+    {
+      "test": "test_invalid_operation_decision_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_invalid_operation_decision_rejected",
+      "status": "pass",
+      "duration_ms": 0.579,
+      "description": "",
+      "id": "test_invalid_operation_decision_rejected",
+      "kind": "extra"
+    },
+    {
+      "test": "test_parse_vlm_response_cases",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_parse_vlm_response_cases",
+      "status": "pass",
+      "duration_ms": 0.252,
+      "description": "",
+      "id": "test_parse_vlm_response_cases",
+      "kind": "extra"
+    },
+    {
+      "test": "test_pixel_operation_factories_and_validation",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_pixel_operation_factories_and_validation",
+      "status": "pass",
+      "duration_ms": 0.34,
+      "description": "",
+      "id": "test_pixel_operation_factories_and_validation",
+      "kind": "extra"
+    },
+    {
+      "test": "test_prompt_has_no_ground_truth",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_prompt_has_no_ground_truth",
+      "status": "pass",
+      "duration_ms": 0.029,
+      "description": "",
+      "id": "test_prompt_has_no_ground_truth",
+      "kind": "extra"
+    },
+    {
+      "test": "test_reference_invariants",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_reference_invariants",
+      "status": "pass",
+      "duration_ms": 0.145,
+      "description": "",
+      "id": "test_reference_invariants",
+      "kind": "extra"
+    },
+    {
+      "test": "test_vlm_evidence_schema",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_vlm_evidence_schema",
+      "status": "pass",
+      "duration_ms": 0.035,
+      "description": "",
+      "id": "test_vlm_evidence_schema",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_coverage_only_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_coverage_only_rejected",
+      "status": "pass",
+      "duration_ms": 3.357,
+      "description": "Coverage gain without observed-ink / morphological support is not sufficient.",
+      "id": "test_x_coverage_only_rejected",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_insufficient_evidence_unresolved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_insufficient_evidence_unresolved",
+      "status": "pass",
+      "duration_ms": 2.856,
+      "description": "No support / observed ink / declared constraints / foreign mask -> unresolved.",
+      "id": "test_x_insufficient_evidence_unresolved",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_max_iterations_cap",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_max_iterations_cap",
+      "status": "pass",
+      "duration_ms": 5.928,
+      "description": "Iterative proposer stops at max_iterations even though a gap remains.",
+      "id": "test_x_max_iterations_cap",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_owner_conflict_add_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_owner_conflict_add_rejected",
+      "status": "pass",
+      "duration_ms": 4.252,
+      "description": "Adding pixels already owned by another object is an owner conflict.",
+      "id": "test_x_owner_conflict_add_rejected",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_priority_breaks_tie",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_priority_breaks_tie",
+      "status": "pass",
+      "duration_ms": 5.864,
+      "description": "Explicit proposal priority breaks an otherwise exact evidence tie.",
+      "id": "test_x_priority_breaks_tie",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_remove_requires_contamination_drop",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_remove_requires_contamination_drop",
+      "status": "pass",
+      "duration_ms": 2.983,
+      "description": "Removing a non-foreign spur: topology improves, but no contamination drop -> keep.",
+      "id": "test_x_remove_requires_contamination_drop",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_revise_trimmed_candidate_iterates",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_revise_trimmed_candidate_iterates",
+      "status": "pass",
+      "duration_ms": 7.879,
+      "description": "Rejected mixed candidate is trimmed (foreign pixel removed) and accepted next round.",
+      "id": "test_x_revise_trimmed_candidate_iterates",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_ambiguous_mode",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_ambiguous_mode",
+      "status": "pass",
+      "duration_ms": 6.059,
+      "description": "vlm_mode='ambiguous' calls the hook only on CV accept/unresolved, never on CV reject.",
+      "id": "test_x_vlm_ambiguous_mode",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_ok_confirms_accept",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_ok_confirms_accept",
+      "status": "pass",
+      "duration_ms": 3.268,
+      "description": "A clear, usable VLM judgment can confirm a CV accept.",
+      "id": "test_x_vlm_ok_confirms_accept",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_timeout_unresolved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_timeout_unresolved",
+      "status": "pass",
+      "duration_ms": 2.934,
+      "description": "VLM timeout is recorded and never silently accepts.",
+      "id": "test_x_vlm_timeout_unresolved",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_veto_blocks_accept",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_veto_blocks_accept",
+      "status": "pass",
+      "duration_ms": 3.152,
+      "description": "A clear VLM veto (prefers before) blocks a CV accept.",
+      "id": "test_x_vlm_veto_blocks_accept",
+      "kind": "extra"
+    }
+  ],
+  "all_tests": [
+    {
+      "test": "test_u01_add_missing_ink_accepted",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u01_add_missing_ink_accepted",
+      "status": "pass",
+      "duration_ms": 3.275,
+      "description": "U01: add deleted solid-line segment -> accepted, gap reduced.",
+      "id": "U01",
+      "kind": "protocol_unit",
+      "expected_id": "U01"
+    },
+    {
+      "test": "test_u02_blank_add_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u02_blank_add_rejected",
+      "status": "pass",
+      "duration_ms": 2.604,
+      "description": "U02: add pixels far from the curve in blank space -> rejected.",
+      "id": "U02",
+      "kind": "protocol_unit",
+      "expected_id": "U02"
+    },
+    {
+      "test": "test_u03_legend_add_rejected_contamination",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u03_legend_add_rejected_contamination",
+      "status": "pass",
+      "duration_ms": 2.703,
+      "description": "U03: adding a same-colour legend short line -> rejected as foreign/contamination.",
+      "id": "U03",
+      "kind": "protocol_unit",
+      "expected_id": "U03"
+    },
+    {
+      "test": "test_u04_remove_core_rejected_pixels_retained",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u04_remove_core_rejected_pixels_retained",
+      "status": "pass",
+      "duration_ms": 2.63,
+      "description": "U04: removing pixels from the correct solid-line core -> rejected, retained.",
+      "id": "U04",
+      "kind": "protocol_unit",
+      "expected_id": "U04"
+    },
+    {
+      "test": "test_u05_remove_legend_accepted",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u05_remove_legend_accepted",
+      "status": "pass",
+      "duration_ms": 3.313,
+      "description": "U05: removing an erroneously included legend region -> accepted.",
+      "id": "U05",
+      "kind": "protocol_unit",
+      "expected_id": "U05"
+    },
+    {
+      "test": "test_u06_transfer_to_correct_owner",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u06_transfer_to_correct_owner",
+      "status": "pass",
+      "duration_ms": 6.719,
+      "description": "U06: contested segment transferred to the owner whose gap it closes.",
+      "id": "U06",
+      "kind": "protocol_unit",
+      "expected_id": "U06"
+    },
+    {
+      "test": "test_u07_shared_stroke_references_preserved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u07_shared_stroke_references_preserved",
+      "status": "pass",
+      "duration_ms": 3.259,
+      "description": "U07: one shared stroke supports two trajectories; owner unique, refs kept.",
+      "id": "U07",
+      "kind": "protocol_unit",
+      "expected_id": "U07"
+    },
+    {
+      "test": "test_u08_loop_gap_closure_accepted",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u08_loop_gap_closure_accepted",
+      "status": "pass",
+      "duration_ms": 3.533,
+      "description": "U08: filling the gap of a loop outline closes the loop and is accepted.",
+      "id": "U08",
+      "kind": "protocol_unit",
+      "expected_id": "U08"
+    },
+    {
+      "test": "test_u09_wrong_loop_or_extra_branch_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u09_wrong_loop_or_extra_branch_rejected",
+      "status": "pass",
+      "duration_ms": 2.821,
+      "description": "U09: adding a chord that creates a loop and two extra junctions -> rejected.",
+      "id": "U09",
+      "kind": "protocol_unit",
+      "expected_id": "U09"
+    },
+    {
+      "test": "test_u10_exact_tie_alternatives",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u10_exact_tie_alternatives",
+      "status": "pass",
+      "duration_ms": 6.075,
+      "description": "U10: two symmetric fillings with identical evidence -> alternatives.",
+      "id": "U10",
+      "kind": "protocol_unit",
+      "expected_id": "U10"
+    },
+    {
+      "test": "test_u11_rerun_identical_hashes_and_logs",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u11_rerun_identical_hashes_and_logs",
+      "status": "pass",
+      "duration_ms": 84.088,
+      "description": "U11: same input run twice (and once with reversed proposal order) -> identical.",
+      "id": "U11",
+      "kind": "protocol_unit",
+      "expected_id": "U11"
+    },
+    {
+      "test": "test_u12_colour_channel_swap_geometry_stable",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u12_colour_channel_swap_geometry_stable",
+      "status": "pass",
+      "duration_ms": 12.053,
+      "description": "U12: swap RGB channels; geometry criteria stable, colour semantics config-controlled.",
+      "id": "U12",
+      "kind": "protocol_unit",
+      "expected_id": "U12"
+    },
+    {
+      "test": "test_u13_vlm_parse_error_recorded",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u13_vlm_parse_error_recorded",
+      "status": "pass",
+      "duration_ms": 6.088,
+      "description": "U13: VLM returns unparsable text -> parse error recorded, no fabricated judgment.",
+      "id": "U13",
+      "kind": "protocol_unit",
+      "expected_id": "U13"
+    },
+    {
+      "test": "test_u14_vlm_unclear_unresolved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u14_vlm_unclear_unresolved",
+      "status": "pass",
+      "duration_ms": 2.981,
+      "description": "U14: VLM returns unclear -> unresolved, no auto-accept, no retry.",
+      "id": "U14",
+      "kind": "protocol_unit",
+      "expected_id": "U14"
+    },
+    {
+      "test": "test_u15_collateral_computed_and_blocks",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u15_collateral_computed_and_blocks",
+      "status": "pass",
+      "duration_ms": 4.525,
+      "description": "U15: transfer would destroy curve_b -> collateral computed and enters rejection.",
+      "id": "U15",
+      "kind": "protocol_unit",
+      "expected_id": "U15"
+    },
+    {
+      "test": "test_u16_combined_operations_conserved_unique_owner",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ProtocolUnits.test_u16_combined_operations_conserved_unique_owner",
+      "status": "pass",
+      "duration_ms": 13.328,
+      "description": "U16: combined add + remove + transfer -> pixel-conserved, unique owners.",
+      "id": "U16",
+      "kind": "protocol_unit",
+      "expected_id": "U16"
+    },
+    {
+      "test": "test_candidate_state_and_decision_json_roundtrip",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_candidate_state_and_decision_json_roundtrip",
+      "status": "pass",
+      "duration_ms": 3.905,
+      "description": "",
+      "id": "test_candidate_state_and_decision_json_roundtrip",
+      "kind": "extra"
+    },
+    {
+      "test": "test_duplicate_owner_invariant",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_duplicate_owner_invariant",
+      "status": "pass",
+      "duration_ms": 0.284,
+      "description": "",
+      "id": "test_duplicate_owner_invariant",
+      "kind": "extra"
+    },
+    {
+      "test": "test_engine_config_requires_client_for_vlm",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_engine_config_requires_client_for_vlm",
+      "status": "pass",
+      "duration_ms": 0.103,
+      "description": "",
+      "id": "test_engine_config_requires_client_for_vlm",
+      "kind": "extra"
+    },
+    {
+      "test": "test_invalid_operation_decision_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_invalid_operation_decision_rejected",
+      "status": "pass",
+      "duration_ms": 0.579,
+      "description": "",
+      "id": "test_invalid_operation_decision_rejected",
+      "kind": "extra"
+    },
+    {
+      "test": "test_parse_vlm_response_cases",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_parse_vlm_response_cases",
+      "status": "pass",
+      "duration_ms": 0.252,
+      "description": "",
+      "id": "test_parse_vlm_response_cases",
+      "kind": "extra"
+    },
+    {
+      "test": "test_pixel_operation_factories_and_validation",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_pixel_operation_factories_and_validation",
+      "status": "pass",
+      "duration_ms": 0.34,
+      "description": "",
+      "id": "test_pixel_operation_factories_and_validation",
+      "kind": "extra"
+    },
+    {
+      "test": "test_prompt_has_no_ground_truth",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_prompt_has_no_ground_truth",
+      "status": "pass",
+      "duration_ms": 0.029,
+      "description": "",
+      "id": "test_prompt_has_no_ground_truth",
+      "kind": "extra"
+    },
+    {
+      "test": "test_reference_invariants",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_reference_invariants",
+      "status": "pass",
+      "duration_ms": 0.145,
+      "description": "",
+      "id": "test_reference_invariants",
+      "kind": "extra"
+    },
+    {
+      "test": "test_vlm_evidence_schema",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0SchemaAndInvariants.test_vlm_evidence_schema",
+      "status": "pass",
+      "duration_ms": 0.035,
+      "description": "",
+      "id": "test_vlm_evidence_schema",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_coverage_only_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_coverage_only_rejected",
+      "status": "pass",
+      "duration_ms": 3.357,
+      "description": "Coverage gain without observed-ink / morphological support is not sufficient.",
+      "id": "test_x_coverage_only_rejected",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_insufficient_evidence_unresolved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_insufficient_evidence_unresolved",
+      "status": "pass",
+      "duration_ms": 2.856,
+      "description": "No support / observed ink / declared constraints / foreign mask -> unresolved.",
+      "id": "test_x_insufficient_evidence_unresolved",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_max_iterations_cap",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_max_iterations_cap",
+      "status": "pass",
+      "duration_ms": 5.928,
+      "description": "Iterative proposer stops at max_iterations even though a gap remains.",
+      "id": "test_x_max_iterations_cap",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_owner_conflict_add_rejected",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_owner_conflict_add_rejected",
+      "status": "pass",
+      "duration_ms": 4.252,
+      "description": "Adding pixels already owned by another object is an owner conflict.",
+      "id": "test_x_owner_conflict_add_rejected",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_priority_breaks_tie",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_priority_breaks_tie",
+      "status": "pass",
+      "duration_ms": 5.864,
+      "description": "Explicit proposal priority breaks an otherwise exact evidence tie.",
+      "id": "test_x_priority_breaks_tie",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_remove_requires_contamination_drop",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_remove_requires_contamination_drop",
+      "status": "pass",
+      "duration_ms": 2.983,
+      "description": "Removing a non-foreign spur: topology improves, but no contamination drop -> keep.",
+      "id": "test_x_remove_requires_contamination_drop",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_revise_trimmed_candidate_iterates",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_revise_trimmed_candidate_iterates",
+      "status": "pass",
+      "duration_ms": 7.879,
+      "description": "Rejected mixed candidate is trimmed (foreign pixel removed) and accepted next round.",
+      "id": "test_x_revise_trimmed_candidate_iterates",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_ambiguous_mode",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_ambiguous_mode",
+      "status": "pass",
+      "duration_ms": 6.059,
+      "description": "vlm_mode='ambiguous' calls the hook only on CV accept/unresolved, never on CV reject.",
+      "id": "test_x_vlm_ambiguous_mode",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_ok_confirms_accept",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_ok_confirms_accept",
+      "status": "pass",
+      "duration_ms": 3.268,
+      "description": "A clear, usable VLM judgment can confirm a CV accept.",
+      "id": "test_x_vlm_ok_confirms_accept",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_timeout_unresolved",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_timeout_unresolved",
+      "status": "pass",
+      "duration_ms": 2.934,
+      "description": "VLM timeout is recorded and never silently accepts.",
+      "id": "test_x_vlm_timeout_unresolved",
+      "kind": "extra"
+    },
+    {
+      "test": "test_x_vlm_veto_blocks_accept",
+      "full_id": "validation_v22.tests.test_e0_unit.TestE0ExtraRules.test_x_vlm_veto_blocks_accept",
+      "status": "pass",
+      "duration_ms": 3.152,
+      "description": "A clear VLM veto (prefers before) blocks a CV accept.",
+      "id": "test_x_vlm_veto_blocks_accept",
+      "kind": "extra"
+    }
+  ]
+}

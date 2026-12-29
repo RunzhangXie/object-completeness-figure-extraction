@@ -1,0 +1,12 @@
+{
+ "front_obj": "curve_A",
+ "back_obj": "curve_B",
+ "wavy_obj": "curve_A",
+ "smooth_obj": "curve_B",
+ "roots_data_x": [
+  2.922370655499507,
+  7.204641738451887
+ ],
+ "front_role": "wavy",
+ "gt_rule": "solid = max(alpha_F, alpha_B) >= 0.5; visible owner = front if alpha_F >= 0.5 else back if alpha_B >= 0.5; U = both corridors (hw=4.0 px) & ink-light inside two merged intervals"
+}

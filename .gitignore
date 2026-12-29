@@ -1,0 +1,23 @@
+# Local credentials and endpoint settings
+.env
+models.local.json
+models.*.local.json
+
+# Large frozen data are distributed as a Release asset
+data/figs/synth3/
+
+# Generated outputs
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

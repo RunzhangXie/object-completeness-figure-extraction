@@ -1,0 +1,76 @@
+{
+  "status": "post-pilot analysis freeze (2026-12-27). The original protocol final lock before any data was not achieved; pilot was used to fix analysis implementation only. Seed pools, dose grids, 6x24x3 design and datasets were fixed by build_synth3 config before pilot inspection.",
+  "analysis_date": "2026-12-27",
+  "ground_truth_split": "final",
+  "pilot_use": "implementation debugging/calibration only; never reported as evidence",
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "scenario_seed",
+    "note": "all styles of a sampled scenario move together"
+  },
+  "E1_localization": {
+    "script": "validation_v22/scripts/e1_localization.py",
+    "max_eval_columns_per_case": 60,
+    "eval_mask": "gt.npz column_eval_mask (excludes endpoints, |slope_px|>2)",
+    "search_window": "+-7 px around GT centreline (localization-only diagnostic; detection/tracking/calibration not tested)",
+    "baseline": "integer argmax row in window (first pass over every curve column)",
+    "mle": "5-column Gaussian-template profile likelihood; candidate centre grid = baseline +-2 px at 0.05 px; row window = baseline +-7 px; slope from neighbouring baseline argmax; s from baseline profiles",
+    "posthoc_reference": "weighted centroid in baseline +-5 px window",
+    "primary_metric": "per-case median |y_pred - y_gt| (px)",
+    "secondary": [
+      "p95",
+      "max",
+      "mean"
+    ]
+  },
+  "E2_residual": {
+    "script": "validation_v22/scripts/e2_residual_repair.py",
+    "t_strong": 55.0,
+    "t_res": 10.0,
+    "t_floor": 3.0,
+    "eval": "all target columns with |slope_px|<=2 and 6-col endpoint margin; includes gapped and visible columns",
+    "baseline": "weighted centroid accepted if max darkness in +-7 px window >=55",
+    "repair": "for missing columns, PCHIP interpolation of baseline points, accepted if max darkness in +-2 px band >=10; accepted point recorded as reconstructed; no missing point set to zero",
+    "primary_metrics": [
+      "coverage",
+      "coverage recovery",
+      "F1",
+      "point_F1",
+      "wrong_branch_rate",
+      "P95"
+    ],
+    "wrong_branch_definition": "|pred-y_gt|>2 and |pred-y_companion|<=2",
+    "false_plateau_definition": "9 consecutive eval columns all finite, GT range>3 px, pred range<=1.5 px"
+  },
+  "E3_discrete": {
+    "script": "validation_v22/scripts/e3_discrete_structure.py",
+    "t_ink": 40.0,
+    "t_floor": 3.0,
+    "roi_rows": "axes_rect y_min+2 .. y_max-14 (excludes inward x-axis ticks of serif style)",
+    "conditions": "baseline single-owner tracker (no shared run; caption branch_count used as track cap) vs structure-guided shared-reference tracker (multiple tracks may reference shared visible run; branch_count prior)",
+    "tracking": "right-to-left; per-column ink runs; order-preserving assignment when run count==track count; Hungarian when more runs; nearest when fewer (guided); single-owner when fewer (baseline)",
+    "eval": "all integer columns from apex to each endpoint; GT branch centerlines",
+    "resolved_region": "min pairwise branch separation >3 px",
+    "primary": [
+      "identity_F1 (090 coverage threshold)",
+      "coverage",
+      "P95 point error (resolved region)",
+      "P95 all matched points",
+      "wrong_branch_rate"
+    ]
+  },
+  "hashes": {
+    "build_synth3.py": "f2569d99c65c0e07c52f475e03414c94447650dc8fe01d54b618558f87b71806",
+    "e1_localization.py": "d1dacb9208993494f31984bed2e7a5615bd3ca1766f5020ad7e9c8a0a9083834",
+    "e2_residual_repair.py": "c6f07d8c1f176f6640013ae60f605fe2b06a2524ee6f2db8c675765519df3af8",
+    "e3_discrete_structure.py": "78128103b6b1950d722828a2e0d8ab35aac154bc6279ff125d9f059fd0a06b71"
+  },
+  "hashes_at_freeze_before_builder_final_validation_fix": {
+    "build_synth3.py": "f9750f84d2c9f1ff4ef73efda95bcf1022ca8df52a4dbd2877c56d807015ad85"
+  },
+  "post_freeze_updates": [
+    "builder final validation tolerance fix changed validator only; generator/config were rebuilt before validation (spec.json style/style_config metadata change; images/GT/manifest unchanged: manifest sha 678ad2f75995..., 1728/1728 repro).",
+    "analysis script hashes (E1/E2/E3) unchanged from freeze."
+  ]
+}

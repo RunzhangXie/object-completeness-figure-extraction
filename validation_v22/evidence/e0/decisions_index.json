@@ -1,0 +1,697 @@
+{
+  "schema": "v22.e0.decisions_index.v1",
+  "generated_at": "2026-12-27T11:09:22+08:00",
+  "vlm_note": "No real VLM was called: U13/U14 and VLM extras use FakeVlmClient stubs only.",
+  "units": [
+    {
+      "unit_id": "U01",
+      "title": "add missing ink accepted (gap reduced)",
+      "case_id": "U01",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-6c407c7a6b9ee860"
+      ],
+      "decision_statuses": [
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u01-add-gap"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "d65cbf007584ffbeb25e5bb71fa3ad5a640132820fca29fb88cec5efde1a9d51",
+      "after_state_hash": "191b3cfa0da5bdec639255a4ec7046dec35e4529c524d69085f829f15ae2c000",
+      "decisions_log": "scenarios/U01/decisions.jsonl",
+      "summary": "scenarios/U01/summary.json",
+      "mask_artifacts": [
+        "U01__dec-6c407c7a6b9ee860.npz"
+      ]
+    },
+    {
+      "unit_id": "U02",
+      "title": "add pixels in far blank area rejected",
+      "case_id": "U02",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-ca4de8e82884659b"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "1980ddcd6c5dd108c1045985d1ba03d7e852310cb8dcda8e8064da27fd1a2a84",
+      "after_state_hash": "1980ddcd6c5dd108c1045985d1ba03d7e852310cb8dcda8e8064da27fd1a2a84",
+      "decisions_log": "scenarios/U02/decisions.jsonl",
+      "summary": "scenarios/U02/summary.json",
+      "mask_artifacts": [
+        "U02__dec-ca4de8e82884659b.npz"
+      ]
+    },
+    {
+      "unit_id": "U03",
+      "title": "adding same-colour legend short line rejected as foreign/contamination",
+      "case_id": "U03",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-5c1c0f6ac236a281"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "9297b3e1381086bac281a43c38a5f7b169473c34df51f922b0dce4dea54609cc",
+      "after_state_hash": "9297b3e1381086bac281a43c38a5f7b169473c34df51f922b0dce4dea54609cc",
+      "decisions_log": "scenarios/U03/decisions.jsonl",
+      "summary": "scenarios/U03/summary.json",
+      "mask_artifacts": [
+        "U03__dec-5c1c0f6ac236a281.npz"
+      ]
+    },
+    {
+      "unit_id": "U04",
+      "title": "removing correct solid-line core rejected and pixels retained",
+      "case_id": "U04",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-7b6f10657bf868c0"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "38db5acc4d6414a087d28b0862dfd088fe0323e959289da08d378a2bf2939df7",
+      "after_state_hash": "38db5acc4d6414a087d28b0862dfd088fe0323e959289da08d378a2bf2939df7",
+      "decisions_log": "scenarios/U04/decisions.jsonl",
+      "summary": "scenarios/U04/summary.json",
+      "mask_artifacts": [
+        "U04__dec-7b6f10657bf868c0.npz"
+      ]
+    },
+    {
+      "unit_id": "U05",
+      "title": "removing erroneously included legend accepted",
+      "case_id": "U05",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-658cc920aa425343"
+      ],
+      "decision_statuses": [
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u05-remove-legend"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "2eb3ef3098bc44c698a29f907fe3550a9d1e5b6b6df0a82277e805405865bc03",
+      "after_state_hash": "202117f8b1deaf4399ae349733382c292b419097cad835a15ba13e669e59b7e7",
+      "decisions_log": "scenarios/U05/decisions.jsonl",
+      "summary": "scenarios/U05/summary.json",
+      "mask_artifacts": [
+        "U05__dec-658cc920aa425343.npz"
+      ]
+    },
+    {
+      "unit_id": "U06",
+      "title": "transfer contested segment to correct owner",
+      "case_id": "U06",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-336ec2cae8e7e3c9"
+      ],
+      "decision_statuses": [
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u06-transfer-to-b"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "59de7d36559693eae5464ece4ee4569f529d81cbc3c828dfdf1b5f0711fa2064",
+      "after_state_hash": "263d5410c43c6926978080b8e1ad23b33617aa532a2676b1b25beef198ba7c81",
+      "decisions_log": "scenarios/U06/decisions.jsonl",
+      "summary": "scenarios/U06/summary.json",
+      "mask_artifacts": [
+        "U06__dec-336ec2cae8e7e3c9.npz"
+      ]
+    },
+    {
+      "unit_id": "U07",
+      "title": "shared stroke supports multiple data trajectories (owner unique, references kept)",
+      "case_id": "U07",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-d4edd0d4d0f05477"
+      ],
+      "decision_statuses": [
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u07-add-shared-gap"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "a02a046a17032cb46e391ed1c694f862192f16f617e861600544bc2eed11b3a2",
+      "after_state_hash": "290fd4b0ed5f50d3a0ff6b42159203c03333fe081a5215732c79694a59c56ff9",
+      "decisions_log": "scenarios/U07/decisions.jsonl",
+      "summary": "scenarios/U07/summary.json",
+      "mask_artifacts": [
+        "U07__dec-d4edd0d4d0f05477.npz"
+      ]
+    },
+    {
+      "unit_id": "U08",
+      "title": "candidate loop closure fills the correct gap",
+      "case_id": "U08",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-ecb15220eff08199"
+      ],
+      "decision_statuses": [
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u08-add-closes-loop"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "ff74526ae834327270a9ad49275c276d432a499d117bd66abca9d6014a70cfab",
+      "after_state_hash": "2f6d3a9b049785a002b995d875df9530cdb92e8bd7d213845dc91b8a058c0540",
+      "decisions_log": "scenarios/U08/decisions.jsonl",
+      "summary": "scenarios/U08/summary.json",
+      "mask_artifacts": [
+        "U08__dec-ecb15220eff08199.npz"
+      ]
+    },
+    {
+      "unit_id": "U09",
+      "title": "adding pixels that create a wrong loop / extra branches rejected",
+      "case_id": "U09",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-6e7acb2074dafcf0"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "8cce047852b84f793c7162d01b07444d2ae720ec7b073d65f7a779b359140fd1",
+      "after_state_hash": "8cce047852b84f793c7162d01b07444d2ae720ec7b073d65f7a779b359140fd1",
+      "decisions_log": "scenarios/U09/decisions.jsonl",
+      "summary": "scenarios/U09/summary.json",
+      "mask_artifacts": [
+        "U09__dec-6e7acb2074dafcf0.npz"
+      ]
+    },
+    {
+      "unit_id": "U10",
+      "title": "two symmetric fillings with identical evidence -> alternatives, no forced choice",
+      "case_id": "U10",
+      "status": "alternatives",
+      "iterations_run": 1,
+      "stopped_reason": "ambiguous_tie",
+      "n_decisions": 2,
+      "decision_ids": [
+        "dec-b9fb8132bc7fe5fb",
+        "dec-443aff3cfe0fc240"
+      ],
+      "decision_statuses": [
+        "alternatives",
+        "alternatives"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [
+        "u10-fill-left",
+        "u10-fill-right"
+      ],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "3cba5714040b6e36a8e78e8cd35c32f581b7546170bba18e3de06ddf27064b04",
+      "after_state_hash": "3cba5714040b6e36a8e78e8cd35c32f581b7546170bba18e3de06ddf27064b04",
+      "decisions_log": "scenarios/U10/decisions.jsonl",
+      "summary": "scenarios/U10/summary.json",
+      "mask_artifacts": [
+        "U10__dec-443aff3cfe0fc240.npz",
+        "U10__dec-b9fb8132bc7fe5fb.npz"
+      ]
+    },
+    {
+      "unit_id": "U11",
+      "title": "combined add + remove + transfer: pixels conserved, owners unique",
+      "case_id": "U16",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 3,
+      "decision_ids": [
+        "dec-e289f916ceaff675",
+        "dec-6eb4835f4878b047",
+        "dec-0b413ebe843a6aed"
+      ],
+      "decision_statuses": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u16-transfer-s-to-b",
+        "u16-add-gap-a",
+        "u16-remove-legend-d"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "4cf299ef2e72bc50a6e2c9bf0f71ea3814461e1038f621ae265b1754a1698f25",
+      "after_state_hash": "f185b14d38bca7a484d30248961eb271d30a49fa8ba783381ada297f7437adf8",
+      "decisions_log": "scenarios/U11/run1/decisions.jsonl",
+      "summary": "scenarios/U11/summary.json",
+      "determinism": "scenarios/U11/determinism.json",
+      "mask_artifacts": [
+        "U16__dec-0b413ebe843a6aed.npz",
+        "U16__dec-6eb4835f4878b047.npz",
+        "U16__dec-e289f916ceaff675.npz"
+      ]
+    },
+    {
+      "unit_id": "U12",
+      "title": "swap image colour channels without changing geometry; colour semantics by config",
+      "case_id": "U12",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-6b5ff47d4dcdc63b"
+      ],
+      "decision_statuses": [
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u01-add-gap"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "dd257d2ba18e100ae2bed7465b6c8bf35d7c83c680c0b83ec29ac7311b9c3ea7",
+      "after_state_hash": "32a25cea5f19b2468c68d31f9f52f3a0c60ad13f41865ae004a9b046c36493ee",
+      "decisions_log": "scenarios/U12/decisions.jsonl",
+      "summary": "scenarios/U12/summary.json",
+      "mask_artifacts": [
+        "U12__dec-6b5ff47d4dcdc63b.npz"
+      ]
+    },
+    {
+      "unit_id": "U13",
+      "title": "VLM returns unparsable text -> parse error recorded, no fabricated judgment, no accept",
+      "case_id": "U13",
+      "status": "unresolved",
+      "iterations_run": 1,
+      "stopped_reason": "unresolved",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-6afcde63f8bf8b15"
+      ],
+      "decision_statuses": [
+        "unresolved"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [
+        "u01-add-gap"
+      ],
+      "before_state_hash": "086f8484a65ccbcba464b29b7777713e46eea9987d3cbdb2a4927eef5aeee742",
+      "after_state_hash": "086f8484a65ccbcba464b29b7777713e46eea9987d3cbdb2a4927eef5aeee742",
+      "decisions_log": "scenarios/U13/decisions.jsonl",
+      "summary": "scenarios/U13/summary.json",
+      "mask_artifacts": [
+        "U13__dec-6afcde63f8bf8b15.npz"
+      ]
+    },
+    {
+      "unit_id": "U14",
+      "title": "VLM returns unclear -> unresolved, no auto-accept, no retry into a definite answer",
+      "case_id": "U14",
+      "status": "unresolved",
+      "iterations_run": 1,
+      "stopped_reason": "unresolved",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-c7fd5ca44f02c16f"
+      ],
+      "decision_statuses": [
+        "unresolved"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [
+        "u01-add-gap"
+      ],
+      "before_state_hash": "677ce16d0d5d4703677ce7ab1090851c5aa50031cff621ae35236d28448c003f",
+      "after_state_hash": "677ce16d0d5d4703677ce7ab1090851c5aa50031cff621ae35236d28448c003f",
+      "decisions_log": "scenarios/U14/decisions.jsonl",
+      "summary": "scenarios/U14/summary.json",
+      "mask_artifacts": [
+        "U14__dec-c7fd5ca44f02c16f.npz"
+      ]
+    },
+    {
+      "unit_id": "U15",
+      "title": "transfer would destroy a different curve: collateral computed and blocks decision",
+      "case_id": "U15",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-ec4591c227ce4692"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "7a862b7d14d66a9f85fa9fc21f03984d877479571fb3d9fb5eb1826eedd9d581",
+      "after_state_hash": "7a862b7d14d66a9f85fa9fc21f03984d877479571fb3d9fb5eb1826eedd9d581",
+      "decisions_log": "scenarios/U15/decisions.jsonl",
+      "summary": "scenarios/U15/summary.json",
+      "mask_artifacts": [
+        "U15__dec-ec4591c227ce4692.npz"
+      ]
+    },
+    {
+      "unit_id": "U16",
+      "title": "combined add + remove + transfer: pixels conserved, owners unique",
+      "case_id": "U16",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 3,
+      "decision_ids": [
+        "dec-e289f916ceaff675",
+        "dec-6eb4835f4878b047",
+        "dec-0b413ebe843a6aed"
+      ],
+      "decision_statuses": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u16-transfer-s-to-b",
+        "u16-add-gap-a",
+        "u16-remove-legend-d"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "4cf299ef2e72bc50a6e2c9bf0f71ea3814461e1038f621ae265b1754a1698f25",
+      "after_state_hash": "f185b14d38bca7a484d30248961eb271d30a49fa8ba783381ada297f7437adf8",
+      "decisions_log": "scenarios/U16/decisions.jsonl",
+      "summary": "scenarios/U16/summary.json",
+      "mask_artifacts": [
+        "U16__dec-0b413ebe843a6aed.npz",
+        "U16__dec-6eb4835f4878b047.npz",
+        "U16__dec-e289f916ceaff675.npz"
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "unit_id": "X-COVERAGE-ONLY",
+      "title": "coverage gain alone (unobserved ink) rejected",
+      "case_id": "X-coverage-only",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-de823b2ab534c8ab"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "a6372333874a36ca9ba0dca284c33ab7a62339e22bbb6088ca973fe93c478e97",
+      "after_state_hash": "a6372333874a36ca9ba0dca284c33ab7a62339e22bbb6088ca973fe93c478e97",
+      "decisions_log": "extras/x_coverage-only/decisions.jsonl",
+      "summary": "extras/x_coverage-only/summary.json",
+      "mask_artifacts": [
+        "X-coverage-only__dec-de823b2ab534c8ab.npz"
+      ]
+    },
+    {
+      "unit_id": "X-INSUFFICIENT",
+      "title": "no evidence anchor -> unresolved, not a forced reject/accept",
+      "case_id": "X-insufficient",
+      "status": "unresolved",
+      "iterations_run": 1,
+      "stopped_reason": "unresolved",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-6d59ab99eb5d6fa5"
+      ],
+      "decision_statuses": [
+        "unresolved"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [
+        "x-add-unanchored"
+      ],
+      "before_state_hash": "f47f884fef3e88094e05c9dc39171b5747395765e56ddd84548264a5a7da545b",
+      "after_state_hash": "f47f884fef3e88094e05c9dc39171b5747395765e56ddd84548264a5a7da545b",
+      "decisions_log": "extras/x_insufficient/decisions.jsonl",
+      "summary": "extras/x_insufficient/summary.json",
+      "mask_artifacts": [
+        "X-insufficient__dec-6d59ab99eb5d6fa5.npz"
+      ]
+    },
+    {
+      "unit_id": "X-REVISE",
+      "title": "revise: rejected mixed candidate trimmed to clean gap-fill, accepted in next iteration",
+      "case_id": "X-revise",
+      "status": "accepted",
+      "iterations_run": 2,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 2,
+      "decision_ids": [
+        "dec-721f5937d98ef6ae",
+        "dec-8070ce2055acf8a0"
+      ],
+      "decision_statuses": [
+        "revise",
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "x-add-gap-plus-foreign-rev1"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "3c8ef9d01aad6a3e6a64306a0742ebd93029021e64a886cbdfb206c1525ef17c",
+      "after_state_hash": "10af1a4f0b7ad5da425b8c4712bba487467a337a0770cf20e908813b3a44b4de",
+      "decisions_log": "extras/x_revise/decisions.jsonl",
+      "summary": "extras/x_revise/summary.json",
+      "mask_artifacts": [
+        "X-revise__dec-721f5937d98ef6ae.npz",
+        "X-revise__dec-8070ce2055acf8a0.npz"
+      ]
+    },
+    {
+      "unit_id": "X-ITERATION",
+      "title": "max_iterations caps iterative proposer loop",
+      "case_id": "X-iteration",
+      "status": "accepted",
+      "iterations_run": 2,
+      "stopped_reason": "max_iterations_reached",
+      "n_decisions": 2,
+      "decision_ids": [
+        "dec-ed711ca7d455b43b",
+        "dec-291e4c830a67a7b0"
+      ],
+      "decision_statuses": [
+        "accept",
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "x-iter-fill-0",
+        "x-iter-fill-1"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "f42ac2a7132a77f374b240ae83616623e54f93ba3bbdd5014c8935e5c5bcf02a",
+      "after_state_hash": "df5bc0c8a081dead5bf92c4eb06a6cc55a1fcac2f95e699355ec7b9ff96d247e",
+      "decisions_log": "extras/x_iteration/decisions.jsonl",
+      "summary": "extras/x_iteration/summary.json",
+      "mask_artifacts": [
+        "X-iteration__dec-291e4c830a67a7b0.npz",
+        "X-iteration__dec-ed711ca7d455b43b.npz"
+      ]
+    },
+    {
+      "unit_id": "X-VLM-OK",
+      "title": "usable, clear VLM judgment confirms CV accept",
+      "case_id": "X-vlm-ok",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "no_more_proposals",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-005d59b05558c0b6"
+      ],
+      "decision_statuses": [
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u01-add-gap"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "dde171645e14b103c486b2c2e371061c59f05a8b98b372fd06ec9fb295e15f64",
+      "after_state_hash": "659497317c3d5e809d92b26d17b13d59ba1b1891a685e034baa38d48052f8da9",
+      "decisions_log": "extras/x_vlm-ok/decisions.jsonl",
+      "summary": "extras/x_vlm-ok/summary.json",
+      "mask_artifacts": [
+        "X-vlm-ok__dec-005d59b05558c0b6.npz"
+      ]
+    },
+    {
+      "unit_id": "X-VLM-VETO",
+      "title": "clear VLM veto (prefers before) blocks CV accept",
+      "case_id": "X-vlm-veto",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-be74d356342616ff"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "cd6bf60d48ea5e9b7fd7acaad7984d7cc8ee2d92bbc115af03872292384921ff",
+      "after_state_hash": "cd6bf60d48ea5e9b7fd7acaad7984d7cc8ee2d92bbc115af03872292384921ff",
+      "decisions_log": "extras/x_vlm-veto/decisions.jsonl",
+      "summary": "extras/x_vlm-veto/summary.json",
+      "mask_artifacts": [
+        "X-vlm-veto__dec-be74d356342616ff.npz"
+      ]
+    },
+    {
+      "unit_id": "X-PRIORITY",
+      "title": "proposal priority breaks an otherwise exact evidence tie",
+      "case_id": "X-priority",
+      "status": "accepted",
+      "iterations_run": 1,
+      "stopped_reason": "max_iterations_reached",
+      "n_decisions": 2,
+      "decision_ids": [
+        "dec-0e6c9719a5033c50",
+        "dec-6d6e827ea4b7cd87"
+      ],
+      "decision_statuses": [
+        "accept",
+        "accept"
+      ],
+      "applied_operation_ids": [
+        "u10-fill-left"
+      ],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "3cba5714040b6e36a8e78e8cd35c32f581b7546170bba18e3de06ddf27064b04",
+      "after_state_hash": "2d02c48f9ad6f3db97f3e5d64fe70d19a03a03d0b0d1f65a7711329ffbea4881",
+      "decisions_log": "extras/x_priority/decisions.jsonl",
+      "summary": "extras/x_priority/summary.json",
+      "mask_artifacts": [
+        "U10__dec-0e6c9719a5033c50.npz",
+        "U10__dec-6d6e827ea4b7cd87.npz"
+      ]
+    },
+    {
+      "unit_id": "X-OWNER-CONFLICT",
+      "title": "add overlapping another owner -> visible owner conflict rejected",
+      "case_id": "X-owner-conflict",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-0ad8d86476d70c42"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6",
+      "after_state_hash": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6",
+      "decisions_log": "extras/x_owner-conflict/decisions.jsonl",
+      "summary": "extras/x_owner-conflict/summary.json",
+      "mask_artifacts": [
+        "X-owner-conflict__dec-0ad8d86476d70c42.npz"
+      ]
+    },
+    {
+      "unit_id": "X-REMOVE-SPUR",
+      "title": "remove criterion requires contamination decrease: non-foreign spur is retained",
+      "case_id": "X-remove-spur",
+      "status": "rejected",
+      "iterations_run": 1,
+      "stopped_reason": "no_accepted",
+      "n_decisions": 1,
+      "decision_ids": [
+        "dec-bd96bd13d75abaa5"
+      ],
+      "decision_statuses": [
+        "reject"
+      ],
+      "applied_operation_ids": [],
+      "alternatives": [],
+      "unresolved_operation_ids": [],
+      "before_state_hash": "80c887f8d3abf0613936258d5a6ac2642c932dcf952e25682c182c64ef879a2e",
+      "after_state_hash": "80c887f8d3abf0613936258d5a6ac2642c932dcf952e25682c182c64ef879a2e",
+      "decisions_log": "extras/x_remove-spur/decisions.jsonl",
+      "summary": "extras/x_remove-spur/summary.json",
+      "mask_artifacts": [
+        "X-remove-spur__dec-bd96bd13d75abaa5.npz"
+      ]
+    }
+  ]
+}

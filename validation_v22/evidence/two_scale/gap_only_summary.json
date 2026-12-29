@@ -1,0 +1,702 @@
+{
+  "gap_only": {
+    "target": "gap-only (trace continuity): gap iff any of the 6 tiles has gt_continuous==False",
+    "gt_definition": "gap-only GT = candidate highlighted AFTER trace has a missing stretch. Derived from tile GT: any tile gt_continuous False. By construction = 5 families s_current, s_one_px, s_one_gap, s_ten_wrong, s_endpoint_extend (30/60); no-gap = s_complete, s_halo, s_thin_bridge, s_wrong_shape, s_wrong_object (30/60). DIFFERENT from node-24 has_gap_gt (recall<0.95, 48/60) which is a target-coverage target and also counts thin/wrong_shape/wrong_object as gap.",
+    "n_gap": 30,
+    "n_no_gap": 30,
+    "primary": {
+      "rule": "candidate GAP iff #tiles with q1c_n_pieces>1 >= 2 (i.e. <=1 flagged -> no gap)",
+      "n": 60,
+      "tp": 30,
+      "fn": 0,
+      "tn": 29,
+      "fp": 1,
+      "acc": 0.9833,
+      "tpr": 1.0,
+      "tnr": 0.9667,
+      "balanced": 0.9833,
+      "pred_yes": 31,
+      "wilson": [
+        0.9114,
+        0.9971
+      ]
+    },
+    "primary_errors": [
+      {
+        "item_id": "c920720__s_halo",
+        "family": "s_halo",
+        "gap_gt": false,
+        "pred_gap": true,
+        "n_q1c_flagged": 2,
+        "q1c_by_tile": "1|1|2|3|1|1",
+        "q1c_flag_pattern": "001100",
+        "complete_after_gt": false
+      }
+    ],
+    "sensitivity": [
+      {
+        "n": 60,
+        "tp": 30,
+        "fn": 0,
+        "tn": 20,
+        "fp": 10,
+        "acc": 0.8333,
+        "tpr": 1.0,
+        "tnr": 0.6667,
+        "balanced": 0.8333,
+        "pred_yes": 40,
+        "wilson": [
+          0.7197,
+          0.9069
+        ],
+        "method": "Q1C n_pieces>1",
+        "threshold": ">= 1 flagged tiles",
+        "k": 0
+      },
+      {
+        "n": 60,
+        "tp": 30,
+        "fn": 0,
+        "tn": 29,
+        "fp": 1,
+        "acc": 0.9833,
+        "tpr": 1.0,
+        "tnr": 0.9667,
+        "balanced": 0.9833,
+        "pred_yes": 31,
+        "wilson": [
+          0.9114,
+          0.9971
+        ],
+        "method": "Q1C n_pieces>1",
+        "threshold": ">= 2 flagged tiles",
+        "k": 1
+      },
+      {
+        "n": 60,
+        "tp": 24,
+        "fn": 6,
+        "tn": 30,
+        "fp": 0,
+        "acc": 0.9,
+        "tpr": 0.8,
+        "tnr": 1.0,
+        "balanced": 0.9,
+        "pred_yes": 24,
+        "wilson": [
+          0.7985,
+          0.9534
+        ],
+        "method": "Q1C n_pieces>1",
+        "threshold": ">= 3 flagged tiles",
+        "k": 2
+      },
+      {
+        "n": 60,
+        "tp": 30,
+        "fn": 0,
+        "tn": 18,
+        "fp": 12,
+        "acc": 0.8,
+        "tpr": 1.0,
+        "tnr": 0.6,
+        "balanced": 0.8,
+        "pred_yes": 42,
+        "wilson": [
+          0.6822,
+          0.8817
+        ],
+        "method": "Q1 has_gap=yes",
+        "threshold": ">= 1 flagged tiles",
+        "k": 0
+      },
+      {
+        "n": 60,
+        "tp": 23,
+        "fn": 7,
+        "tn": 27,
+        "fp": 3,
+        "acc": 0.8333,
+        "tpr": 0.7667,
+        "tnr": 0.9,
+        "balanced": 0.8333,
+        "pred_yes": 26,
+        "wilson": [
+          0.7197,
+          0.9069
+        ],
+        "method": "Q1 has_gap=yes",
+        "threshold": ">= 2 flagged tiles",
+        "k": 1
+      },
+      {
+        "n": 60,
+        "tp": 9,
+        "fn": 21,
+        "tn": 29,
+        "fp": 1,
+        "acc": 0.6333,
+        "tpr": 0.3,
+        "tnr": 0.9667,
+        "balanced": 0.6333,
+        "pred_yes": 10,
+        "wilson": [
+          0.5068,
+          0.7438
+        ],
+        "method": "Q1 has_gap=yes",
+        "threshold": ">= 3 flagged tiles",
+        "k": 2
+      },
+      {
+        "n": 60,
+        "tp": 30,
+        "fn": 0,
+        "tn": 19,
+        "fp": 11,
+        "acc": 0.8167,
+        "tpr": 1.0,
+        "tnr": 0.6333,
+        "balanced": 0.8167,
+        "pred_yes": 41,
+        "wilson": [
+          0.7008,
+          0.8944
+        ],
+        "method": "Q1C (invalid counted as flagged)",
+        "threshold": ">= 1 flagged tiles",
+        "k": 0
+      },
+      {
+        "n": 60,
+        "tp": 30,
+        "fn": 0,
+        "tn": 29,
+        "fp": 1,
+        "acc": 0.9833,
+        "tpr": 1.0,
+        "tnr": 0.9667,
+        "balanced": 0.9833,
+        "pred_yes": 31,
+        "wilson": [
+          0.9114,
+          0.9971
+        ],
+        "method": "Q1C (invalid counted as flagged)",
+        "threshold": ">= 2 flagged tiles",
+        "k": 1
+      },
+      {
+        "n": 60,
+        "tp": 24,
+        "fn": 6,
+        "tn": 30,
+        "fp": 0,
+        "acc": 0.9,
+        "tpr": 0.8,
+        "tnr": 1.0,
+        "balanced": 0.9,
+        "pred_yes": 24,
+        "wilson": [
+          0.7985,
+          0.9534
+        ],
+        "method": "Q1C (invalid counted as flagged)",
+        "threshold": ">= 3 flagged tiles",
+        "k": 2
+      },
+      {
+        "n": 60,
+        "tp": 7,
+        "fn": 23,
+        "tn": 15,
+        "fp": 15,
+        "acc": 0.3667,
+        "tpr": 0.2333,
+        "tnr": 0.5,
+        "balanced": 0.3667,
+        "pred_yes": 22,
+        "wilson": [
+          0.2562,
+          0.4932
+        ],
+        "method": "node 24 S2 has_gap (single-shot)",
+        "threshold": "whole image, single question",
+        "k": -1
+      }
+    ],
+    "by_family": [
+      {
+        "family": "s_complete",
+        "n": 6,
+        "gap_gt": 0,
+        "pred_gap": 0,
+        "tp": 0,
+        "fn": 0,
+        "tn": 6,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 0.333,
+        "n_q1c_flagged_dist": {
+          "1": 2,
+          "0": 4
+        }
+      },
+      {
+        "family": "s_current",
+        "n": 6,
+        "gap_gt": 6,
+        "pred_gap": 6,
+        "tp": 6,
+        "fn": 0,
+        "tn": 0,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 3.0,
+        "n_q1c_flagged_dist": {
+          "3": 6
+        }
+      },
+      {
+        "family": "s_one_px",
+        "n": 6,
+        "gap_gt": 6,
+        "pred_gap": 6,
+        "tp": 6,
+        "fn": 0,
+        "tn": 0,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 3.0,
+        "n_q1c_flagged_dist": {
+          "3": 6
+        }
+      },
+      {
+        "family": "s_one_gap",
+        "n": 6,
+        "gap_gt": 6,
+        "pred_gap": 6,
+        "tp": 6,
+        "fn": 0,
+        "tn": 0,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 2.0,
+        "n_q1c_flagged_dist": {
+          "2": 6
+        }
+      },
+      {
+        "family": "s_ten_wrong",
+        "n": 6,
+        "gap_gt": 6,
+        "pred_gap": 6,
+        "tp": 6,
+        "fn": 0,
+        "tn": 0,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 3.0,
+        "n_q1c_flagged_dist": {
+          "3": 6
+        }
+      },
+      {
+        "family": "s_thin_bridge",
+        "n": 6,
+        "gap_gt": 0,
+        "pred_gap": 0,
+        "tp": 0,
+        "fn": 0,
+        "tn": 6,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 0.5,
+        "n_q1c_flagged_dist": {
+          "1": 3,
+          "0": 3
+        }
+      },
+      {
+        "family": "s_wrong_shape",
+        "n": 6,
+        "gap_gt": 0,
+        "pred_gap": 0,
+        "tp": 0,
+        "fn": 0,
+        "tn": 6,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 0.0,
+        "n_q1c_flagged_dist": {
+          "0": 6
+        }
+      },
+      {
+        "family": "s_wrong_object",
+        "n": 6,
+        "gap_gt": 0,
+        "pred_gap": 0,
+        "tp": 0,
+        "fn": 0,
+        "tn": 6,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 0.0,
+        "n_q1c_flagged_dist": {
+          "0": 6
+        }
+      },
+      {
+        "family": "s_halo",
+        "n": 6,
+        "gap_gt": 0,
+        "pred_gap": 1,
+        "tp": 0,
+        "fn": 0,
+        "tn": 5,
+        "fp": 1,
+        "acc": 0.8333,
+        "n_q1c_flagged_mean": 1.0,
+        "n_q1c_flagged_dist": {
+          "2": 1,
+          "1": 4,
+          "0": 1
+        }
+      },
+      {
+        "family": "s_endpoint_extend",
+        "n": 6,
+        "gap_gt": 6,
+        "pred_gap": 6,
+        "tp": 6,
+        "fn": 0,
+        "tn": 0,
+        "fp": 0,
+        "acc": 1.0,
+        "n_q1c_flagged_mean": 3.167,
+        "n_q1c_flagged_dist": {
+          "3": 5,
+          "4": 1
+        }
+      }
+    ],
+    "no_gap_decomposition": {
+      "s_complete": {
+        "n": 6,
+        "complete_after": 6,
+        "q1c_flagged_dist": {
+          "1": 2,
+          "0": 4
+        },
+        "q2_flagged_dist": {
+          "0": 2,
+          "2": 2,
+          "1": 1,
+          "3": 1
+        },
+        "q2_all_no": 2
+      },
+      "s_halo": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "2": 1,
+          "1": 4,
+          "0": 1
+        },
+        "q2_flagged_dist": {
+          "2": 1,
+          "4": 2,
+          "3": 3
+        },
+        "q2_all_no": 0
+      },
+      "s_thin_bridge": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "1": 3,
+          "0": 3
+        },
+        "q2_flagged_dist": {
+          "0": 1,
+          "1": 4,
+          "2": 1
+        },
+        "q2_all_no": 1
+      },
+      "s_wrong_shape": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "0": 6
+        },
+        "q2_flagged_dist": {
+          "1": 2,
+          "2": 3,
+          "3": 1
+        },
+        "q2_all_no": 0
+      },
+      "s_wrong_object": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "0": 6
+        },
+        "q2_flagged_dist": {
+          "1": 3,
+          "2": 1,
+          "4": 1,
+          "3": 1
+        },
+        "q2_all_no": 0
+      }
+    },
+    "no_gap_accepted_by_gap_gate_k1": {
+      "accepted_no_gap": 29,
+      "of_which_complete_after": 6,
+      "of_which_not_complete": 23
+    },
+    "gap_candidates_correctly_flagged": 30,
+    "gap_candidates_total": 30,
+    "note": "Threshold k=1 is selected post-hoc on the same 60 candidates (smallest tolerance that absorbs the isolated T4 false positives: s_complete has n_q1c_flagged=1 in 2/6 cases). See sensitivity k=0,1,2. No held-out set; numbers are descriptive/optimistic."
+  },
+  "full_completeness": {
+    "target": "full completeness: complete_after (recall>=0.95 and precision>=0.95) = 6/60 (s_complete only)",
+    "rows": [
+      {
+        "method": "rule Q1-only (all interior has_gap=no)",
+        "n": 60,
+        "acc": 0.7,
+        "balanced": 0.6852,
+        "tpr": 0.6667,
+        "tnr": 0.7037,
+        "tp": 4,
+        "fn": 2,
+        "tn": 38,
+        "fp": 16,
+        "pred_complete": 20
+      },
+      {
+        "method": "rule Q1+Q2 (Q1 all no & Q2 all no)",
+        "n": 60,
+        "acc": 0.9167,
+        "balanced": 0.6574,
+        "tpr": 0.3333,
+        "tnr": 0.9815,
+        "tp": 2,
+        "fn": 4,
+        "tn": 53,
+        "fp": 1,
+        "pred_complete": 3
+      },
+      {
+        "method": "rule Q1C-only (n_pieces=1 all interior, k=0)",
+        "n": 60,
+        "acc": 0.9167,
+        "balanced": 0.5833,
+        "tpr": 0.1667,
+        "tnr": 1.0,
+        "tp": 1,
+        "fn": 5,
+        "tn": 54,
+        "fp": 0,
+        "pred_complete": 1
+      },
+      {
+        "method": "has_gap rule (any interior gap -> incomplete)",
+        "n": 60,
+        "acc": 0.6333,
+        "balanced": 0.5521,
+        "tpr": 0.6875,
+        "tnr": 0.4167,
+        "tp": 33,
+        "fn": 15,
+        "tn": 5,
+        "fp": 7,
+        "pred_complete": 40
+      },
+      {
+        "method": "Q1C gap gate only (k=0, >=1 flagged -> gap)",
+        "n": 60,
+        "acc": 0.7,
+        "balanced": 0.6852,
+        "tpr": 0.6667,
+        "tnr": 0.7037,
+        "tp": 4,
+        "fn": 2,
+        "tn": 38,
+        "fp": 16,
+        "pred_complete": 20
+      },
+      {
+        "method": "Q1C gap gate (k=0) AND Q2 all no",
+        "n": 60,
+        "acc": 0.9167,
+        "balanced": 0.5833,
+        "tpr": 0.1667,
+        "tnr": 1.0,
+        "tp": 1,
+        "fn": 5,
+        "tn": 54,
+        "fp": 0,
+        "pred_complete": 1
+      },
+      {
+        "method": "Q1C gap gate only (k=1, >=2 flagged -> gap)",
+        "n": 60,
+        "acc": 0.6167,
+        "balanced": 0.787,
+        "tpr": 1.0,
+        "tnr": 0.5741,
+        "tp": 6,
+        "fn": 0,
+        "tn": 31,
+        "fp": 23,
+        "pred_complete": 29
+      },
+      {
+        "method": "Q1C gap gate (k=1) AND Q2 all no",
+        "n": 60,
+        "acc": 0.9167,
+        "balanced": 0.6574,
+        "tpr": 0.3333,
+        "tnr": 0.9815,
+        "tp": 2,
+        "fn": 4,
+        "tn": 53,
+        "fp": 1,
+        "pred_complete": 3
+      },
+      {
+        "method": "Q1C gap gate only (k=2, >=3 flagged -> gap)",
+        "n": 60,
+        "acc": 0.5,
+        "balanced": 0.7222,
+        "tpr": 1.0,
+        "tnr": 0.4444,
+        "tp": 6,
+        "fn": 0,
+        "tn": 24,
+        "fp": 30,
+        "pred_complete": 36
+      },
+      {
+        "method": "Q1C gap gate (k=2) AND Q2 all no",
+        "n": 60,
+        "acc": 0.8833,
+        "balanced": 0.6389,
+        "tpr": 0.3333,
+        "tnr": 0.9444,
+        "tp": 2,
+        "fn": 4,
+        "tn": 51,
+        "fp": 3,
+        "pred_complete": 5
+      },
+      {
+        "method": "node 24 S2 after_complete (single-shot)",
+        "n": 60,
+        "acc": 0.4,
+        "balanced": 0.2963,
+        "tpr": 0.1667,
+        "tnr": 0.4259,
+        "tp": 1,
+        "fn": 5,
+        "tn": 23,
+        "fp": 31,
+        "pred_complete": 32
+      },
+      {
+        "method": "LLM global verification (verdict list only)",
+        "n": 60,
+        "acc": 0.8167,
+        "balanced": 0.6759,
+        "tpr": 0.5,
+        "tnr": 0.8519,
+        "tp": 3,
+        "fn": 3,
+        "tn": 46,
+        "fp": 8,
+        "pred_complete": 11
+      }
+    ],
+    "gap_only_no_gap_breakdown": {
+      "s_complete": {
+        "n": 6,
+        "complete_after": 6,
+        "q1c_flagged_dist": {
+          "1": 2,
+          "0": 4
+        },
+        "q2_flagged_dist": {
+          "0": 2,
+          "2": 2,
+          "1": 1,
+          "3": 1
+        },
+        "q2_all_no": 2
+      },
+      "s_halo": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "2": 1,
+          "1": 4,
+          "0": 1
+        },
+        "q2_flagged_dist": {
+          "2": 1,
+          "4": 2,
+          "3": 3
+        },
+        "q2_all_no": 0
+      },
+      "s_thin_bridge": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "1": 3,
+          "0": 3
+        },
+        "q2_flagged_dist": {
+          "0": 1,
+          "1": 4,
+          "2": 1
+        },
+        "q2_all_no": 1
+      },
+      "s_wrong_shape": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "0": 6
+        },
+        "q2_flagged_dist": {
+          "1": 2,
+          "2": 3,
+          "3": 1
+        },
+        "q2_all_no": 0
+      },
+      "s_wrong_object": {
+        "n": 6,
+        "complete_after": 0,
+        "q1c_flagged_dist": {
+          "0": 6
+        },
+        "q2_flagged_dist": {
+          "1": 3,
+          "2": 1,
+          "4": 1,
+          "3": 1
+        },
+        "q2_all_no": 0
+      }
+    },
+    "why_q1c_cannot_decide_full": "Of the 30 gap-only no-gap candidates only 6 are complete_after; the other 24 are s_halo 6 (extra), s_thin_bridge 6 (too thin), s_wrong_shape 6 (wrong shape/extra), s_wrong_object 6 (identity). Q1C's gap gate accepts all 30 no-gap candidates (gap gate cannot separate the 6 complete from the 24 non-complete). Extra/thickness/identity must come from Q2 / extra-pixel checks / E0 / before-after identity."
+  }
+}

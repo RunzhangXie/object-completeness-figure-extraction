@@ -1,0 +1,330 @@
+{
+  "experiment": "C2: Qwen2.5-7B-Instruct field extraction from 11 real figure captions",
+  "protocol": "protocol_v22/validation_protocol_v22_synth3.md section 11.1",
+  "created_at": "2026-12-27T12:36:33+08:00",
+  "purpose": "Field-level caption extraction accuracy, unknown-fabrication rate, repeat consistency; NOT full-text comprehension and NOT VLM/image validation.",
+  "inclusion_rules": [
+    "Set = the 11 benchmark target figures already frozen for v22: 01 Fig.3; 02 Fig.2; 03 Fig.2; 04 Fig.2; 05 Fig.4; 06 Fig.2; 07 Fig.1; 08 Fig.1; 09 Fig.2; 10 Fig.2; 11 Fig.1.",
+    "One real figure caption per target figure, taken from the paper PDF text layer in data/figs/benchmark/<id>/paper.pdf; no synth3/synthetic/template captions.",
+    "Caption span starts at the target figure's caption label and ends at the end of that caption; page breaks are joined with a space; page numbers and the next caption are excluded; whitespace is normalised to single spaces; characters (ligatures, OCR/typo forms) are left verbatim.",
+    "Only caption text is available to the annotator and to the model; no figure pixels, no body text, no source notes, no extraction outputs are used for gold or prompt.",
+    "Every target figure is included; no exclusions. All 11 captions were extracted before any model call and hashed in this manifest."
+  ],
+  "caption_extraction": {
+    "engine": "PyMuPDF 1.28.2",
+    "whitespace_only": true,
+    "char_edits": "none",
+    "note": "03 keeps the PDF's literal '2.7mm x 2.7mm' (caption OCR/unit typo); not used as numeric gold. 07/08/09 captions were also cross-checked against the quotes in each directory's 来源说明.md."
+  },
+  "papers": [
+    {
+      "paper_id": "01",
+      "paper_key": "01_GoldhaberGordon_1998",
+      "citation": "Goldhaber-Gordon et al. 1998",
+      "target_fig": "Fig. 3",
+      "source_path": "data/figs/benchmark/01_GoldhaberGordon_1998/paper.pdf",
+      "page": "8",
+      "quote_chars": 521,
+      "quote_sha256": "44f6f6e5ce50f40182bd33399f94b0bc0226cda8b65509c2fd0173767535fca2"
+    },
+    {
+      "paper_id": "02",
+      "paper_key": "02_Cronenwett_1998",
+      "citation": "Cronenwett et al. 1998",
+      "target_fig": "Fig. 2",
+      "source_path": "data/figs/benchmark/02_Cronenwett_1998/paper.pdf",
+      "page": "7",
+      "quote_chars": 975,
+      "quote_sha256": "e1a326e2620d934c7b083b547e2f393a0ff806a0cc691802e914b8d7400f836b"
+    },
+    {
+      "paper_id": "03",
+      "paper_key": "03_Tessmer_1998",
+      "citation": "Tessmer et al. 1998",
+      "target_fig": "Fig. 2",
+      "source_path": "data/figs/benchmark/03_Tessmer_1998/paper.pdf",
+      "page": "2",
+      "quote_chars": 1658,
+      "quote_sha256": "891032c0b925bcc27a4ae2d009882b35e156e0168c8a1e1697d913a8aca9afd3"
+    },
+    {
+      "paper_id": "04",
+      "paper_key": "04_Novoselov_2004",
+      "citation": "Novoselov et al. 2004",
+      "target_fig": "Fig. 2",
+      "source_path": "data/figs/benchmark/04_Novoselov_2004/paper.pdf",
+      "page": "4",
+      "quote_chars": 660,
+      "quote_sha256": "d7b7b66dc7e11956546aa165e1d216265fd3cbd0f8a9c3b34af17c63cd17880b"
+    },
+    {
+      "paper_id": "05",
+      "paper_key": "05_Novoselov_2005",
+      "citation": "Novoselov et al. 2005",
+      "target_fig": "Fig. 4",
+      "source_path": "data/figs/benchmark/05_Novoselov_2005/paper.pdf",
+      "page": "6",
+      "quote_chars": 567,
+      "quote_sha256": "ce8f42e274674de16d1829b7c626738e75a592bdee2927a1fb15adb950872f20"
+    },
+    {
+      "paper_id": "06",
+      "paper_key": "06_Koenig_2007",
+      "citation": "Koenig et al. 2007",
+      "target_fig": "Fig. 2",
+      "source_path": "data/figs/benchmark/06_Koenig_2007/paper.pdf",
+      "page": "15,16",
+      "quote_chars": 1202,
+      "quote_sha256": "e007083ef51c9ee92b1be8731077dbea98f6b8f5045caa6984b87b3b933503ec"
+    },
+    {
+      "paper_id": "07",
+      "paper_key": "07_Chang_2013",
+      "citation": "Chang et al. 2013",
+      "target_fig": "Fig. 1",
+      "source_path": "data/figs/benchmark/07_Chang_2013/paper.pdf",
+      "page": "9",
+      "quote_chars": 1074,
+      "quote_sha256": "e670d7e5ca80c8a88f02806d61f0896a98d3729f98a0d93edd73b20be3c48a2c"
+    },
+    {
+      "paper_id": "08",
+      "paper_key": "08_Xu_2015",
+      "citation": "Xu et al. 2015",
+      "target_fig": "Fig. 1",
+      "source_path": "data/figs/benchmark/08_Xu_2015/paper.pdf",
+      "page": "13,14",
+      "quote_chars": 1427,
+      "quote_sha256": "d4fb5fcc582bcc04e833c352d85d1a1630453594dfd3a1118da389c8b96b92a4"
+    },
+    {
+      "paper_id": "09",
+      "paper_key": "09_Cao_2018",
+      "citation": "Cao et al. 2018",
+      "target_fig": "Fig. 2",
+      "source_path": "data/figs/benchmark/09_Cao_2018/paper.pdf",
+      "page": "4",
+      "quote_chars": 1352,
+      "quote_sha256": "1c12d851db1644a38206118b4b90a860d4663a53f7e926ee5ea5e151b5fca580"
+    },
+    {
+      "paper_id": "10",
+      "paper_key": "10_Dean_2011",
+      "citation": "Dean et al. 2011",
+      "target_fig": "Fig. 2",
+      "source_path": "data/figs/benchmark/10_Dean_2011/paper.pdf",
+      "page": "2",
+      "quote_chars": 962,
+      "quote_sha256": "17e32ecc23ce62f5181db2d170d798fba7a8917a4ecaa6e90dab2787565fb5d2"
+    },
+    {
+      "paper_id": "11",
+      "paper_key": "11_Giesbers_2009",
+      "citation": "Giesbers et al. 2009",
+      "target_fig": "Fig. 1",
+      "source_path": "data/figs/benchmark/11_Giesbers_2009/paper.pdf",
+      "page": "1",
+      "quote_chars": 245,
+      "quote_sha256": "37c493e7d5877e0c112442b5058baf9536bc45d7d2bcfe047cb39e51e76bd6e5"
+    }
+  ],
+  "gold": {
+    "n_evidence_quotes": 71,
+    "n_items": 11,
+    "n_fields": 10,
+    "n_substantive_fields": 9,
+    "n_cells_total": 110,
+    "n_substantive_cells": 99,
+    "n_specific_substantive_cells": 35,
+    "n_unknown_substantive_cells": 64,
+    "unknown_fraction_substantive": 0.6465,
+    "field_unknown_counts": {
+      "curve_count": 2,
+      "colors": 6,
+      "linestyles": 8,
+      "panel_roles": 4,
+      "shared_vertices": 11,
+      "loops": 11,
+      "fan_or_dome_topology": 8,
+      "occlusion_types": 4,
+      "color_mode": 10
+    },
+    "field_specific_counts": {
+      "curve_count": 9,
+      "colors": 5,
+      "linestyles": 3,
+      "panel_roles": 7,
+      "shared_vertices": 0,
+      "loops": 0,
+      "fan_or_dome_topology": 3,
+      "occlusion_types": 7,
+      "color_mode": 1
+    }
+  },
+  "prompt": {
+    "path": "validation_v22/configs/c2_text_prompt.txt",
+    "sha256": "c597090fdf16356d63523800d505d3343f2fddf6602ef9483be169eb290c0efd",
+    "chars": 7005,
+    "placeholder": "{caption}"
+  },
+  "planned_generation": {
+    "endpoint": "http://127.0.0.1:8083/v1/chat/completions",
+    "model": "qwen2.5-7b-instruct",
+    "repeats": 3,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 800,
+    "seed": 20261226,
+    "order": "repeat-major: all 11 primary, then all 11 repeat2, then all 11 repeat3",
+    "n_calls": 33
+  },
+  "hashes": {
+    "c2_captions.csv": "9e6a6eb4fcbb60cf17b7a37f73526dd5b35c3ed5e64dc5817de9bf18371d4206",
+    "c2_gold.json": "264d060387a1134b6a92233fdafc2d3a30f16c0cf45e6c87a5b3e404feebb77b",
+    "c2_gold.csv": "967601e294c67422e262ddb3705d7c4713eb7696502f553e0365b961aa4b6eda",
+    "c2_text_prompt.txt": "c597090fdf16356d63523800d505d3343f2fddf6602ef9483be169eb290c0efd",
+    "c2_text_fields.py": "ddb4818b698e404fad50301deff71f8dffb1ce63f765565e989591507763bdc8"
+  },
+  "model_weights": [
+    {
+      "path": "models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "bytes": 3993201344,
+      "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+      "verified": true
+    },
+    {
+      "path": "models/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+      "bytes": 689872288,
+      "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+      "verified": true
+    }
+  ],
+  "model_service_snapshot_at_prepare": {
+    "checked_at": "2026-12-27T12:36:33+08:00",
+    "health": {
+      "status": "ok"
+    },
+    "models": {
+      "models": [
+        {
+          "name": "qwen2.5-7b-instruct",
+          "model": "qwen2.5-7b-instruct",
+          "modified_at": "",
+          "size": "",
+          "digest": "",
+          "type": "model",
+          "description": "",
+          "tags": [
+            ""
+          ],
+          "capabilities": [
+            "completion"
+          ],
+          "parameters": "",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "",
+            "families": [
+              ""
+            ],
+            "parameter_size": "",
+            "quantization_level": ""
+          }
+        }
+      ],
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen2.5-7b-instruct",
+          "aliases": [
+            "qwen2.5-7b-instruct"
+          ],
+          "tags": [],
+          "object": "model",
+          "architecture": {
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ]
+          },
+          "created": 1798346193,
+          "owned_by": "llamacpp",
+          "meta": {
+            "vocab_type": 2,
+            "n_vocab": 152064,
+            "n_ctx": 8192,
+            "n_ctx_train": 131072,
+            "n_embd": 3584,
+            "n_params": 7615616512,
+            "size": 4677120000,
+            "ftype": "Q4_K - Medium"
+          }
+        }
+      ]
+    },
+    "props": {
+      "model_path": "<PROJECT_ROOT>\\models\\qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "model_alias": "qwen2.5-7b-instruct",
+      "build_info": "b13098-7b9a6d7ec",
+      "total_slots": 4,
+      "n_ctx": 8192,
+      "default_params": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      }
+    }
+  }
+}

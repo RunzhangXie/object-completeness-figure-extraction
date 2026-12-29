@@ -1,0 +1,1 @@
+How many separate magenta curve pieces are visible in this image? Count pieces that are separated by white space. Return JSON: {"n_pieces": integer}

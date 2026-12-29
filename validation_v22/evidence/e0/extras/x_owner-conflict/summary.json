@@ -1,0 +1,1015 @@
+{
+  "unit_id": "X-OWNER-CONFLICT",
+  "title": "add overlapping another owner -> visible owner conflict rejected",
+  "case_id": "X-owner-conflict",
+  "expectation": "reject VISIBLE_OWNER_CONFLICT; collateral loss recorded for curve_b",
+  "notes": [],
+  "config": {
+    "max_iterations": 8,
+    "max_ops_per_iteration": 1,
+    "vlm_mode": "off",
+    "vlm_max_retries": 0,
+    "vlm_min_confidence": 0.0,
+    "channel_order": "rgb",
+    "color_semantics": "ignore",
+    "color_tolerance": 40.0,
+    "min_coverage_gain": 1e-09,
+    "min_candidate_attachment_ratio": 0.5,
+    "min_observed_ink_fraction": 0.5,
+    "gap_max_px": 6.0,
+    "min_gap_px": 1,
+    "allow_revision_suggestions": true,
+    "allow_ties": true,
+    "tie_round_decimals": 6,
+    "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145"
+  },
+  "config_hash": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb",
+  "proposals": [
+    {
+      "operation_id": "x-add-steals-b",
+      "operation_type": "add",
+      "target_object_id": "curve_a",
+      "source_object_id": null,
+      "pixel_indices": [
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "bounding_box": [
+        6,
+        6,
+        6,
+        8
+      ],
+      "granularity": "gap_fragment",
+      "proposal_source": "residual",
+      "proposal_evidence": [],
+      "priority": 0,
+      "revision_of": null
+    }
+  ],
+  "vlm_client": null,
+  "vlm_calls": 0,
+  "result": {
+    "case_id": "X-owner-conflict",
+    "status": "rejected",
+    "iterations_run": 1,
+    "max_iterations": 8,
+    "stopped_reason": "no_accepted",
+    "before_state_hash": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6",
+    "after_state_hash": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6",
+    "config_hash": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb",
+    "applied_operation_ids": [],
+    "alternatives": [],
+    "unresolved_operation_ids": [],
+    "ledger": {
+      "n_pixels_initial": 12,
+      "n_pixels_final": 12,
+      "added_px": 0,
+      "removed_px": 0,
+      "transferred_px": 0,
+      "expected_final_px": 12,
+      "conserved": true,
+      "owner_unique_final": true,
+      "state_valid_final": true,
+      "applied_operation_ids": [],
+      "n_applied_ops": 0
+    },
+    "rounds": [
+      {
+        "iteration": 0,
+        "proposed_operation_ids": [
+          "x-add-steals-b"
+        ],
+        "decision_ids": [
+          "dec-0ad8d86476d70c42"
+        ],
+        "selected_operation_ids": [],
+        "deferred_operation_ids": [],
+        "alternatives": []
+      }
+    ],
+    "initial_summary": {
+      "case_id": "X-owner-conflict",
+      "shape": [
+        24,
+        36
+      ],
+      "n_pixels_total": 12,
+      "owner_unique": true,
+      "objects": {
+        "curve_a": {
+          "primitive_id": "curve_a",
+          "kind": "data_curve",
+          "n_pixels": 9,
+          "bbox": [
+            6,
+            2,
+            6,
+            13
+          ],
+          "mask_sha256": "09b57f9617b00d83f08c70ddfabc80c1b3e2dbb43fbb616911a3b61c3713f3bd",
+          "references": [
+            "traj:A"
+          ]
+        },
+        "curve_b": {
+          "primitive_id": "curve_b",
+          "kind": "data_curve",
+          "n_pixels": 3,
+          "bbox": [
+            6,
+            6,
+            6,
+            8
+          ],
+          "mask_sha256": "21764d7ea85731c7af00462d6f73076066bce83d900b934b455e853c93b30746",
+          "references": [
+            "traj:B"
+          ]
+        }
+      },
+      "state_hash": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6"
+    },
+    "final_summary": {
+      "case_id": "X-owner-conflict",
+      "shape": [
+        24,
+        36
+      ],
+      "n_pixels_total": 12,
+      "owner_unique": true,
+      "objects": {
+        "curve_a": {
+          "primitive_id": "curve_a",
+          "kind": "data_curve",
+          "n_pixels": 9,
+          "bbox": [
+            6,
+            2,
+            6,
+            13
+          ],
+          "mask_sha256": "09b57f9617b00d83f08c70ddfabc80c1b3e2dbb43fbb616911a3b61c3713f3bd",
+          "references": [
+            "traj:A"
+          ]
+        },
+        "curve_b": {
+          "primitive_id": "curve_b",
+          "kind": "data_curve",
+          "n_pixels": 3,
+          "bbox": [
+            6,
+            6,
+            6,
+            8
+          ],
+          "mask_sha256": "21764d7ea85731c7af00462d6f73076066bce83d900b934b455e853c93b30746",
+          "references": [
+            "traj:B"
+          ]
+        }
+      },
+      "state_hash": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6"
+    },
+    "log_path": "decisions.jsonl",
+    "decisions": [
+      {
+        "decision_id": "dec-0ad8d86476d70c42",
+        "case_id": "X-owner-conflict",
+        "operation_id": "x-add-steals-b",
+        "operation_type": "add",
+        "target_object_id": "curve_a",
+        "source_object_id": null,
+        "proposal_source": "residual",
+        "status": "reject",
+        "reason_codes": [
+          "VISIBLE_OWNER_CONFLICT",
+          "STATE_INVALID_AFTER",
+          "COLLATERAL_UNACCEPTABLE",
+          "CONTAMINATION_INCREASED"
+        ],
+        "improvements": [
+          "extent",
+          "topology",
+          "morphology"
+        ],
+        "regressions": [
+          "IDENTITY_CONFLICT"
+        ],
+        "before_state_hash": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6",
+        "after_state_hash": "c8c2c9a5cc683de0fa68016070c3afc5d15152a77bf437bdac98f71606d51b2c",
+        "before_mask_hash": "09b57f9617b00d83f08c70ddfabc80c1b3e2dbb43fbb616911a3b61c3713f3bd",
+        "after_mask_hash": "8983bb85f9a461aff65939ed99555997da28b76f8e389065f6c66c3842f3f2b1",
+        "operation_hash": "abeea27fc7dd7118c3d3b6d6a4b040adbde9b7e37b3239d0f6a90f65cd879375",
+        "config_hash": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb",
+        "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145",
+        "model_response_id": null,
+        "iteration": 0,
+        "selected": false,
+        "vlm_called": false,
+        "alternative_operation_ids": [],
+        "revised_operation": null,
+        "operation": {
+          "operation_id": "x-add-steals-b",
+          "operation_type": "add",
+          "target_object_id": "curve_a",
+          "source_object_id": null,
+          "pixel_indices": [
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "bounding_box": [
+            6,
+            6,
+            6,
+            8
+          ],
+          "granularity": "gap_fragment",
+          "proposal_source": "residual",
+          "proposal_evidence": [],
+          "priority": 0,
+          "revision_of": null
+        },
+        "unresolved_reasons": [],
+        "evidence": {
+          "extent": {
+            "status": "improved",
+            "before": {
+              "n_pixels": 9,
+              "bbox": [
+                6,
+                2,
+                6,
+                13
+              ],
+              "x_range": [
+                2,
+                13
+              ],
+              "y_range": [
+                6,
+                6
+              ],
+              "support_px": 12,
+              "covered_support_px": 9,
+              "coverage_of_support": 0.75,
+              "unexplained_residual_px": 3,
+              "gap_count": 1,
+              "gap_lengths": [
+                3
+              ],
+              "gap_total_length": 3,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "endpoints": 4,
+              "gap_endpoint_count": 4,
+              "unconnected_endpoints": 0,
+              "nearby_endpoint_pairs": 2
+            },
+            "after": {
+              "n_pixels": 12,
+              "bbox": [
+                6,
+                2,
+                6,
+                13
+              ],
+              "x_range": [
+                2,
+                13
+              ],
+              "y_range": [
+                6,
+                6
+              ],
+              "support_px": 12,
+              "covered_support_px": 12,
+              "coverage_of_support": 1.0,
+              "unexplained_residual_px": 0,
+              "gap_count": 0,
+              "gap_lengths": [],
+              "gap_total_length": 0,
+              "gap_source": "support",
+              "residual_component_count": 0,
+              "endpoints": 2,
+              "gap_endpoint_count": 0,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 0
+            },
+            "delta": {
+              "n_pixels": 3,
+              "covered_support_px": 3,
+              "unexplained_residual_px": -3,
+              "coverage_of_support": 0.25,
+              "gap_count": -1,
+              "gap_total_length": -3,
+              "endpoints": -2,
+              "gap_endpoint_count": -4,
+              "unconnected_endpoints": 2
+            },
+            "flags": {
+              "support_available": true,
+              "coverage_improved": true,
+              "coverage_decreased": false,
+              "residual_decreased": true,
+              "residual_increased": false,
+              "gap_count_decreased": true,
+              "gap_count_increased": false,
+              "gap_total_decreased": true,
+              "gap_total_increased": false,
+              "gap_endpoint_count_decreased": true,
+              "gap_endpoint_count_increased": false,
+              "x_range_changed": false,
+              "y_range_changed": false,
+              "extent_range_extended": false,
+              "extent_improved": true,
+              "extent_worsened": false
+            }
+          },
+          "identity": {
+            "status": "conflict",
+            "operation_type": "add",
+            "target_object_id": "curve_a",
+            "source_object_id": null,
+            "before": {
+              "primitive_id": "curve_a",
+              "references": [
+                "traj:A"
+              ],
+              "reference_count": 1,
+              "references_valid": true,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "n_pixels": 9
+            },
+            "after": {
+              "primitive_id": "curve_a",
+              "references": [
+                "traj:A"
+              ],
+              "reference_count": 1,
+              "references_valid": true,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "n_pixels": 12
+            },
+            "candidate": {
+              "foreign_by_class": {},
+              "foreign_px_total": 0,
+              "other_object_overlap_px": 3,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              }
+            },
+            "delta": {
+              "color_mean_distance": null,
+              "reference_count": 0,
+              "n_pixels": 3
+            },
+            "flags": {
+              "identity_foreign_conflict": false,
+              "color_checked": false,
+              "color_mismatch": false,
+              "color_improved": false,
+              "references_preserved": true,
+              "references_broken": false,
+              "references_valid_before": true,
+              "references_valid_after": true,
+              "owner_conflict": true,
+              "candidate_foreign_px": 0,
+              "candidate_other_object_overlap_px": 3,
+              "identity_improved": false,
+              "identity_conflict": true,
+              "primitive_id_before": "curve_a",
+              "primitive_id_after": "curve_a",
+              "reference_count_before": 1,
+              "reference_count_after": 1
+            }
+          },
+          "topology": {
+            "status": "improved",
+            "before": {
+              "components": 2,
+              "endpoints": 4,
+              "gap_endpoint_count": 4,
+              "unconnected_endpoints": 0,
+              "nearby_endpoint_pairs": 2,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "loops": 0,
+              "skeleton_px": 9,
+              "skeleton_components": 2,
+              "isolated_pixels": 0
+            },
+            "after": {
+              "components": 1,
+              "endpoints": 2,
+              "gap_endpoint_count": 0,
+              "unconnected_endpoints": 2,
+              "nearby_endpoint_pairs": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "loops": 0,
+              "skeleton_px": 12,
+              "skeleton_components": 1,
+              "isolated_pixels": 0
+            },
+            "delta": {
+              "components": -1,
+              "endpoints": -2,
+              "junction_count": 0,
+              "crossing_count": 0,
+              "loops": 0,
+              "gap_count": -1,
+              "gap_total_length": -3,
+              "skeleton_px": 3
+            },
+            "declared": {
+              "required_components": 1,
+              "required_closed_loops": null,
+              "required_endpoints": 2,
+              "max_branch_points": null,
+              "min_extent_px": 8
+            },
+            "satisfied_before": {
+              "required_components": {
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq",
+                "satisfied": false
+              },
+              "required_endpoints": {
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq",
+                "satisfied": false
+              }
+            },
+            "satisfied_after": {
+              "required_components": {
+                "expected": 1,
+                "actual": 1,
+                "rule": "eq",
+                "satisfied": true
+              },
+              "required_endpoints": {
+                "expected": 2,
+                "actual": 2,
+                "rule": "eq",
+                "satisfied": true
+              }
+            },
+            "violations_before": [
+              {
+                "constraint": "required_components",
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq"
+              },
+              {
+                "constraint": "required_endpoints",
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq"
+              }
+            ],
+            "violations_after": [],
+            "introduced_violations": [],
+            "fixed_violations": [
+              {
+                "constraint": "required_components",
+                "expected": 1,
+                "actual": 2,
+                "rule": "eq"
+              },
+              {
+                "constraint": "required_endpoints",
+                "expected": 2,
+                "actual": 4,
+                "rule": "eq"
+              }
+            ],
+            "improved_violations": [],
+            "worsened_violations": [],
+            "flags": {
+              "declared_any": true,
+              "necessary_topology_broken": false,
+              "topology_improved": true,
+              "topology_worsened": false,
+              "visible_ink_conserved": null,
+              "owner_unique_after": false,
+              "introduced_violation_count": 0,
+              "fixed_violation_count": 2,
+              "improved_violation_count": 0,
+              "worsened_violation_count": 0
+            }
+          },
+          "morphology": {
+            "status": "improved",
+            "before": {
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": 2,
+              "skeleton_px": 9
+            },
+            "after": {
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": 1,
+              "skeleton_px": 12
+            },
+            "delta": {
+              "width_mean_px": 0.0,
+              "width_p90_px": 0.0,
+              "turn_abs_mean_deg": 0.0,
+              "bend_count": 0,
+              "isolated_pixels": 0,
+              "skeleton_components": -1
+            },
+            "candidate": {
+              "n_pixels": 3,
+              "attachment_ratio": 0.666667,
+              "attached_px": 2,
+              "observed_ink_fraction": 1.0
+            },
+            "width_range": {
+              "min_line_width_px": null,
+              "max_line_width_px": null,
+              "within_before": null,
+              "within_after": null
+            },
+            "flags": {
+              "width_range_declared": false,
+              "width_within_range_before": null,
+              "width_within_range_after": null,
+              "width_range_fixed": false,
+              "width_range_broken": false,
+              "isolated_pixels_increased": false,
+              "isolated_pixels_decreased": false,
+              "candidate_observed_ink_supported": true,
+              "candidate_attachment_supported": true,
+              "candidate_supported": true,
+              "morphology_improved": true,
+              "morphology_worsened": false
+            }
+          },
+          "contamination": {
+            "status": "increased",
+            "before": {
+              "by_class": {
+                "other_object": 0
+              },
+              "total_px": 0,
+              "ratio": 0.0
+            },
+            "after": {
+              "by_class": {
+                "other_object": 3
+              },
+              "total_px": 3,
+              "ratio": 0.25
+            },
+            "delta": {
+              "total_px": 3,
+              "ratio": 0.25,
+              "by_class": {
+                "other_object": 3
+              }
+            },
+            "candidate": {
+              "foreign_by_class": {},
+              "foreign_px_total": 0
+            },
+            "forbidden_foreign_classes": [
+              "legend",
+              "text",
+              "axis",
+              "marker",
+              "other_object"
+            ],
+            "max_contamination_px": 0,
+            "flags": {
+              "increased": true,
+              "decreased": false,
+              "not_increased": false,
+              "within_declared_max_after": false,
+              "candidate_foreign_px": 0
+            }
+          },
+          "collateral": {
+            "status": "unacceptable",
+            "applicable": true,
+            "other_objects": {
+              "curve_b": {
+                "object_id": "curve_b",
+                "role": "overlapping_other",
+                "extent_loss_px": 3,
+                "extent_loss_ratio": 1.0,
+                "coverage_before": 1.0,
+                "coverage_after": 0.0,
+                "coverage_delta": -1.0,
+                "residual_delta": 3,
+                "gap_count_delta": 1,
+                "gap_total_length_delta": 3,
+                "components_delta": -1,
+                "endpoints_delta": -2,
+                "loops_delta": 0,
+                "junction_count_delta": 0,
+                "violations_before": [],
+                "violations_after": [
+                  {
+                    "constraint": "required_components",
+                    "expected": 1,
+                    "actual": 0,
+                    "rule": "eq"
+                  },
+                  {
+                    "constraint": "required_endpoints",
+                    "expected": 2,
+                    "actual": 0,
+                    "rule": "eq"
+                  }
+                ],
+                "introduced_violations": [
+                  {
+                    "constraint": "required_components",
+                    "expected": 1,
+                    "actual": 0,
+                    "rule": "eq"
+                  },
+                  {
+                    "constraint": "required_endpoints",
+                    "expected": 2,
+                    "actual": 0,
+                    "rule": "eq"
+                  }
+                ],
+                "fixed_violations": [],
+                "n_pixels_after": 0,
+                "min_extent_px": 2,
+                "below_min_extent": true,
+                "protected_pixels_removed": 0,
+                "references_after": [
+                  "traj:B"
+                ],
+                "references_preserved": false,
+                "topology_broken": true,
+                "acceptable": false,
+                "reasons": [
+                  "REQUIRED_TOPOLOGY_BROKEN",
+                  "EXTENT_BELOW_MINIMUM",
+                  "SUPPORT_COVERAGE_DECREASED",
+                  "RESIDUAL_INCREASED",
+                  "GAP_INTRODUCED",
+                  "REFERENCES_ORPHANED"
+                ],
+                "owner_conflict_px": 3
+              }
+            },
+            "total_extent_loss_px": 3,
+            "reasons": [
+              "curve_b:REQUIRED_TOPOLOGY_BROKEN",
+              "curve_b:EXTENT_BELOW_MINIMUM",
+              "curve_b:SUPPORT_COVERAGE_DECREASED",
+              "curve_b:RESIDUAL_INCREASED",
+              "curve_b:GAP_INTRODUCED",
+              "curve_b:REFERENCES_ORPHANED"
+            ],
+            "flags": {
+              "any_other_object_affected": true,
+              "any_unacceptable": true
+            }
+          },
+          "cv_measurements": {
+            "target_before": {
+              "object_id": "curve_a",
+              "mask_sha256": "09b57f9617b00d83f08c70ddfabc80c1b3e2dbb43fbb616911a3b61c3713f3bd",
+              "n_pixels": 9,
+              "bbox": [
+                6,
+                2,
+                6,
+                13
+              ],
+              "x_range": [
+                2,
+                13
+              ],
+              "y_range": [
+                6,
+                6
+              ],
+              "components": 2,
+              "loops": 0,
+              "skeleton_px": 9,
+              "skeleton_components": 2,
+              "endpoints": 4,
+              "endpoint_points": [
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  9
+                ],
+                [
+                  6,
+                  13
+                ]
+              ],
+              "isolated_pixels": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "support_px": 12,
+              "covered_support_px": 9,
+              "coverage_of_support": 0.75,
+              "unexplained_residual_px": 3,
+              "gap_count": 1,
+              "gap_lengths": [
+                3
+              ],
+              "gap_total_length": 3,
+              "gap_source": "support",
+              "residual_component_count": 1,
+              "nearby_endpoint_pairs": 2,
+              "gap_endpoint_count": 4,
+              "unconnected_endpoints": 0,
+              "endpoint_pairs": [
+                {
+                  "endpoint_a": [
+                    6,
+                    2
+                  ],
+                  "endpoint_b": [
+                    6,
+                    5
+                  ],
+                  "length_px": 3.0
+                },
+                {
+                  "endpoint_a": [
+                    6,
+                    9
+                  ],
+                  "endpoint_b": [
+                    6,
+                    13
+                  ],
+                  "length_px": 4.0
+                }
+              ],
+              "contamination_by_class": {
+                "other_object": 0
+              },
+              "contamination_px": 0,
+              "contamination_ratio": 0.0,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "references": [
+                "traj:A"
+              ],
+              "reference_count": 1,
+              "primitive_id": "curve_a",
+              "references_valid": true
+            },
+            "target_after": {
+              "object_id": "curve_a",
+              "mask_sha256": "8983bb85f9a461aff65939ed99555997da28b76f8e389065f6c66c3842f3f2b1",
+              "n_pixels": 12,
+              "bbox": [
+                6,
+                2,
+                6,
+                13
+              ],
+              "x_range": [
+                2,
+                13
+              ],
+              "y_range": [
+                6,
+                6
+              ],
+              "components": 1,
+              "loops": 0,
+              "skeleton_px": 12,
+              "skeleton_components": 1,
+              "endpoints": 2,
+              "endpoint_points": [
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  13
+                ]
+              ],
+              "isolated_pixels": 0,
+              "junction_count": 0,
+              "branch_point_count": 0,
+              "branch_pixel_count": 0,
+              "crossing_count": 0,
+              "incident_branch_counts": [],
+              "turn_abs_mean_deg": 0.0,
+              "turn_abs_p90_deg": 0.0,
+              "turn_abs_max_deg": 0.0,
+              "bend_count": 0,
+              "sharp_turn_count": 0,
+              "width_mean_px": 1.0,
+              "width_median_px": 1.0,
+              "width_p90_px": 1.0,
+              "width_min_px": 1.0,
+              "width_max_px": 1.0,
+              "support_px": 12,
+              "covered_support_px": 12,
+              "coverage_of_support": 1.0,
+              "unexplained_residual_px": 0,
+              "gap_count": 0,
+              "gap_lengths": [],
+              "gap_total_length": 0,
+              "gap_source": "support",
+              "residual_component_count": 0,
+              "nearby_endpoint_pairs": 0,
+              "gap_endpoint_count": 0,
+              "unconnected_endpoints": 2,
+              "endpoint_pairs": [],
+              "contamination_by_class": {
+                "other_object": 3
+              },
+              "contamination_px": 3,
+              "contamination_ratio": 0.25,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              },
+              "references": [
+                "traj:A"
+              ],
+              "reference_count": 1,
+              "primitive_id": "curve_a",
+              "references_valid": true
+            },
+            "candidate": {
+              "n_pixels": 3,
+              "bbox": [
+                6,
+                6,
+                6,
+                8
+              ],
+              "attached_px": 2,
+              "attachment_ratio": 0.666667,
+              "observed_ink_px": 3,
+              "observed_ink_fraction": 1.0,
+              "foreign_by_class": {},
+              "foreign_px_total": 0,
+              "other_object_overlap_px": 3,
+              "color": {
+                "status": "not_evaluated",
+                "reason": "color_semantics=ignore"
+              }
+            },
+            "source_before": null,
+            "source_after": null,
+            "anchors": {
+              "support_mask": true,
+              "observed_ink": true,
+              "topology_constraints": true,
+              "foreign_masks": false,
+              "color_semantics": false
+            },
+            "owner_conflict_px": 3,
+            "after_state_violations": [
+              {
+                "code": "VISIBLE_OWNER_DUPLICATE",
+                "n_pixels": 3,
+                "pixels": [
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    6,
+                    8
+                  ]
+                ]
+              }
+            ],
+            "hashes": {
+              "before_state": "4bc5cb3d6719bcd03e946a0302ec7a02b2a8ff6d31b525e0698838b4839616f6",
+              "after_state": "c8c2c9a5cc683de0fa68016070c3afc5d15152a77bf437bdac98f71606d51b2c",
+              "target_mask_before": "09b57f9617b00d83f08c70ddfabc80c1b3e2dbb43fbb616911a3b61c3713f3bd",
+              "target_mask_after": "8983bb85f9a461aff65939ed99555997da28b76f8e389065f6c66c3842f3f2b1",
+              "operation": "abeea27fc7dd7118c3d3b6d6a4b040adbde9b7e37b3239d0f6a90f65cd879375",
+              "config": "7d014d1a20d1a70079d79d229be8a9f1da40fd6521688f123583ece174a906eb"
+            },
+            "config_view": {
+              "channel_order": "rgb",
+              "color_semantics": "ignore",
+              "color_tolerance": 40.0,
+              "gap_max_px": 6.0,
+              "min_gap_px": 1,
+              "min_candidate_attachment_ratio": 0.5,
+              "min_observed_ink_fraction": 0.5
+            }
+          },
+          "vlm_judgment": {
+            "status": "not_called",
+            "judgment": null,
+            "raw_text": null,
+            "parse_error": null,
+            "errors": [],
+            "response_id": null,
+            "prompt_hash": "7f2dface868e0240287afac546a22e78dbf27218fb6953590f02a83235dba145",
+            "model": null,
+            "request_id": null,
+            "attempts": 0
+          },
+          "unresolved_reasons": [],
+          "tie_signature": "c1ea3ec2e3d053f9d6a4eecfcddc7a0268416e5fa4410e1b11e2d7590ffdd297",
+          "geometry_sha256": "592f7b8b56d7cfd308a452f3ad5a9803856429de01faec5a4b39bae932236bb2"
+        },
+        "decision_hash": "2bb1fb31b89b6b856d1fa21b4200a55111285e90e71c6c16c5d25ad68ed6443e"
+      }
+    ]
+  },
+  "decision_log": "decisions.jsonl",
+  "mask_artifacts": [
+    "X-owner-conflict__dec-0ad8d86476d70c42.npz"
+  ]
+}

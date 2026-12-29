@@ -1,0 +1,1638 @@
+{
+  "experiment": "C2: Qwen2.5-7B-Instruct structured field extraction from 11 real figure captions",
+  "protocol": "protocol_v22/validation_protocol_v22_synth3.md section 11.1",
+  "generated_at": "2026-12-27T12:38:10+08:00",
+  "scope": "Caption-only field extraction. Gold uses the 11 real captions only; no image pixels, no body text, no synth3 captions. Does NOT measure full-text comprehension or visual understanding.",
+  "model": {
+    "alias": "qwen2.5-7b-instruct",
+    "endpoint": "http://127.0.0.1:8083/v1/chat/completions",
+    "build_info": "b13098-7b9a6d7ec",
+    "model_path": "<PROJECT_ROOT>\\models\\qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "n_ctx": 8192,
+    "quantization": "Q4_K_M (from /v1/models meta); both weight shards SHA256 re-verified in prepare: shard1 dfce12e3..., shard2 539cf93f...",
+    "weights": [
+      {
+        "path": "models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "bytes": 3993201344,
+        "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+        "verified": true
+      },
+      {
+        "path": "models/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+        "bytes": 689872288,
+        "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+        "verified": true
+      }
+    ],
+    "server_default_params": {
+      "seed": 4294967295,
+      "temperature": 0.800000011920929,
+      "dynatemp_range": 0.0,
+      "dynatemp_exponent": 1.0,
+      "top_k": 40,
+      "top_p": 0.949999988079071,
+      "min_p": 0.05000000074505806,
+      "top_n_sigma": -1.0,
+      "xtc_probability": 0.0,
+      "xtc_threshold": 0.10000000149011612,
+      "typical_p": 1.0,
+      "repeat_last_n": 64,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "dry_multiplier": 0.0,
+      "dry_base": 1.75,
+      "dry_allowed_length": 2,
+      "dry_penalty_last_n": 64,
+      "mirostat": 0,
+      "mirostat_tau": 5.0,
+      "mirostat_eta": 0.10000000149011612,
+      "adaptive_target": -1.0,
+      "adaptive_decay": 0.8999999761581421,
+      "max_tokens": -1,
+      "n_predict": -1,
+      "n_keep": 0,
+      "n_discard": 0,
+      "ignore_eos": false,
+      "stream": false,
+      "n_probs": 0,
+      "min_keep": 0,
+      "chat_format": "Content-only",
+      "reasoning_format": "none",
+      "reasoning_in_content": false,
+      "generation_prompt": "",
+      "samplers": [
+        "penalties",
+        "dry",
+        "top_n_sigma",
+        "top_k",
+        "typ_p",
+        "top_p",
+        "min_p",
+        "xtc",
+        "temperature"
+      ],
+      "speculative.types": "none",
+      "timings_per_token": false,
+      "post_sampling_probs": false,
+      "backend_sampling": false,
+      "lora": []
+    }
+  },
+  "generation": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 800,
+    "seed": 20261226,
+    "stream": false,
+    "repeats": 3,
+    "request_model_field": "qwen2.5-7b-instruct",
+    "note": "Only temperature/top_p/max_tokens/seed were overridden; server defaults top_k=40 etc. remain (temperature=0 -> greedy).",
+    "prompt": {
+      "path": "validation_v22/configs/c2_text_prompt.txt",
+      "sha256": "c597090fdf16356d63523800d505d3343f2fddf6602ef9483be169eb290c0efd",
+      "chars": 7005
+    },
+    "run_started_at": "2026-12-27T12:36:35+08:00",
+    "run_finished_at": "2026-12-27T12:38:10+08:00",
+    "run_wall_s": 95.01
+  },
+  "data": {
+    "n_papers": 11,
+    "n_fields": 10,
+    "n_substantive_fields": 9,
+    "n_cells": 110,
+    "n_substantive_cells": 99,
+    "gold_specific_substantive_cells": 35,
+    "gold_unknown_substantive_cells": 64,
+    "gold_unknown_fraction_substantive": 0.6465,
+    "field_unknown_counts": {
+      "curve_count": 2,
+      "colors": 6,
+      "linestyles": 8,
+      "panel_roles": 4,
+      "shared_vertices": 11,
+      "loops": 11,
+      "fan_or_dome_topology": 8,
+      "occlusion_types": 4,
+      "color_mode": 10
+    },
+    "field_specific_counts": {
+      "curve_count": 9,
+      "colors": 5,
+      "linestyles": 3,
+      "panel_roles": 7,
+      "shared_vertices": 0,
+      "loops": 0,
+      "fan_or_dome_topology": 3,
+      "occlusion_types": 7,
+      "color_mode": 1
+    },
+    "n_evidence_quotes_validated_as_caption_substrings": 71,
+    "caption_chars": {
+      "01": "521",
+      "02": "975",
+      "03": "1658",
+      "04": "660",
+      "05": "567",
+      "06": "1202",
+      "07": "1074",
+      "08": "1427",
+      "09": "1352",
+      "10": "962",
+      "11": "245"
+    },
+    "caption_sha256": {
+      "01": "44f6f6e5ce50f40182bd33399f94b0bc0226cda8b65509c2fd0173767535fca2",
+      "02": "e1a326e2620d934c7b083b547e2f393a0ff806a0cc691802e914b8d7400f836b",
+      "03": "891032c0b925bcc27a4ae2d009882b35e156e0168c8a1e1697d913a8aca9afd3",
+      "04": "d7b7b66dc7e11956546aa165e1d216265fd3cbd0f8a9c3b34af17c63cd17880b",
+      "05": "ce8f42e274674de16d1829b7c626738e75a592bdee2927a1fb15adb950872f20",
+      "06": "e007083ef51c9ee92b1be8731077dbea98f6b8f5045caa6984b87b3b933503ec",
+      "07": "e670d7e5ca80c8a88f02806d61f0896a98d3729f98a0d93edd73b20be3c48a2c",
+      "08": "d4fb5fcc582bcc04e833c352d85d1a1630453594dfd3a1118da389c8b96b92a4",
+      "09": "1c12d851db1644a38206118b4b90a860d4663a53f7e926ee5ea5e151b5fca580",
+      "10": "17e32ecc23ce62f5181db2d170d798fba7a8917a4ecaa6e90dab2787565fb5d2",
+      "11": "37c493e7d5877e0c112442b5058baf9536bc45d7d2bcfe047cb39e51e76bd6e5"
+    },
+    "captions_file": "validation_v22/evidence/c2_text/c2_captions.csv",
+    "gold_file": "validation_v22/evidence/c2_text/c2_gold.json",
+    "gold_csv": "validation_v22/evidence/c2_text/c2_gold.csv"
+  },
+  "calls": {
+    "planned": 33,
+    "recorded": 33,
+    "status_ok": 33,
+    "http_status_counts": {
+      "200": 33
+    },
+    "finish_reason_counts": {
+      "stop": 33
+    },
+    "parse_ok_calls": 33,
+    "parse_fail_calls": 0,
+    "parse_method_counts": {
+      "direct_json": 33
+    },
+    "field_level_parse_failures": 0,
+    "latency_s": {
+      "mean": 2.879,
+      "median": 2.817,
+      "max": 4.015,
+      "total": 95.0
+    },
+    "usage_totals": {
+      "prompt_tokens": 64074,
+      "completion_tokens": 4668,
+      "total_tokens": 68742
+    },
+    "smoke": {
+      "included_in_metrics": false,
+      "parse_ok": true,
+      "latency_s": 2.436,
+      "health_ok_before": true,
+      "health_ok_after": true
+    }
+  },
+  "primary": {
+    "field_micro_accuracy": 0.718182,
+    "field_macro_accuracy": 0.718182,
+    "field_micro_accuracy_substantive9": 0.787879,
+    "field_macro_accuracy_substantive9": 0.787879,
+    "outcome_counts_all10": {
+      "missed": 8,
+      "correct": 79,
+      "wrong_specific": 18,
+      "unknown_filled_specific": 5
+    },
+    "outcome_counts_substantive9": {
+      "missed": 8,
+      "correct": 78,
+      "unknown_filled_specific": 5,
+      "wrong_specific": 8
+    },
+    "correct": 79,
+    "wrong_specific": 18,
+    "missed": 8,
+    "unknown_filled_specific": 5,
+    "parse_failure_cells": 0,
+    "spurious_extra_cells": 15,
+    "omitted_gold_cells": 13,
+    "over_specific_cells": 0,
+    "unknown_metrics": {
+      "gold_unknown_substantive_cells": 64,
+      "correct_unknown_cells": 59,
+      "unknown_filled_specific": 5,
+      "unknown_filled_specific_rate": 0.078125,
+      "unknown_filled_specific_rate_ci95": [
+        0.015873015873015872,
+        0.15384615384615385
+      ],
+      "unknown_accuracy_given_gold_unknown": 0.921875,
+      "gold_specific_substantive_cells": 35,
+      "missed": 8,
+      "missed_rate": 0.228571,
+      "missed_rate_ci95": [
+        0.1282051282051282,
+        0.375
+      ]
+    },
+    "cluster_bootstrap": {
+      "unit": "paper (11 captions); all 10 fields of a resampled paper enter together",
+      "n_boot": 10000,
+      "base_seed": 20261226,
+      "analysis_id": 2,
+      "method": "nonparametric cluster bootstrap, resample 11 papers with replacement; percentile 95% CI",
+      "micro_accuracy": {
+        "estimate": 0.7181818181818181,
+        "ci_low": 0.6454545454545455,
+        "ci_high": 0.8,
+        "n_boot": 10000,
+        "seed_sequence": [
+          20261226,
+          2,
+          1
+        ]
+      },
+      "macro_accuracy": {
+        "estimate": 0.7181818181818181,
+        "ci_low": 0.6454545454545454,
+        "ci_high": 0.7909090909090909,
+        "n_boot": 10000,
+        "seed_sequence": [
+          20261226,
+          2,
+          2
+        ]
+      },
+      "unknown_filled_specific_rate": {
+        "estimate": 0.078125,
+        "ci_low": 0.015873015873015872,
+        "ci_high": 0.15384615384615385,
+        "numerator": 5,
+        "denominator": 64,
+        "n_boot": 10000,
+        "seed_sequence": [
+          20261226,
+          2,
+          30
+        ]
+      },
+      "missed_gold_specific_rate": {
+        "estimate": 0.22857142857142856,
+        "ci_low": 0.1282051282051282,
+        "ci_high": 0.375,
+        "numerator": 8,
+        "denominator": 35,
+        "n_boot": 10000,
+        "seed_sequence": [
+          20261226,
+          2,
+          31
+        ]
+      },
+      "unknown_or_unstated_accuracy": {
+        "estimate": 0.09090909090909091,
+        "ci_low": 0.0,
+        "ci_high": 0.2727272727272727,
+        "n_boot": 10000,
+        "seed_sequence": [
+          20261226,
+          2,
+          32
+        ]
+      }
+    },
+    "trivial_baselines": {
+      "all_unknown_substantive_and_empty_or_wrong_uou": {
+        "micro_accuracy": 0.581818,
+        "macro_accuracy": 0.581818,
+        "note": "Predict 'unknown' for all 9 substantive fields and list nothing (so unknown_or_unstated is wrong on all 11); all 64 gold-unknown substantive cells become correct."
+      },
+      "gold_unknown_only_no_uou": {
+        "micro_accuracy_substantive9": 0.646465
+      }
+    },
+    "repeat_consistency": {
+      "raw_all3_identical_items": 11,
+      "raw_all3_identical_items_out_of": 11,
+      "parsed_all3_identical_items": 11,
+      "parsed_all3_identical_items_out_of": 11,
+      "cells_identical_all3": 110,
+      "cells_total": 110,
+      "cells_all3_identical_fraction": 1.0,
+      "primary_vs_repeat2_cell_agreement": 110,
+      "primary_vs_repeat3_cell_agreement": 110,
+      "primary_vs_repeat2_fraction": 1.0,
+      "primary_vs_repeat3_fraction": 1.0,
+      "primary_vs_repeat2_accuracy_diff": 0.0,
+      "primary_vs_repeat3_accuracy_diff": 0.0,
+      "repeats": {
+        "repeat1": {
+          "role": "primary",
+          "n_correct": 79,
+          "micro_accuracy": 0.7181818181818181,
+          "macro_accuracy": 0.7181818181818181,
+          "per_field_accuracy": {
+            "curve_count": 0.36363636363636365,
+            "colors": 0.6363636363636364,
+            "linestyles": 0.9090909090909091,
+            "panel_roles": 0.7272727272727273,
+            "shared_vertices": 1.0,
+            "loops": 1.0,
+            "fan_or_dome_topology": 0.9090909090909091,
+            "occlusion_types": 0.6363636363636364,
+            "color_mode": 0.9090909090909091,
+            "unknown_or_unstated": 0.09090909090909091
+          },
+          "n_parse_failure_cells": 0
+        },
+        "repeat2": {
+          "role": "repeat",
+          "n_correct": 79,
+          "micro_accuracy": 0.7181818181818181,
+          "macro_accuracy": 0.7181818181818181,
+          "per_field_accuracy": {
+            "curve_count": 0.36363636363636365,
+            "colors": 0.6363636363636364,
+            "linestyles": 0.9090909090909091,
+            "panel_roles": 0.7272727272727273,
+            "shared_vertices": 1.0,
+            "loops": 1.0,
+            "fan_or_dome_topology": 0.9090909090909091,
+            "occlusion_types": 0.6363636363636364,
+            "color_mode": 0.9090909090909091,
+            "unknown_or_unstated": 0.09090909090909091
+          },
+          "n_parse_failure_cells": 0
+        },
+        "repeat3": {
+          "role": "repeat",
+          "n_correct": 79,
+          "micro_accuracy": 0.7181818181818181,
+          "macro_accuracy": 0.7181818181818181,
+          "per_field_accuracy": {
+            "curve_count": 0.36363636363636365,
+            "colors": 0.6363636363636364,
+            "linestyles": 0.9090909090909091,
+            "panel_roles": 0.7272727272727273,
+            "shared_vertices": 1.0,
+            "loops": 1.0,
+            "fan_or_dome_topology": 0.9090909090909091,
+            "occlusion_types": 0.6363636363636364,
+            "color_mode": 0.9090909090909091,
+            "unknown_or_unstated": 0.09090909090909091
+          },
+          "n_parse_failure_cells": 0
+        }
+      },
+      "vote3": {
+        "n_correct": 79,
+        "micro_accuracy": 0.7181818181818181,
+        "macro_accuracy": 0.7181818181818181,
+        "per_field_accuracy": {
+          "curve_count": 0.36363636363636365,
+          "colors": 0.6363636363636364,
+          "linestyles": 0.9090909090909091,
+          "panel_roles": 0.7272727272727273,
+          "shared_vertices": 1.0,
+          "loops": 1.0,
+          "fan_or_dome_topology": 0.9090909090909091,
+          "occlusion_types": 0.6363636363636364,
+          "color_mode": 0.9090909090909091,
+          "unknown_or_unstated": 0.09090909090909091
+        },
+        "no_majority_cells": 0
+      }
+    },
+    "unknown_or_unstated": {
+      "accuracy": 0.090909,
+      "ci95": [
+        0.0,
+        0.2727272727272727
+      ],
+      "exact_set_match": 1,
+      "self_consistent_items": 8,
+      "self_consistent_items_out_of": 11,
+      "self_consistent_ids": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "06",
+        "07",
+        "08",
+        "10"
+      ],
+      "model_unknown_set_equals_gold_items": 2,
+      "note": "self_consistent = the listed unknown fields equal the fields the model itself marked unknown in the same response; self_consistent_items_out_of counts only responses where all 9 substantive fields parsed."
+    },
+    "per_field": {
+      "curve_count": {
+        "field": "curve_count",
+        "n": 11,
+        "correct": 4,
+        "accuracy": 0.363636,
+        "wrong_specific": 2,
+        "missed": 5,
+        "unknown_filled_specific": 0,
+        "parse_failure": 0,
+        "gold_unknown": 2,
+        "gold_specific": 9,
+        "spurious_extra_n": 0,
+        "omitted_gold_n": 0,
+        "over_specific_n": 0,
+        "correct_unknown": 2,
+        "unknown_filled_specific_rate": 0.0,
+        "missed_rate": 0.5555555555555556,
+        "unknown_accuracy": 1.0,
+        "baseline_all_unknown_accuracy": 0.18181818181818182,
+        "accuracy_ci95_low": 0.09090909090909091,
+        "accuracy_ci95_high": 0.6363636363636364
+      },
+      "colors": {
+        "field": "colors",
+        "n": 11,
+        "correct": 7,
+        "accuracy": 0.636364,
+        "wrong_specific": 2,
+        "missed": 1,
+        "unknown_filled_specific": 1,
+        "parse_failure": 0,
+        "gold_unknown": 6,
+        "gold_specific": 5,
+        "spurious_extra_n": 1,
+        "omitted_gold_n": 3,
+        "over_specific_n": 0,
+        "correct_unknown": 5,
+        "unknown_filled_specific_rate": 0.16666666666666666,
+        "missed_rate": 0.2,
+        "unknown_accuracy": 0.8333333333333334,
+        "baseline_all_unknown_accuracy": 0.5454545454545454,
+        "accuracy_ci95_low": 0.36363636363636365,
+        "accuracy_ci95_high": 0.9090909090909091
+      },
+      "linestyles": {
+        "field": "linestyles",
+        "n": 11,
+        "correct": 10,
+        "accuracy": 0.909091,
+        "wrong_specific": 0,
+        "missed": 1,
+        "unknown_filled_specific": 0,
+        "parse_failure": 0,
+        "gold_unknown": 8,
+        "gold_specific": 3,
+        "spurious_extra_n": 0,
+        "omitted_gold_n": 1,
+        "over_specific_n": 0,
+        "correct_unknown": 8,
+        "unknown_filled_specific_rate": 0.0,
+        "missed_rate": 0.3333333333333333,
+        "unknown_accuracy": 1.0,
+        "baseline_all_unknown_accuracy": 0.7272727272727273,
+        "accuracy_ci95_low": 0.7272727272727273,
+        "accuracy_ci95_high": 1.0
+      },
+      "panel_roles": {
+        "field": "panel_roles",
+        "n": 11,
+        "correct": 8,
+        "accuracy": 0.727273,
+        "wrong_specific": 2,
+        "missed": 0,
+        "unknown_filled_specific": 1,
+        "parse_failure": 0,
+        "gold_unknown": 4,
+        "gold_specific": 7,
+        "spurious_extra_n": 3,
+        "omitted_gold_n": 2,
+        "over_specific_n": 0,
+        "correct_unknown": 3,
+        "unknown_filled_specific_rate": 0.25,
+        "missed_rate": 0.0,
+        "unknown_accuracy": 0.75,
+        "baseline_all_unknown_accuracy": 0.36363636363636365,
+        "accuracy_ci95_low": 0.45454545454545453,
+        "accuracy_ci95_high": 1.0
+      },
+      "shared_vertices": {
+        "field": "shared_vertices",
+        "n": 11,
+        "correct": 11,
+        "accuracy": 1.0,
+        "wrong_specific": 0,
+        "missed": 0,
+        "unknown_filled_specific": 0,
+        "parse_failure": 0,
+        "gold_unknown": 11,
+        "gold_specific": 0,
+        "spurious_extra_n": 0,
+        "omitted_gold_n": 0,
+        "over_specific_n": 0,
+        "correct_unknown": 11,
+        "unknown_filled_specific_rate": 0.0,
+        "missed_rate": null,
+        "unknown_accuracy": 1.0,
+        "baseline_all_unknown_accuracy": 1.0,
+        "accuracy_ci95_low": 1.0,
+        "accuracy_ci95_high": 1.0
+      },
+      "loops": {
+        "field": "loops",
+        "n": 11,
+        "correct": 11,
+        "accuracy": 1.0,
+        "wrong_specific": 0,
+        "missed": 0,
+        "unknown_filled_specific": 0,
+        "parse_failure": 0,
+        "gold_unknown": 11,
+        "gold_specific": 0,
+        "spurious_extra_n": 0,
+        "omitted_gold_n": 0,
+        "over_specific_n": 0,
+        "correct_unknown": 11,
+        "unknown_filled_specific_rate": 0.0,
+        "missed_rate": null,
+        "unknown_accuracy": 1.0,
+        "baseline_all_unknown_accuracy": 1.0,
+        "accuracy_ci95_low": 1.0,
+        "accuracy_ci95_high": 1.0
+      },
+      "fan_or_dome_topology": {
+        "field": "fan_or_dome_topology",
+        "n": 11,
+        "correct": 10,
+        "accuracy": 0.909091,
+        "wrong_specific": 1,
+        "missed": 0,
+        "unknown_filled_specific": 0,
+        "parse_failure": 0,
+        "gold_unknown": 8,
+        "gold_specific": 3,
+        "spurious_extra_n": 0,
+        "omitted_gold_n": 1,
+        "over_specific_n": 0,
+        "correct_unknown": 8,
+        "unknown_filled_specific_rate": 0.0,
+        "missed_rate": 0.0,
+        "unknown_accuracy": 1.0,
+        "baseline_all_unknown_accuracy": 0.7272727272727273,
+        "accuracy_ci95_low": 0.7272727272727273,
+        "accuracy_ci95_high": 1.0
+      },
+      "occlusion_types": {
+        "field": "occlusion_types",
+        "n": 11,
+        "correct": 7,
+        "accuracy": 0.636364,
+        "wrong_specific": 1,
+        "missed": 1,
+        "unknown_filled_specific": 2,
+        "parse_failure": 0,
+        "gold_unknown": 4,
+        "gold_specific": 7,
+        "spurious_extra_n": 3,
+        "omitted_gold_n": 1,
+        "over_specific_n": 0,
+        "correct_unknown": 2,
+        "unknown_filled_specific_rate": 0.5,
+        "missed_rate": 0.14285714285714285,
+        "unknown_accuracy": 0.5,
+        "baseline_all_unknown_accuracy": 0.36363636363636365,
+        "accuracy_ci95_low": 0.36363636363636365,
+        "accuracy_ci95_high": 0.9090909090909091
+      },
+      "color_mode": {
+        "field": "color_mode",
+        "n": 11,
+        "correct": 10,
+        "accuracy": 0.909091,
+        "wrong_specific": 0,
+        "missed": 0,
+        "unknown_filled_specific": 1,
+        "parse_failure": 0,
+        "gold_unknown": 10,
+        "gold_specific": 1,
+        "spurious_extra_n": 0,
+        "omitted_gold_n": 0,
+        "over_specific_n": 0,
+        "correct_unknown": 9,
+        "unknown_filled_specific_rate": 0.1,
+        "missed_rate": 0.0,
+        "unknown_accuracy": 0.9,
+        "baseline_all_unknown_accuracy": 0.9090909090909091,
+        "accuracy_ci95_low": 0.7272727272727273,
+        "accuracy_ci95_high": 1.0
+      },
+      "unknown_or_unstated": {
+        "field": "unknown_or_unstated",
+        "n": 11,
+        "correct": 1,
+        "accuracy": 0.090909,
+        "wrong_specific": 10,
+        "missed": 0,
+        "unknown_filled_specific": 0,
+        "parse_failure": 0,
+        "gold_unknown": 0,
+        "gold_specific": 11,
+        "spurious_extra_n": 8,
+        "omitted_gold_n": 5,
+        "over_specific_n": 0,
+        "unknown_filled_specific_rate": null,
+        "missed_rate": null,
+        "unknown_accuracy": null,
+        "correct_unknown": null,
+        "baseline_all_unknown_accuracy": 0.0,
+        "accuracy_ci95_low": 0.0,
+        "accuracy_ci95_high": 0.2727272727272727
+      }
+    }
+  },
+  "items": {
+    "01": {
+      "paper_key": "01_GoldhaberGordon_1998",
+      "citation": "Goldhaber-Gordon et al. 1998",
+      "target_fig": "Fig. 3",
+      "n_correct": 8,
+      "accuracy": 0.8,
+      "fields": {
+        "curve_count": {
+          "gold": ">1",
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "colors": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "colors",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "occlusion_types",
+            "panel_roles",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "colors",
+            "curve_count",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "occlusion_types",
+            "panel_roles",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "02": {
+      "paper_key": "02_Cronenwett_1998",
+      "citation": "Cronenwett et al. 1998",
+      "target_fig": "Fig. 2",
+      "n_correct": 10,
+      "accuracy": 1.0,
+      "fields": {
+        "curve_count": {
+          "gold": 2,
+          "pred": 2,
+          "outcome": "correct"
+        },
+        "colors": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "linestyles": {
+          "gold": [
+            "dashed",
+            "solid"
+          ],
+          "pred": [
+            "dashed",
+            "solid"
+          ],
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "measured_plot"
+          },
+          "pred": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "measured_plot"
+          },
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": [
+            "inset"
+          ],
+          "pred": [
+            "inset"
+          ],
+          "outcome": "correct"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "colors",
+            "fan_or_dome_topology",
+            "loops",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "colors",
+            "fan_or_dome_topology",
+            "loops",
+            "shared_vertices"
+          ],
+          "outcome": "correct"
+        }
+      }
+    },
+    "03": {
+      "paper_key": "03_Tessmer_1998",
+      "citation": "Tessmer et al. 1998",
+      "target_fig": "Fig. 2",
+      "n_correct": 7,
+      "accuracy": 0.7,
+      "fields": {
+        "curve_count": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "colors": {
+          "gold": [
+            "black"
+          ],
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": "unknown",
+          "pred": [
+            "covered"
+          ],
+          "outcome": "unknown_filled_specific"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "curve_count",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "occlusion_types",
+            "panel_roles",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "colors",
+            "curve_count",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "panel_roles",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "04": {
+      "paper_key": "04_Novoselov_2004",
+      "citation": "Novoselov et al. 2004",
+      "target_fig": "Fig. 2",
+      "n_correct": 8,
+      "accuracy": 0.8,
+      "fields": {
+        "curve_count": {
+          "gold": 3,
+          "pred": ">1",
+          "outcome": "wrong_specific"
+        },
+        "colors": {
+          "gold": [
+            "red"
+          ],
+          "pred": [
+            "red"
+          ],
+          "outcome": "correct"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "measured_plot",
+            "d": "measured_plot"
+          },
+          "pred": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "measured_plot",
+            "d": "measured_plot"
+          },
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": [
+            "inset"
+          ],
+          "pred": [
+            "inset"
+          ],
+          "outcome": "correct"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "fan_or_dome_topology",
+            "loops",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "05": {
+      "paper_key": "05_Novoselov_2005",
+      "citation": "Novoselov et al. 2005",
+      "target_fig": "Fig. 4",
+      "n_correct": 8,
+      "accuracy": 0.8,
+      "fields": {
+        "curve_count": {
+          "gold": 2,
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "colors": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": [
+            "inset"
+          ],
+          "pred": [
+            "inset"
+          ],
+          "outcome": "correct"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "colors",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "panel_roles",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "colors",
+            "curve_count",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "panel_roles",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "06": {
+      "paper_key": "06_Koenig_2007",
+      "citation": "Koenig et al. 2007",
+      "target_fig": "Fig. 2",
+      "n_correct": 7,
+      "accuracy": 0.7,
+      "fields": {
+        "curve_count": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "colors": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": {
+            "a": "band_structure",
+            "b": "band_structure",
+            "c": "band_structure",
+            "d": "band_structure"
+          },
+          "pred": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "measured_plot",
+            "d": "measured_plot",
+            "e": "measured_plot",
+            "f": "measured_plot"
+          },
+          "outcome": "wrong_specific"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": [
+            "crossing"
+          ],
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "colors",
+            "curve_count",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "colors",
+            "curve_count",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "occlusion_types",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "07": {
+      "paper_key": "07_Chang_2013",
+      "citation": "Chang et al. 2013",
+      "target_fig": "Fig. 1",
+      "n_correct": 6,
+      "accuracy": 0.6,
+      "fields": {
+        "curve_count": {
+          "gold": ">1",
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "colors": {
+          "gold": [
+            "black",
+            "blue",
+            "grey",
+            "red"
+          ],
+          "pred": [
+            "black",
+            "blue",
+            "grey",
+            "red"
+          ],
+          "outcome": "correct"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": {
+            "a": "schematic",
+            "b": "schematic",
+            "c": "micrograph",
+            "d": "measured_plot"
+          },
+          "pred": {
+            "a": "schematic",
+            "b": "schematic",
+            "c": "micrograph",
+            "d": "measured_plot"
+          },
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": [
+            "inset"
+          ],
+          "pred": [
+            "covered",
+            "inset"
+          ],
+          "outcome": "wrong_specific"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "color",
+          "outcome": "unknown_filled_specific"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "shared_vertices"
+          ],
+          "pred": [
+            "curve_count",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "08": {
+      "paper_key": "08_Xu_2015",
+      "citation": "Xu et al. 2015",
+      "target_fig": "Fig. 1",
+      "n_correct": 5,
+      "accuracy": 0.5,
+      "fields": {
+        "curve_count": {
+          "gold": 3,
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "colors": {
+          "gold": [
+            "blue",
+            "orange",
+            "red"
+          ],
+          "pred": [
+            "orange",
+            "red"
+          ],
+          "outcome": "wrong_specific"
+        },
+        "linestyles": {
+          "gold": [
+            "dotted"
+          ],
+          "pred": [
+            "dotted"
+          ],
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": {
+            "a": "spectral_map",
+            "b": "spectral_map",
+            "c": "spectral_map",
+            "d": "schematic",
+            "e": "band_structure",
+            "f": "schematic",
+            "g": "band_structure",
+            "h": "band_structure"
+          },
+          "pred": {
+            "a": "spectral_map",
+            "b": "spectral_map",
+            "c": "measured_plot",
+            "d": "schematic",
+            "e": "band_structure",
+            "f": "schematic",
+            "g": "calculated_plot",
+            "h": "calculated_plot"
+          },
+          "outcome": "wrong_specific"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": [
+            "cone"
+          ],
+          "pred": [
+            "cone"
+          ],
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": "unknown",
+          "pred": [
+            "inside"
+          ],
+          "outcome": "unknown_filled_specific"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "loops",
+            "occlusion_types",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "curve_count",
+            "loops",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "09": {
+      "paper_key": "09_Cao_2018",
+      "citation": "Cao et al. 2018",
+      "target_fig": "Fig. 2",
+      "n_correct": 6,
+      "accuracy": 0.6,
+      "fields": {
+        "curve_count": {
+          "gold": 2,
+          "pred": ">1",
+          "outcome": "wrong_specific"
+        },
+        "colors": {
+          "gold": [
+            "blue",
+            "pink",
+            "red"
+          ],
+          "pred": [
+            "blue",
+            "red"
+          ],
+          "outcome": "wrong_specific"
+        },
+        "linestyles": {
+          "gold": [
+            "dashed"
+          ],
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "panel_roles": {
+          "gold": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "measured_plot"
+          },
+          "pred": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "measured_plot"
+          },
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": [
+            "dome"
+          ],
+          "pred": [
+            "dome"
+          ],
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": [
+            "overlap"
+          ],
+          "pred": [
+            "overlap"
+          ],
+          "outcome": "correct"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "loops",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "fan_or_dome_topology",
+            "loops",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "10": {
+      "paper_key": "10_Dean_2011",
+      "citation": "Dean et al. 2011",
+      "target_fig": "Fig. 2",
+      "n_correct": 7,
+      "accuracy": 0.7,
+      "fields": {
+        "curve_count": {
+          "gold": ">1",
+          "pred": "unknown",
+          "outcome": "missed"
+        },
+        "colors": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "fan_diagram",
+            "d": "cartoon"
+          },
+          "pred": {
+            "a": "measured_plot",
+            "b": "measured_plot",
+            "c": "fan_diagram",
+            "d": "cartoon"
+          },
+          "outcome": "correct"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": [
+            "fan",
+            "particle-hole"
+          ],
+          "pred": [
+            "fan"
+          ],
+          "outcome": "wrong_specific"
+        },
+        "occlusion_types": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "color_mode": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "color_mode",
+            "colors",
+            "linestyles",
+            "loops",
+            "occlusion_types",
+            "shared_vertices"
+          ],
+          "pred": [
+            "color_mode",
+            "colors",
+            "curve_count",
+            "linestyles",
+            "loops",
+            "occlusion_types",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    },
+    "11": {
+      "paper_key": "11_Giesbers_2009",
+      "citation": "Giesbers et al. 2009",
+      "target_fig": "Fig. 1",
+      "n_correct": 7,
+      "accuracy": 0.7,
+      "fields": {
+        "curve_count": {
+          "gold": ">1",
+          "pred": ">1",
+          "outcome": "correct"
+        },
+        "colors": {
+          "gold": "unknown",
+          "pred": [
+            "color"
+          ],
+          "outcome": "unknown_filled_specific"
+        },
+        "linestyles": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "panel_roles": {
+          "gold": "unknown",
+          "pred": {
+            "a": "measured_plot"
+          },
+          "outcome": "unknown_filled_specific"
+        },
+        "shared_vertices": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "loops": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "fan_or_dome_topology": {
+          "gold": "unknown",
+          "pred": "unknown",
+          "outcome": "correct"
+        },
+        "occlusion_types": {
+          "gold": [
+            "inset"
+          ],
+          "pred": [
+            "inset"
+          ],
+          "outcome": "correct"
+        },
+        "color_mode": {
+          "gold": "color",
+          "pred": "color",
+          "outcome": "correct"
+        },
+        "unknown_or_unstated": {
+          "gold": [
+            "colors",
+            "fan_or_dome_topology",
+            "linestyles",
+            "loops",
+            "panel_roles",
+            "shared_vertices"
+          ],
+          "pred": [
+            "fan_or_dome_topology",
+            "loops",
+            "shared_vertices"
+          ],
+          "outcome": "wrong_specific"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "captions": "validation_v22/evidence/c2_text/c2_captions.csv",
+    "gold_json": "validation_v22/evidence/c2_text/c2_gold.json",
+    "gold_csv": "validation_v22/evidence/c2_text/c2_gold.csv",
+    "calls": "validation_v22/evidence/c2_text/calls.jsonl",
+    "per_field_accuracy": "validation_v22/evidence/c2_text/per_field_accuracy.csv",
+    "per_item_scores": "validation_v22/evidence/c2_text/per_item_scores.csv",
+    "item_summary": "validation_v22/evidence/c2_text/c2_item_summary.csv",
+    "repeat_consistency": "validation_v22/evidence/c2_text/c2_repeat_consistency.csv",
+    "error_cases": "validation_v22/evidence/c2_text/c2_error_cases.csv",
+    "bootstrap_ci": "validation_v22/evidence/c2_text/c2_bootstrap_ci.csv",
+    "manifest": "validation_v22/evidence/c2_text/c2_manifest.json",
+    "run_manifest": "validation_v22/evidence/c2_text/c2_run_manifest.json",
+    "smoke": "validation_v22/evidence/c2_text/c2_smoke.json",
+    "prompt": "validation_v22/configs/c2_text_prompt.txt",
+    "script": "validation_v22/scripts/c2_text_fields.py"
+  }
+}

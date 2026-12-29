@@ -1,0 +1,11 @@
+method,threshold,k,n,tp,fn,tn,fp,acc,tpr,tnr,balanced,pred_yes,wilson
+Q1C n_pieces>1,>= 1 flagged tiles,0,60,30,0,20,10,0.8333,1.0,0.6667,0.8333,40,"[0.7197, 0.9069]"
+Q1C n_pieces>1,>= 2 flagged tiles,1,60,30,0,29,1,0.9833,1.0,0.9667,0.9833,31,"[0.9114, 0.9971]"
+Q1C n_pieces>1,>= 3 flagged tiles,2,60,24,6,30,0,0.9,0.8,1.0,0.9,24,"[0.7985, 0.9534]"
+Q1 has_gap=yes,>= 1 flagged tiles,0,60,30,0,18,12,0.8,1.0,0.6,0.8,42,"[0.6822, 0.8817]"
+Q1 has_gap=yes,>= 2 flagged tiles,1,60,23,7,27,3,0.8333,0.7667,0.9,0.8333,26,"[0.7197, 0.9069]"
+Q1 has_gap=yes,>= 3 flagged tiles,2,60,9,21,29,1,0.6333,0.3,0.9667,0.6333,10,"[0.5068, 0.7438]"
+Q1C (invalid counted as flagged),>= 1 flagged tiles,0,60,30,0,19,11,0.8167,1.0,0.6333,0.8167,41,"[0.7008, 0.8944]"
+Q1C (invalid counted as flagged),>= 2 flagged tiles,1,60,30,0,29,1,0.9833,1.0,0.9667,0.9833,31,"[0.9114, 0.9971]"
+Q1C (invalid counted as flagged),>= 3 flagged tiles,2,60,24,6,30,0,0.9,0.8,1.0,0.9,24,"[0.7985, 0.9534]"
+node 24 S2 has_gap (single-shot),"whole image, single question",-1,60,7,23,15,15,0.3667,0.2333,0.5,0.3667,22,"[0.2562, 0.4932]"

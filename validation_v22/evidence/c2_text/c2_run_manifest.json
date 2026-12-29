@@ -1,0 +1,277 @@
+{
+  "started_at": "2026-12-27T12:36:35+08:00",
+  "endpoint": "http://127.0.0.1:8083/v1/chat/completions",
+  "model": "qwen2.5-7b-instruct",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 800,
+  "seed": 20261226,
+  "repeats": 3,
+  "n_calls": 33,
+  "order": "repeat-major: repeat 1 (primary) for all items, then repeat 2, then repeat 3",
+  "timeout_s": 600,
+  "max_retries": 2,
+  "health_before": {
+    "checked_at": "2026-12-27T12:36:35+08:00",
+    "health": {
+      "status": "ok"
+    },
+    "models": {
+      "models": [
+        {
+          "name": "qwen2.5-7b-instruct",
+          "model": "qwen2.5-7b-instruct",
+          "modified_at": "",
+          "size": "",
+          "digest": "",
+          "type": "model",
+          "description": "",
+          "tags": [
+            ""
+          ],
+          "capabilities": [
+            "completion"
+          ],
+          "parameters": "",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "",
+            "families": [
+              ""
+            ],
+            "parameter_size": "",
+            "quantization_level": ""
+          }
+        }
+      ],
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen2.5-7b-instruct",
+          "aliases": [
+            "qwen2.5-7b-instruct"
+          ],
+          "tags": [],
+          "object": "model",
+          "architecture": {
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ]
+          },
+          "created": 1798346195,
+          "owned_by": "llamacpp",
+          "meta": {
+            "vocab_type": 2,
+            "n_vocab": 152064,
+            "n_ctx": 8192,
+            "n_ctx_train": 131072,
+            "n_embd": 3584,
+            "n_params": 7615616512,
+            "size": 4677120000,
+            "ftype": "Q4_K - Medium"
+          }
+        }
+      ]
+    },
+    "props": {
+      "model_path": "<PROJECT_ROOT>\\models\\qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "model_alias": "qwen2.5-7b-instruct",
+      "build_info": "b13098-7b9a6d7ec",
+      "total_slots": 4,
+      "n_ctx": 8192,
+      "default_params": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      }
+    }
+  },
+  "finished_at": "2026-12-27T12:38:10+08:00",
+  "total_wall_s": 95.01,
+  "health_after": {
+    "checked_at": "2026-12-27T12:38:10+08:00",
+    "health": {
+      "status": "ok"
+    },
+    "models": {
+      "models": [
+        {
+          "name": "qwen2.5-7b-instruct",
+          "model": "qwen2.5-7b-instruct",
+          "modified_at": "",
+          "size": "",
+          "digest": "",
+          "type": "model",
+          "description": "",
+          "tags": [
+            ""
+          ],
+          "capabilities": [
+            "completion"
+          ],
+          "parameters": "",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "",
+            "families": [
+              ""
+            ],
+            "parameter_size": "",
+            "quantization_level": ""
+          }
+        }
+      ],
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen2.5-7b-instruct",
+          "aliases": [
+            "qwen2.5-7b-instruct"
+          ],
+          "tags": [],
+          "object": "model",
+          "architecture": {
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ]
+          },
+          "created": 1798346290,
+          "owned_by": "llamacpp",
+          "meta": {
+            "vocab_type": 2,
+            "n_vocab": 152064,
+            "n_ctx": 8192,
+            "n_ctx_train": 131072,
+            "n_embd": 3584,
+            "n_params": 7615616512,
+            "size": 4677120000,
+            "ftype": "Q4_K - Medium"
+          }
+        }
+      ]
+    },
+    "props": {
+      "model_path": "<PROJECT_ROOT>\\models\\qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "model_alias": "qwen2.5-7b-instruct",
+      "build_info": "b13098-7b9a6d7ec",
+      "total_slots": 4,
+      "n_ctx": 8192,
+      "default_params": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      }
+    }
+  },
+  "n_records": 33,
+  "n_ok": 33,
+  "n_parse_ok": 33,
+  "prompt_sha256": "c597090fdf16356d63523800d505d3343f2fddf6602ef9483be169eb290c0efd",
+  "prompt_chars": 7005
+}

@@ -1,0 +1,22 @@
+{
+  "n": 1080,
+  "ok": 1079,
+  "status_counts": {
+    "ok": 1079,
+    "schema_error": 1
+  },
+  "pred_counts": {
+    "no": 559,
+    "yes": 161,
+    "1": 263,
+    "2": 84,
+    "3": 12,
+    "invalid": 1
+  },
+  "latency_mean": 1.534,
+  "latency_median": 1.506,
+  "latency_min": 0.29,
+  "latency_max": 4.035,
+  "prompt_tokens_mean": 1133.0,
+  "completion_tokens_mean": 13.8
+}

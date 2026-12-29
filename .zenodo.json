@@ -1,0 +1,32 @@
+{
+  "title": "Object-completeness-guided pixel ownership for automated data extraction from scientific figures",
+  "description": "Research code and frozen evidence for iterative scientific-figure decomposition, object-completeness-guided pixel ownership, joint LLM–VLM–CV revision, and point-level provenance. Local and hosted models are supported through an OpenAI-compatible interface.",
+  "creators": [
+    {
+      "name": "Xie, Runzhang",
+      "orcid": "0000-0003-2389-9816",
+      "affiliation": "State Key Laboratory of Infrared Physics, Shanghai Institute of Technical Physics, Chinese Academy of Sciences, Shanghai 200083, China"
+    }
+  ],
+  "version": "0.1.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": [
+    "scientific figures",
+    "automated data extraction",
+    "object completeness",
+    "pixel ownership",
+    "primitive tree",
+    "trajectory association",
+    "point-level provenance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25739223",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

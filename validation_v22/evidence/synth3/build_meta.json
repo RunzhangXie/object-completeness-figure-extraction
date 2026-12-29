@@ -1,0 +1,40 @@
+{
+  "schema_version": "synth3.build_meta/1.0",
+  "built_utc": "2026-12-27T03:16:55+00:00",
+  "dataset": "synth3",
+  "generator_version": "1.0.0",
+  "generator": {
+    "script": "validation_v22/scripts/build_synth3.py",
+    "sha256": "f2569d99c65c0e07c52f475e03414c94447650dc8fe01d54b618558f87b71806"
+  },
+  "config": {
+    "path": "<PROJECT_ROOT>\\validation_v22\\configs\\synth3_config.json",
+    "sha256": "cbe0dc985f5ce5dc9510a0035ac90450f19924f1f7bf6c94f8aaf8f82d3f26a0"
+  },
+  "args": {
+    "root": ".",
+    "partition": "all",
+    "config": null,
+    "workers": 24,
+    "clean": false,
+    "case_limit": 0,
+    "case_id": null
+  },
+  "elapsed_seconds": 48.975,
+  "n_cases_built_this_run": 1728,
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.2",
+    "matplotlib": "3.11.2",
+    "PIL": "12.3.0",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "cpu_count": 28
+  },
+  "read_only_reference": {
+    "synth2_manifest": "data/figs/synth2/manifest.csv",
+    "synth2_manifest_sha256": "aeb579b11f3f738cce5194c22b4962ba23f085d3b500a10980c4ee7c6d4a405c",
+    "note": "synth2 is read-only reference and was not modified by synth3 build"
+  }
+}

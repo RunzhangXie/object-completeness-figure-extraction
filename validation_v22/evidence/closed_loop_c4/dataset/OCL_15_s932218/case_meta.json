@@ -1,0 +1,47 @@
+{
+ "case_id": "OCL_15_s932218",
+ "scene_index": 15,
+ "scene_seed": 932218,
+ "caption": "Two same-colour curves cross twice on linear axes. The smooth arch is drawn in front and occludes the wavy curve behind it at both crossings.",
+ "allowed_structure_fields": [
+  "n_curves",
+  "n_crossings",
+  "front_role"
+ ],
+ "shape": [
+  640,
+  960
+ ],
+ "line_width_px": 7.0,
+ "regions": {
+  "r0": {
+   "cols": [
+    348,
+    365
+   ],
+   "center_px": [
+    356,
+    238
+   ],
+   "n_pixels": 61
+  },
+  "r1": {
+   "cols": [
+    653,
+    669
+   ],
+   "center_px": [
+    661,
+    314
+   ],
+   "n_pixels": 60
+  }
+ },
+ "qc": {
+  "track_mae_wavy": 0.128,
+  "track_mae_smooth": 0.124,
+  "n_merged_cols": 35,
+  "n_U": 121,
+  "n_U_solid": 121
+ }
+}
