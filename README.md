@@ -80,7 +80,7 @@ The original experiments used Qwen2.5-7B-Instruct for text and Qwen2.5-VL-7B-Ins
 
 ## Synthetic data
 
-The frozen synth3 dataset is distributed as `synth3_final.zip` through Zenodo and as a GitHub Release asset. Extract it in the repository root so that its paths begin with:
+The frozen synth3 dataset is distributed as `synth3_final.zip` through the GitHub `v0.1.0` Release. A separate Zenodo dataset record is planned. Extract the ZIP in the repository root so that its paths begin with:
 
 ```text
 data/figs/synth3/
