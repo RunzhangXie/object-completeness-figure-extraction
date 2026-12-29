@@ -18,11 +18,11 @@ The framework improves through iteration rather than relying on one-pass recogni
 
 - `validation_v22/e0/`: object-completeness candidate revision, pixel conservation, occlusion priority, rollback, and state hashes.
 - `validation_v22/backends/`: one OpenAI-compatible client for local or hosted text and vision models.
-- `validation_v22/scripts/`: synthetic-data generation, controlled experiments, joint iteration, and Figure 7 redraw.
-- `validation_v22/evidence/`: frozen per-case, per-round, and per-tile evidence used by the paper.
+- `validation_v22/scripts/`: synthetic-data generation, controlled experiments, and joint iteration.
+- `validation_v22/evidence/`: compact frozen per-case, per-round, and per-tile tables for independent recalculation.
 - `reproduction_v21/evidence/`: published-figure intervention, colour-consistency, and calibration evidence.
-- `figures/`: final Figures 1–7 in PDF, PNG, SVG, and TIFF formats, with available source data and portable drawing scripts.
-- `paper/`: the single-author manuscript in DOCX and PDF formats.
+
+The manuscript and final article figures are distributed separately through Zenodo; they are not required to use or test the software.
 
 ## Quick start
 
@@ -35,15 +35,7 @@ python -m unittest validation_v22.tests.test_scoring validation_v22.tests.test_b
 python scripts/verify_release.py
 ```
 
-The verification command recomputes the manuscript's numerical results from the frozen per-case tables and compares the complete JSON result with the stored reference.
-
-To redraw Figure 7:
-
-```bash
-python validation_v22/scripts/make_figure7_v22.py
-```
-
-Outputs are written to `results/figures/Fig07/`; released figures are not overwritten.
+The verification command recomputes the published numerical results from the frozen per-case tables and compares the complete JSON result with the stored reference.
 
 ## Use local or hosted models
 
@@ -86,7 +78,7 @@ The frozen synth3 dataset is distributed as `synth3_final.zip` through the GitHu
 data/figs/synth3/
 ```
 
-The repository already contains the derived per-case and per-dose evidence, so recalculation and Figure 7 redraw do not require the large data attachment.
+The repository already contains the derived per-case and per-dose evidence, so numerical recalculation does not require the large data attachment.
 
 See [REPRODUCING.md](REPRODUCING.md) for experiment commands and evidence mapping.
 
@@ -106,4 +98,4 @@ Machine-readable citation metadata are provided in `CITATION.cff`, `CITATION.bib
 
 ## License
 
-Code is released under the MIT License. The manuscript, original figure artwork, and synth3 synthetic dataset are released under CC BY 4.0. Third-party publication excerpts are identified in the manuscript and are not covered by these licences; see `THIRD_PARTY_NOTICES.md`.
+Code is released under the MIT License. The synth3 synthetic dataset is released under CC BY 4.0. The accompanying manuscript and original figure artwork are distributed separately through Zenodo under CC BY 4.0. Third-party publication excerpts are not covered by these licences; see `THIRD_PARTY_NOTICES.md`.
