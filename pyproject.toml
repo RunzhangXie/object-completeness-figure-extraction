@@ -5,7 +5,19 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "object-completeness-figure-extraction"
 version = "0.1.0"
-description = "Object-completeness-guided iterative pixel ownership for scientific figures"
+description = "Iterative LLM-VLM-CV pixel ownership for scientific figure extraction and chart digitization"
+keywords = [
+  "scientific figure extraction",
+  "chart digitization",
+  "plot digitization",
+  "curve extraction",
+  "figure-to-data",
+  "computer vision",
+  "vision-language models",
+  "document AI",
+  "pixel ownership",
+  "object completeness",
+]
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

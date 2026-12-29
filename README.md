@@ -1,6 +1,6 @@
 # Object-completeness-guided figure extraction
 
-A Python library for iterative pixel ownership and object-completeness revision in scientific figures. It uses computer-vision proposals, structural constraints, and optional vision-language-model review to add, remove, or transfer pixels while preserving an auditable decision history.
+A Python library for iterative pixel ownership and object-completeness revision in scientific-figure extraction, chart and plot digitization, and curve-extraction workflows. It uses computer-vision proposals, structural constraints, and optional vision-language-model review to add, remove, or transfer pixels while preserving an auditable decision history.
 
 The central object is not an isolated detected curve. It is a set of scientific objects with explicit pixel ownership, structural constraints, revision records, and provenance.
 
@@ -134,6 +134,10 @@ https://doi.org/10.5281/zenodo.25739223
 ```
 
 If you use this work, please cite the preprint and acknowledge Runzhang Xie as the creator. Machine-readable citation metadata are provided in `CITATION.cff` and `CITATION.bib`.
+
+## Keywords
+
+Scientific figure extraction, scientific data extraction, chart digitization, plot digitization, graph digitization, curve extraction, figure-to-data, computer vision, LLM, VLM, document AI, pixel ownership, object completeness, and research software.
 
 ## License
 
