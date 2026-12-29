@@ -4,7 +4,7 @@ A Python library for iterative pixel ownership and object-completeness revision 
 
 The central object is not an isolated detected curve. It is a set of scientific objects with explicit pixel ownership, structural constraints, revision records, and provenance.
 
-![LLM–VLM–CV iterative loop](docs/images/cv-llm-vlm-loop.png)
+![LLM–VLM–CV iterative loop](docs/images/cv-llm-vlm-loop.jpg)
 
 ## What the library provides
 

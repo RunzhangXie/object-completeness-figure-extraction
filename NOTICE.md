@@ -17,7 +17,7 @@ Additional source-caption records in the separate research-validation archive id
 
 ## Overview image
 
-`docs/images/cv-llm-vlm-loop.png` was generated with **Doubao** using the author's conceptual input. A small image credit is embedded at the lower-left corner.
+`docs/images/cv-llm-vlm-loop.jpg` was generated with **Doubao** using the author's conceptual input. A small image credit is embedded at the lower-left corner.
 
 ## Models and software dependencies
 
