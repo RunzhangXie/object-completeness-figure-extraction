@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "object-completeness-figure-extraction"
+version = "0.1.0"
+description = "Object-completeness-guided iterative pixel ownership for scientific figures"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Runzhang Xie", email = "xierunzhang@mail.sitp.ac.cn"}
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "Pillow>=10.0",
+]
+
+[project.urls]
+Repository = "https://github.com/RunzhangXie/object-completeness-figure-extraction"
+Preprint = "https://doi.org/10.5281/zenodo.25739223"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

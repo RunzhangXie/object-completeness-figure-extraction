@@ -1,1 +1,0 @@
-This image is ONE zoomed local tile (4x) from the AFTER state of a synthetic line chart. The magenta trace is the candidate target curve; white is empty background. Is the magenta trace interrupted by a gap inside this image? Return JSON: {"has_gap": "yes" or "no"}

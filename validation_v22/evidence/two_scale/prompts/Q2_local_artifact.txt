@@ -1,1 +1,0 @@
-This image is ONE zoomed local tile (4x) from the AFTER state of a synthetic line chart. The magenta trace is the candidate target curve; white is empty background. Compare the stroke thickness with a normal clean thin curve. Is the stroke TOO THICK or TOO THIN anywhere in this image? Return JSON: {"thickness_anomaly": "yes" or "no"}

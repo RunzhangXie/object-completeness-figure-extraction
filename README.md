@@ -1,86 +1,126 @@
-# Object-completeness-guided pixel ownership for scientific-figure extraction
+# Object-completeness-guided figure extraction
 
-Scientific AI needs machine-readable data that remain locked in published figures. This project uses large models in an iterative loop to decompose complex figures into scientific objects, reduce extraction failures, and improve numerical accuracy.
+A Python library for iterative pixel ownership and object-completeness revision in scientific figures. It uses computer-vision proposals, structural constraints, and optional vision-language-model review to add, remove, or transfer pixels while preserving an auditable decision history.
 
-The central object is not an isolated detected curve. It is a set of reusable scientific objects with explicit pixel ownership, structural constraints, revision records, and point-level provenance.
+The central object is not an isolated detected curve. It is a set of scientific objects with explicit pixel ownership, structural constraints, revision records, and provenance.
 
-## How it works
+## What the library provides
 
-1. **Decompose the figure.** A primitive tree represents curves, markers, axes, legends, labels, and other objects on one shared canvas.
-2. **Propose a revision.** Computer vision proposes pixel additions, removals, and transfers, then measures their before–after consequences.
-3. **Use scientific context.** A language model supplies object counts, topology, layer order, and domain constraints. A vision-language model reviews local continuity in candidate tiles.
-4. **Iterate.** Candidates are accepted, revised, or rejected. Accepted operations update the primitive tree and initiate the next round; failed post-review operations restore the previous state.
-5. **Export with provenance.** Extracted values are labelled as measured, reconstructed, or unresolved and remain linked to their supporting object and calibration.
+- **Object and state model:** curves, masks, references, layer order, and structural constraints.
+- **Counterfactual revision:** measure whether adding, removing, or transferring pixels improves an object without damaging others.
+- **Iterative control:** accept, revise, reject, or leave candidates unresolved; accepted updates enter the next round.
+- **Replaceable model backends:** one OpenAI-compatible interface for local or hosted text and vision models.
+- **Auditable outputs:** final masks, decisions, reason codes, state hashes, and optional JSONL logs.
 
-The framework improves through iteration rather than relying on one-pass recognition. New foundation models, detectors, segmenters, and CV algorithms can enter through the same interfaces, so the extraction system can advance together with the tools available to it.
+The package operates on existing object masks and candidate operations. A figure-specific detector, segmenter, or calibration adapter supplies the initial masks and proposals; the revision engine then evaluates and updates them.
 
-## Repository contents
+## Install
 
-- `validation_v22/e0/`: object-completeness candidate revision, pixel conservation, occlusion priority, rollback, and state hashes.
-- `validation_v22/backends/`: one OpenAI-compatible client for local or hosted text and vision models.
-- `validation_v22/scripts/`: synthetic-data generation, controlled experiments, and joint iteration.
-- `validation_v22/evidence/`: compact frozen per-case, per-round, and per-tile tables for independent recalculation.
-- `reproduction_v21/evidence/`: published-figure intervention, colour-consistency, and calibration evidence.
-
-The manuscript and final article figures are distributed separately through Zenodo; they are not required to use or test the software.
-
-## Quick start
-
-Python 3.11 or newer is recommended. No model download is required for unit tests or numerical recalculation.
+Python 3.10 or newer is required.
 
 ```bash
-python -m pip install -r requirements.txt
-python -m unittest validation_v22.tests.test_e0_unit -v
-python -m unittest validation_v22.tests.test_scoring validation_v22.tests.test_backends -v
-python scripts/verify_release.py
+git clone https://github.com/RunzhangXie/object-completeness-figure-extraction.git
+cd object-completeness-figure-extraction
+python -m pip install .
 ```
 
-The verification command recomputes the published numerical results from the frozen per-case tables and compares the complete JSON result with the stored reference.
+For development, use `python -m pip install -e .`.
 
-## Use local or hosted models
-
-Copy an example configuration to `models.local.json`, then set the endpoints and model names:
+## Run the minimal example
 
 ```bash
-cp validation_v22/configs/models.example.json models.local.json
+python examples/repair_gap.py
 ```
 
-```json
-{
-  "llm": {
-    "base_url": "http://127.0.0.1:8083/v1",
-    "model": "qwen2.5-7b-instruct",
-    "api_key_env": "LLM_API_KEY"
-  },
-  "vlm": {
-    "base_url": "https://your-vision-provider.example/v1",
-    "model": "your-vision-model",
-    "api_key_env": "VLM_API_KEY"
-  }
-}
+The example constructs a curve with a three-pixel gap, proposes the missing pixels, and evaluates the before/after state. It prints an accepted decision, coverage changing from `0.85` to `1.0`, and no remaining gap. No model service is needed.
+
+## Use the revision engine
+
+```python
+from object_completeness import (
+    ObjectConstraints,
+    ObjectSpec,
+    PixelOperation,
+    RevisionConfig,
+    RevisionContext,
+    RevisionEngine,
+)
+
+context = RevisionContext(
+    case_id="figure-001",
+    shape=current_mask.shape,
+    masks={"curve_a": current_mask},
+    specs={
+        "curve_a": ObjectSpec(
+            "curve_a",
+            kind="data_curve",
+            references=("trajectory:curve_a",),
+            constraints=ObjectConstraints(required_components=1),
+        )
+    },
+    support_masks={"curve_a": observed_ink},
+    observed_ink_mask=observed_ink,
+    image=rgb_image,
+)
+
+proposal = PixelOperation.from_mask(
+    candidate_mask,
+    "add-gap-1",
+    "add",
+    "curve_a",
+    granularity="gap_fragment",
+    proposal_source="residual",
+)
+result = RevisionEngine(RevisionConfig(vlm_mode="off")).run(
+    context,
+    proposals=[proposal],
+)
+revised_mask = result.final_context.masks["curve_a"]
 ```
 
-Local llama.cpp services and hosted OpenAI-compatible APIs use the same client. Text and vision models can be replaced independently. API keys come from environment variables; `models.local.json` is ignored by Git.
+`PixelOperation` also supports `remove` and `transfer`. A custom proposer can be passed to `RevisionEngine.run()` for multiple revision rounds. See the docstrings in `src/object_completeness/` for all constraints and configuration options.
 
-Run the joint-iteration experiment:
+## Connect local or hosted models
+
+Copy the example configuration and edit the endpoints and provider-side model names:
 
 ```bash
-python validation_v22/scripts/closed_loop_c4.py --model-config models.local.json
+cp examples/models.example.json models.local.json
 ```
 
-The original experiments used Qwen2.5-7B-Instruct for text and Qwen2.5-VL-7B-Instruct for localized visual review. Model weights, inference servers, and CV binary libraries are not bundled.
+```python
+from object_completeness import RevisionConfig, RevisionEngine, load_model_clients
 
-## Synthetic data
+clients = load_model_clients("models.local.json")
+engine = RevisionEngine(
+    RevisionConfig(vlm_mode="always"),
+    vlm_client=clients["vlm"],
+)
+```
 
-The frozen synth3 dataset is distributed as `synth3_final.zip` through the GitHub `v0.1.0` Release. A separate Zenodo dataset record is planned. Extract the ZIP in the repository root so that its paths begin with:
+The JSON file accepts `llm` and `vlm` sections. Each section supports `base_url`, `model`, `api_key_env`, `timeout_s`, and optional `headers`. API keys are read from the named environment variables; `models.local.json` is ignored by Git.
+
+The original research experiments used Qwen2.5-7B-Instruct and Qwen2.5-VL-7B-Instruct. Model weights and inference servers are not bundled. Other local or hosted OpenAI-compatible models can be configured through the same interface.
+
+## Tests
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+```
+
+The tests exercise additions, removals, transfers, shared references, revision loops, occlusion order, contamination, ambiguity, rollback-related state rules, logging, metrics, and mock model endpoints. They do not contact an external provider.
+
+## Repository layout
 
 ```text
-data/figs/synth3/
+src/object_completeness/   Algorithm, state, rules, and model backends
+tests/                     Unit and interface tests
+examples/                  Minimal revision example and model configuration
+pyproject.toml             Package metadata and dependencies
 ```
 
-The repository already contains the derived per-case and per-dose evidence, so numerical recalculation does not require the large data attachment.
-
-See [REPRODUCING.md](REPRODUCING.md) for experiment commands and evidence mapping.
+The manuscript, final article figures, experimental drivers, and evidence tables are research artefacts rather than software dependencies. The preprint is available through the DOI below. The optional `synth3_final.zip` Release asset contains the synthetic validation dataset and is not required for installation or tests.
 
 ## Citation
 
@@ -90,12 +130,8 @@ extraction from scientific figures. Zenodo preprint, 2026.
 https://doi.org/10.5281/zenodo.25739223
 ```
 
-**Preprint DOI:** [10.5281/zenodo.25739223](https://doi.org/10.5281/zenodo.25739223)
-
-If you use this work, please cite the preprint and acknowledge Runzhang Xie as the creator. When using the software or synth3 dataset, cite the corresponding Zenodo record when available.
-
-Machine-readable citation metadata are provided in `CITATION.cff`, `CITATION.bib`, and `.zenodo.json`. The software and dataset DOIs can be added after their Zenodo records are published.
+If you use this work, please cite the preprint and acknowledge Runzhang Xie as the creator. Machine-readable citation metadata are provided in `CITATION.cff` and `CITATION.bib`.
 
 ## License
 
-Code is released under the MIT License. The synth3 synthetic dataset is released under CC BY 4.0. The accompanying manuscript and original figure artwork are distributed separately through Zenodo under CC BY 4.0. Third-party publication excerpts are not covered by these licences; see `THIRD_PARTY_NOTICES.md`.
+Code is released under the MIT License. The synth3 synthetic dataset is released under CC BY 4.0; see `LICENSE-DATA`. The accompanying manuscript and original figure artwork are distributed separately through Zenodo under CC BY 4.0.

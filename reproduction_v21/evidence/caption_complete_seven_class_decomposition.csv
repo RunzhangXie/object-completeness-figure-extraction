@@ -1,8 +1,0 @@
-family,n,n_test_main,caption_on,caption_off,delta,caption_on_rate,caption_off_rate,delta_pp,share_of_total_delta_pct,method_version,note,delta_pp_recomputed
-overlap,48,48,10,10,0,0.208333,0.208333,0.0,0.0,defender_v3,0: caption_on lowers WB (.149 vs .165) but also TR/coverage (.924/.734 vs .985/.776); net zero flips.,0.0
-occlusion,48,48,31,27,4,0.645833,0.5625,8.33,15.38,defender_v5,+4: n_curves + r4 occluder x-span; positive in every caption style and in clean/serif/grayscale.,8.3333
-inset_axes,48,48,17,17,0,0.354167,0.354167,0.0,0.0,defender_v5,0: caption_on/off predictions identical; structural role mapping recovers the same mapping without text.,0.0
-energy,48,48,27,5,22,0.5625,0.104167,45.83,84.62,defender_v5,"+22: per-colour multiplicity, loop and fan/dome topology; caption_off PR falls .926 -> .611. 22 of the 26 total flips (85%).",45.8333
-field2d,48,48,44,45,-1,0.916667,0.9375,-2.08,-3.85,defender_v5,-1: on s2334 the two-decimal alpha=0.62 hint overrides a more accurate CV alpha (valid_acc .96946 fail vs .97017 pass).,-2.083299999999999
-degradation,48,48,25,24,1,0.520833,0.5,2.08,3.85,defender_v5,+1: verbose series list; small and mixed (one case passes only with caption_off).,2.083299999999999
-compound,48,48,7,7,0,0.145833,0.145833,0.0,0.0,defender_v4,0: caption only validates / is a weak prior; no structural choice depends on it.,0.0
